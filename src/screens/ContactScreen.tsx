@@ -12,7 +12,6 @@ import {
 import { 
   Mail, 
   Phone, 
-  Github, 
   MapPin,
   Send,
   MessageCircle,
@@ -73,20 +72,13 @@ export const ContactScreen = ({ navigation }: any) => {
       color: '#10B981',
       onPress: handleCall 
     },
-    { 
-      icon: Github, 
-      label: 'GitHub', 
-      value: 'profaxen', 
-      color: '#181717', 
-      onPress: () => Linking.openURL('https://' + PROFILE.github) 
-    },
   ];
 
   const header = (
     <Animated.View entering={FadeIn.duration(600)} style={styles.header}>
       <TouchableOpacity 
         style={[styles.iconButton, { backgroundColor: colors.surface, borderColor: colors.border }]}
-        onPress={() => navigation.goBack()}
+        onPress={() => navigation.canGoBack() ? navigation.goBack() : navigation.navigate('Home')}
       >
         <ChevronLeft size={24} color={colors.text} />
       </TouchableOpacity>
@@ -244,7 +236,7 @@ const styles = StyleSheet.create({
     marginBottom: SPACING.xl,
   },
   gridItem: {
-    width: '48%',
+    width: '100%',
     marginBottom: SPACING.md,
   },
   contactCard: {

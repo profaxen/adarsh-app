@@ -63,7 +63,7 @@ export const ProjectDetailsScreen = ({ route, navigation }: any) => {
           <SafeAreaView style={styles.headerActions}>
             <TouchableOpacity 
               style={styles.backButton}
-              onPress={() => navigation.goBack()}
+              onPress={() => navigation.canGoBack() ? navigation.goBack() : navigation.navigate('Home')}
             >
               <ChevronLeft size={24} color="#FFFFFF" />
             </TouchableOpacity>

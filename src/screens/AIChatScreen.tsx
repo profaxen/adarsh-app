@@ -42,7 +42,7 @@ export const AIChatScreen = ({ navigation }: any) => {
   const [messages, setMessages] = useState<Message[]>([
     {
       id: '1',
-      text: `Hello. I am the AI Assistant for Adarsh Tiwari. Please select a topic below or type your inquiry regarding his professional background and projects.`,
+      text: `Hello. I am the AI Assistant for Adarsh. Please select a topic below or type your inquiry regarding his professional background and projects.`,
       sender: 'ai',
       timestamp: new Date(),
     },
@@ -87,7 +87,7 @@ export const AIChatScreen = ({ navigation }: any) => {
       content: m.text
     }));
 
-    // Get real response from Groq
+    // Get response from AI service
     const responseText = await getAIResponse(userText, history);
 
     const aiResponse: Message = {
@@ -152,7 +152,7 @@ export const AIChatScreen = ({ navigation }: any) => {
     <Animated.View entering={FadeIn.duration(600)} style={styles.header}>
       <TouchableOpacity 
         style={[styles.iconButton, { backgroundColor: colors.surface, borderColor: colors.border }]}
-        onPress={() => navigation.goBack()}
+        onPress={() => navigation.canGoBack() ? navigation.goBack() : navigation.navigate('Home')}
       >
         <ChevronLeft size={24} color={colors.text} />
       </TouchableOpacity>
@@ -160,7 +160,7 @@ export const AIChatScreen = ({ navigation }: any) => {
         <Typography variant="h2" color={colors.text}>AI Assistant</Typography>
         <View style={styles.onlineRow}>
           <View style={[styles.onlineDot, { backgroundColor: colors.success }]} />
-          <Typography variant="caption" color={colors.textSecondary}>Online | Powered by Groq</Typography>
+          <Typography variant="caption" color={colors.textSecondary}>Online | Adarsh's AI</Typography>
         </View>
       </View>
       <TouchableOpacity 
@@ -239,7 +239,7 @@ export const AIChatScreen = ({ navigation }: any) => {
           </View>
           <View style={styles.disclaimer}>
              <Typography variant="caption" color={colors.textMuted} align="center">
-                <Sparkles size={10} color={colors.textMuted} /> Powered by Llama 3.3 & Adarsh's Professional Knowledge
+                <Sparkles size={10} color={colors.textMuted} /> Developed & Engineered by Adarsh
               </Typography>
           </View>
         </View>

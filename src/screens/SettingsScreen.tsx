@@ -41,8 +41,7 @@ export const SettingsScreen = ({ navigation }: any) => {
   const handleShare = async () => {
     try {
       await Share.share({
-        message: `Check out ${PROFILE.name}'s portfolio app! Built with React Native and AI.`,
-        url: 'https://github.com/profaxen',
+        message: `Check out ${PROFILE.name}'s professional portfolio! Contact: ${PROFILE.email}`,
       });
     } catch (error) {
       Alert.alert('Error', 'Could not share the app.');
@@ -83,7 +82,7 @@ export const SettingsScreen = ({ navigation }: any) => {
     <View style={styles.header}>
       <TouchableOpacity 
         style={[styles.iconButton, { backgroundColor: colors.surface, borderColor: colors.border }]}
-        onPress={() => navigation.goBack()}
+        onPress={() => navigation.canGoBack() ? navigation.goBack() : navigation.navigate('Home')}
       >
         <ChevronLeft size={24} color={colors.text} />
       </TouchableOpacity>
@@ -180,7 +179,7 @@ export const SettingsScreen = ({ navigation }: any) => {
           Portfolio App Version 1.0.0
         </Typography>
         <Typography variant="caption" color={colors.textMuted} align="center" style={{ marginTop: 4 }}>
-          Created by Adarsh Tiwari
+          Created by Adarsh
         </Typography>
       </Animated.View>
     </ScreenWrapper>

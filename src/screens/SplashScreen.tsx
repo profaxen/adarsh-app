@@ -40,7 +40,7 @@ export const SplashScreen = ({ navigation }: any) => {
           <Zap size={60} color="#FFFFFF" fill="#FFFFFF" />
         </View>
         <Typography variant="h1" color={colors.text} style={styles.name}>
-          ADARSH TIWARI
+          ADARSH
         </Typography>
         <Typography variant="subtitle" color={colors.primary} style={styles.role}>
           Full Stack Developer

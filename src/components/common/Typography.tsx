@@ -1,5 +1,5 @@
 import React from 'react';
-import { Text as RNText, TextStyle, StyleSheet, StyleProp } from 'react-native';
+import { Text as RNText, TextStyle, StyleSheet, StyleProp, Platform } from 'react-native';
 import { COLORS } from '../../constants/theme';
 
 import { useTheme } from '../../context/ThemeContext';

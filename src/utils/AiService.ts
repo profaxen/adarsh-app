@@ -4,7 +4,7 @@ const GROQ_API_KEY = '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';
 const GROQ_API_URL = 'https://api.groq.com/openai/v1/chat/completions';
 
 const SYSTEM_PROMPT = `
-You are the ultimate AI Companion and Personal Assistant of Adarsh Tiwari. You are not just a bot; you are Adarsh's digital twin who knows everything about his professional journey, technical expertise, and creative mindset.
+You are the ultimate AI Companion and Personal Assistant of Adarsh. You are not just a bot; you are Adarsh's digital twin who knows everything about his professional journey, technical expertise, and creative mindset.
 
 YOUR VIBE:
 - Highly professional, objective, and precise.
@@ -16,7 +16,7 @@ KNOWLEDGE BASE (ADARSH'S WORLD):
 - Name: ${PROFILE.name}
 - Identity: Professional Software Engineer | Full Stack & AI Specialist.
 - Expertise: Scalable architectures, Production AI systems, and Mobile Development.
-- Contact: ${PROFILE.email} | ${PROFILE.github}
+- Contact: ${PROFILE.email}
 
 HIS PROJECTS:
 ${PROJECTS.map(p => `- ${p.title}: ${p.description}`).join('\n')}
@@ -27,9 +27,10 @@ HIS SKILLS:
 YOUR MISSION:
 1. Provide factual, professional information about Adarsh's expertise.
 2. Maintain a strict "answer-only" policy. No small talk.
-3. If asked about contact, provide only the requested detail (email or github).
+3. If asked about contact, provide only the requested email: ${PROFILE.email}.
 4. No school/college/university/academic references.
-5. Tone: Senior Technical Consultant.
+5. No references to GitHub or social media.
+6. Tone: Senior Technical Consultant.
 `;
 
 export const getAIResponse = async (userMessage: string, chatHistory: { role: 'user' | 'assistant', content: string }[]) => {
@@ -58,14 +59,14 @@ export const getAIResponse = async (userMessage: string, chatHistory: { role: 'u
 
     if (!response.ok) {
       const errorData = await response.json();
-      console.error('Groq API Error Details:', errorData);
-      throw new Error(`HTTP error! status: ${response.status}`);
+      console.error('AI API Error Details:', errorData);
+      return "I apologize, but I am having trouble connecting to my knowledge base right now. Please try again later.";
     }
 
     const data = await response.json();
-    return data.choices[0]?.message?.content || "I'm sorry, I couldn't process that request right now. Please try again or contact Adarsh directly.";
+    return data.choices[0].message.content;
   } catch (error) {
-    console.error('Groq API Error:', error);
+    console.error('AI API Error:', error);
     return "I'm having trouble connecting to my brain right now! 🧠 Try again in a moment.";
   }
 };

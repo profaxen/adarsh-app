@@ -48,7 +48,7 @@ export const AchievementsScreen = ({ navigation }: any) => {
     <Animated.View entering={FadeIn.duration(600)} style={styles.header}>
       <TouchableOpacity 
         style={[styles.iconButton, { backgroundColor: colors.surface, borderColor: colors.border }]}
-        onPress={() => navigation.goBack()}
+        onPress={() => navigation.canGoBack() ? navigation.goBack() : navigation.navigate('Home')}
       >
         <ChevronLeft size={24} color={colors.text} />
       </TouchableOpacity>

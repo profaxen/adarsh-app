@@ -21,7 +21,7 @@ import { Typography } from '../components/common/Typography';
 import { Card } from '../components/common/Card';
 import { Button } from '../components/common/Button';
 import { Chip } from '../components/common/Chip';
-import { PROFILE, TECH_STACK, PROJECTS } from '../data/data';
+import { PROFILE, TECH_STACK, PROJECTS, SERVICES, PHILOSOPHY } from '../data/data';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useTheme } from '../context/ThemeContext';
 import { ScreenWrapper } from '../components/common/ScreenWrapper';
@@ -174,7 +174,7 @@ export const HomeScreen = ({ navigation }: any) => {
         </View>
 
         {/* Tech Stack Preview */}
-        <Animated.View entering={FadeInRight.delay(1200).duration(800)}>
+        <Animated.View entering={FadeInRight.delay(1400).duration(800)}>
           <View style={styles.sectionHeader}>
             <Typography variant="h3" color={colors.text}>Tech Stack Overview</Typography>
             <TouchableOpacity onPress={() => navigation.navigate('Skills')}>
@@ -200,8 +200,61 @@ export const HomeScreen = ({ navigation }: any) => {
           </ScrollView>
         </Animated.View>
 
+        {/* Core Services Section */}
+        <Animated.View entering={FadeInDown.delay(1000).duration(800)}>
+          <View style={styles.sectionHeader}>
+            <Typography variant="h3" color={colors.text}>Core Services</Typography>
+          </View>
+          <ScrollView 
+            horizontal 
+            showsHorizontalScrollIndicator={false} 
+            contentContainerStyle={styles.servicesContent}
+          >
+            {SERVICES.map((service, i) => (
+              <Card 
+                key={service.id} 
+                delay={1100 + (i * 150)}
+                style={[styles.serviceCard, { backgroundColor: colors.card, borderColor: colors.border }]} 
+                variant="outlined"
+                padding="lg"
+              >
+                <View style={[styles.serviceIconContainer, { backgroundColor: colors.primary + '10' }]}>
+                  {/* Using dynamic icon names from data, mapped to Lucide */}
+                  <Bot size={24} color={colors.primary} />
+                </View>
+                <Typography variant="bodyBold" color={colors.text} style={styles.serviceTitle}>{service.title}</Typography>
+                <Typography variant="caption" color={colors.textSecondary}>{service.description}</Typography>
+              </Card>
+            ))}
+          </ScrollView>
+        </Animated.View>
+
+        {/* Philosophy Section */}
+        <Animated.View entering={FadeInDown.delay(1200).duration(800)}>
+          <View style={styles.sectionHeader}>
+            <Typography variant="h3" color={colors.text}>Engineering Philosophy</Typography>
+          </View>
+          {PHILOSOPHY.map((item, i) => (
+            <Card 
+              key={i} 
+              delay={1300 + (i * 150)}
+              style={[styles.philosophyCard, { backgroundColor: colors.surface }]} 
+              variant="flat"
+              padding="md"
+            >
+              <View style={styles.philosophyContent}>
+                <View style={[styles.philosophyDot, { backgroundColor: colors.primary }]} />
+                <View style={{ flex: 1 }}>
+                  <Typography variant="bodyBold" color={colors.text}>{item.title}</Typography>
+                  <Typography variant="caption" color={colors.textSecondary}>{item.description}</Typography>
+                </View>
+              </View>
+            </Card>
+          ))}
+        </Animated.View>
+
         {/* Featured Projects */}
-        <Animated.View entering={FadeInDown.delay(1400).duration(800)}>
+        <Animated.View entering={FadeInDown.delay(1600).duration(800)}>
           <View style={styles.sectionHeader}>
             <Typography variant="h3" color={colors.text}>Featured Projects</Typography>
             <TouchableOpacity onPress={() => navigation.navigate('Projects')}>
@@ -218,7 +271,7 @@ export const HomeScreen = ({ navigation }: any) => {
             {PROJECTS.slice(0, 3).map((project, i) => (
               <Card 
                 key={project.id} 
-                delay={1600 + (i * 200)}
+                delay={1800 + (i * 200)}
                 style={[styles.projectCard, { backgroundColor: colors.card }]} 
                 padding="none"
                 onPress={() => navigation.navigate('ProjectDetails', { projectId: project.id })}
@@ -239,7 +292,7 @@ export const HomeScreen = ({ navigation }: any) => {
         </Animated.View>
 
         {/* Premium Quote Banner */}
-        <Animated.View entering={FadeInDown.delay(1800).duration(800)}>
+        <Animated.View entering={FadeInDown.delay(2000).duration(800)}>
           <LinearGradient
             colors={[colors.primary, colors.accent]}
             start={{ x: 0, y: 0 }}
@@ -426,6 +479,40 @@ const styles = StyleSheet.create({
   projectsContent: {
     paddingRight: SPACING.lg,
     paddingBottom: SPACING.md,
+  },
+  servicesContent: {
+    paddingRight: SPACING.lg,
+    paddingBottom: SPACING.md,
+  },
+  serviceCard: {
+    width: 200,
+    marginRight: SPACING.md,
+    height: 180,
+  },
+  serviceIconContainer: {
+    width: 44,
+    height: 44,
+    borderRadius: RADIUS.md,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginBottom: SPACING.md,
+  },
+  serviceTitle: {
+    marginBottom: 4,
+  },
+  philosophyCard: {
+    marginBottom: SPACING.sm,
+  },
+  philosophyContent: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    gap: SPACING.md,
+  },
+  philosophyDot: {
+    width: 8,
+    height: 8,
+    borderRadius: 4,
+    marginTop: 6,
   },
   projectCard: {
     width: SCREEN_WIDTH * 0.7,

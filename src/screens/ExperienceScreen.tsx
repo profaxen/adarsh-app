@@ -53,11 +53,11 @@ export const ExperienceScreen = ({ navigation }: any) => {
     <>
       <Animated.View entering={FadeIn.duration(600)} style={styles.header}>
         <TouchableOpacity 
-          style={[styles.iconButton, { backgroundColor: colors.surface, borderColor: colors.border }]}
-          onPress={() => navigation.goBack()}
-        >
-          <ChevronLeft size={24} color={colors.text} />
-        </TouchableOpacity>
+        style={[styles.iconButton, { backgroundColor: colors.surface, borderColor: colors.border }]}
+        onPress={() => navigation.canGoBack() ? navigation.goBack() : navigation.navigate('Home')}
+      >
+        <ChevronLeft size={24} color={colors.text} />
+      </TouchableOpacity>
         <View style={styles.headerTitleContainer}>
           <Typography variant="h2" color={colors.text}>Experience</Typography>
           <Typography variant="caption" color={colors.textSecondary}>My professional journey so far</Typography>
