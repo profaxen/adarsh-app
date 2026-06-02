@@ -14,7 +14,7 @@ import {
   FileText,
   ExternalLink
 } from 'lucide-react-native';
-import { SPACING } from '../constants/theme';
+import { SPACING, RADIUS, SHADOWS } from '../constants/theme';
 import { Typography } from '../components/common/Typography';
 import { Button } from '../components/common/Button';
 import { useTheme } from '../context/ThemeContext';

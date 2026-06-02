@@ -16,7 +16,7 @@ import {
   Layout,
   Briefcase
 } from 'lucide-react-native';
-import { SPACING } from '../constants/theme';
+import { SPACING, RADIUS, SHADOWS } from '../constants/theme';
 import { Typography } from '../components/common/Typography';
 import { Card } from '../components/common/Card';
 import { ACHIEVEMENTS } from '../data/data';
