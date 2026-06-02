@@ -1,17 +1,17 @@
 export const COLORS = {
-  primary: '#6366f1', // Indigo 500
-  primaryLight: '#818cf8', // Indigo 400
-  primaryDark: '#4f46e5', // Indigo 600
-  secondary: '#3b82f6', // Blue 500
-  accent: '#a855f7', // Purple 500
+  primary: '#4F46E5', // Indigo 600
+  primaryLight: '#818CF8', // Indigo 400
+  primaryDark: '#3730A3', // Indigo 800
+  secondary: '#0EA5E9', // Sky 500
+  accent: '#8B5CF6', // Violet 500
   
   background: '#FFFFFF',
   surface: '#F8FAFC', // Slate 50
   card: '#FFFFFF',
   
   text: '#0F172A', // Slate 900
-  textSecondary: '#64748B', // Slate 500
-  textMuted: '#94A3B8', // Slate 400
+  textSecondary: '#475569', // Slate 600
+  textMuted: '#64748B', // Slate 500
   
   border: '#E2E8F0', // Slate 200
   divider: '#F1F5F9', // Slate 100

@@ -15,7 +15,8 @@ import {
   Type, 
   Info,
   ChevronRight,
-  Share2
+  Share2,
+  Zap
 } from 'lucide-react-native';
 import { SPACING, RADIUS } from '../constants/theme';
 import { Typography } from '../components/common/Typography';

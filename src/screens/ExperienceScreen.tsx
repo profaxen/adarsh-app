@@ -20,7 +20,7 @@ import {
 } from '../constants/theme';
 import { Typography } from '../components/common/Typography';
 import { Card } from '../components/common/Card';
-import { EXPERIENCE, EDUCATION } from '../data/data';
+import { EXPERIENCE } from '../data/data';
 import { useTheme } from '../context/ThemeContext';
 
 const { width: SCREEN_WIDTH } = Dimensions.get('window');
@@ -62,9 +62,7 @@ export const ExperienceScreen = ({ navigation }: any) => {
           <Typography variant="h2" color={colors.text}>Experience</Typography>
           <Typography variant="caption" color={colors.textSecondary}>My professional journey so far</Typography>
         </View>
-        <TouchableOpacity style={[styles.iconButton, { backgroundColor: colors.surface, borderColor: colors.border }]}>
-          <Download size={24} color={colors.text} />
-        </TouchableOpacity>
+        <View style={{ width: 40 }} />
       </Animated.View>
 
       {/* View Toggle */}
@@ -167,29 +165,6 @@ export const ExperienceScreen = ({ navigation }: any) => {
           ))}
         </View>
       )}
-
-      {/* Education Section */}
-      <Animated.View entering={FadeInLeft.delay(800).duration(600)}>
-        <Typography variant="h3" style={StyleSheet.flatten([styles.sectionTitle, { marginTop: SPACING.xl }])} color={colors.text}>Education</Typography>
-      </Animated.View>
-      <View style={styles.educationList}>
-        {EDUCATION.map((edu, idx) => (
-          <Animated.View key={idx} entering={FadeInDown.delay(900 + (idx * 150)).duration(600)}>
-            <Card style={[styles.eduCard, { backgroundColor: colors.card, borderColor: colors.border }]} variant="outlined">
-              <View style={styles.eduHeader}>
-                <Typography variant="bodyBold" color={colors.primary}>{edu.period}</Typography>
-                {edu.score && (
-                  <View style={[styles.scoreBadge, { backgroundColor: colors.primary }]}>
-                    <Typography variant="label" color="#FFFFFF" style={{ fontSize: 9 }}>{edu.score}</Typography>
-                  </View>
-                )}
-              </View>
-              <Typography variant="subtitle" style={styles.eduDegree} color={colors.text}>{edu.degree}</Typography>
-              <Typography variant="caption" color={colors.textSecondary}>{edu.institution}</Typography>
-            </Card>
-          </Animated.View>
-        ))}
-      </View>
 
       {/* Stats Summary at bottom */}
       <View style={styles.bottomStats}>

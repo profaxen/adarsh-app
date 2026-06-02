@@ -65,12 +65,12 @@ export const AchievementsScreen = ({ navigation }: any) => {
         style={styles.statsRow}
       >
         <Card style={[styles.summaryCard, { backgroundColor: colors.card }]} padding="md">
-          <Typography variant="h2" color={colors.primary}>2nd</Typography>
-          <Typography variant="caption" color={colors.textSecondary}>QFEST Rank</Typography>
+          <Typography variant="h2" color={colors.primary}>10+</Typography>
+          <Typography variant="caption" color={colors.textSecondary}>AI Solutions</Typography>
         </Card>
         <Card style={[styles.summaryCard, { backgroundColor: colors.card }]} padding="md">
-          <Typography variant="h2" color={colors.accent}>5+</Typography>
-          <Typography variant="caption" color={colors.textSecondary}>Certificates</Typography>
+          <Typography variant="h2" color={colors.accent}>15+</Typography>
+          <Typography variant="caption" color={colors.textSecondary}>Projects Built</Typography>
         </Card>
       </Animated.View>
 

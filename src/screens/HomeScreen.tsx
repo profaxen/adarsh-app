@@ -108,13 +108,13 @@ export const HomeScreen = ({ navigation }: any) => {
         {/* Action Buttons */}
         <Animated.View entering={FadeInDown.delay(400).duration(800)} style={styles.actionRow}>
           <Button 
-            title="Resume" 
-            onPress={() => navigation.navigate('Resume')} 
-            icon={Download} 
+            title="View Projects" 
+            onPress={() => navigation.navigate('Projects')} 
+            icon={ChevronRight} 
             style={styles.actionButton}
           />
           <Button 
-            title="Contact" 
+            title="Contact Me" 
             onPress={() => navigation.navigate('Contact')} 
             variant="outline" 
             icon={Send} 
@@ -156,10 +156,10 @@ export const HomeScreen = ({ navigation }: any) => {
         {/* Stats Section */}
         <View style={styles.statsGrid}>
           {[
-            { label: 'Projects', value: PROFILE.stats.projects, color: colors.primary },
+            { label: 'Projects Built', value: PROFILE.stats.projects, color: colors.primary },
             { label: 'Technologies', value: PROFILE.stats.technologies, color: colors.accent },
-            { label: 'QFEST Position', value: PROFILE.stats.qfestPosition, color: colors.success },
-            { label: 'CGPA', value: PROFILE.stats.cgpa, color: colors.warning },
+            { label: 'AI Solutions', value: PROFILE.stats.aiSolutions, color: colors.success },
+            { label: 'Mobile Apps', value: PROFILE.stats.mobileApps, color: colors.warning },
           ].map((stat, i) => (
             <Card 
               key={stat.label} 

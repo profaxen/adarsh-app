@@ -7,7 +7,8 @@ import {
   KeyboardAvoidingView, 
   Platform,
   FlatList,
-  ActivityIndicator
+  ActivityIndicator,
+  ScrollView
 } from 'react-native';
 import { 
   ChevronLeft, 
@@ -41,7 +42,7 @@ export const AIChatScreen = ({ navigation }: any) => {
   const [messages, setMessages] = useState<Message[]>([
     {
       id: '1',
-      text: `Hey there! I'm Adarsh's AI Assistant. I've got all the insights into his projects, skills, and hackathon wins. What would you like to know about him? 🚀`,
+      text: `Hello. I am Adarsh's AI Assistant. How may I assist you with information regarding his professional expertise and projects?`,
       sender: 'ai',
       timestamp: new Date(),
     },
@@ -50,10 +51,25 @@ export const AIChatScreen = ({ navigation }: any) => {
   const [isTyping, setIsTyping] = useState(false);
   const flatListRef = useRef<FlatList>(null);
 
-  const handleSend = async () => {
-    if (inputText.trim() === '' || isTyping) return;
+  const quickReplies = [
+    "Tell me about your projects",
+    "What are your technical skills?",
+    "How can I contact Adarsh?",
+    "What is your expertise in AI?",
+  ];
 
-    const userText = inputText.trim();
+  const handleQuickReply = (text: string) => {
+    setInputText(text);
+    // Automatically send if preferred, or just set text
+    // For better UX, let's send it
+    handleSend(text);
+  };
+
+  const handleSend = async (textOverride?: string) => {
+    const textToSend = textOverride || inputText;
+    if (textToSend.trim() === '' || isTyping) return;
+
+    const userText = textToSend.trim();
     const userMessage: Message = {
       id: Date.now().toString(),
       text: userText,
@@ -184,6 +200,26 @@ export const AIChatScreen = ({ navigation }: any) => {
 
         {/* Input Area */}
         <View style={[styles.inputContainer, { backgroundColor: colors.card, borderTopColor: colors.border }]}>
+          {/* Quick Replies */}
+          {!isTyping && messages.length < 5 && (
+            <ScrollView 
+              horizontal 
+              showsHorizontalScrollIndicator={false} 
+              style={styles.quickReplyContainer}
+              contentContainerStyle={styles.quickReplyContent}
+            >
+              {quickReplies.map((reply, index) => (
+                <TouchableOpacity 
+                  key={index} 
+                  style={[styles.quickReplyChip, { backgroundColor: colors.surface, borderColor: colors.border }]}
+                  onPress={() => handleQuickReply(reply)}
+                >
+                  <Typography variant="label" color={colors.primary}>{reply}</Typography>
+                </TouchableOpacity>
+              ))}
+            </ScrollView>
+          )}
+
           <View style={[styles.inputWrapper, { backgroundColor: colors.surface, borderColor: colors.border }]}>
             <TextInput
               style={[styles.input, { color: colors.text }]}
@@ -194,16 +230,16 @@ export const AIChatScreen = ({ navigation }: any) => {
               multiline
             />
             <TouchableOpacity 
-              style={[styles.sendButton, { backgroundColor: colors.primary, opacity: isTyping ? 0.6 : 1 }]} 
-              onPress={handleSend}
-              disabled={isTyping}
+              style={[styles.sendButton, { backgroundColor: colors.primary, opacity: (isTyping || inputText.trim() === '') ? 0.6 : 1 }]} 
+              onPress={() => handleSend()}
+              disabled={isTyping || inputText.trim() === ''}
             >
               <Send size={20} color="#FFFFFF" />
             </TouchableOpacity>
           </View>
           <View style={styles.disclaimer}>
              <Typography variant="caption" color={colors.textMuted} align="center">
-                <Sparkles size={10} color={colors.textMuted} /> Powered by Llama 3.3 & Adarsh's Brain
+                <Sparkles size={10} color={colors.textMuted} /> Powered by Llama 3.3 & Adarsh's Professional Knowledge
               </Typography>
           </View>
         </View>
@@ -290,6 +326,19 @@ const styles = StyleSheet.create({
   inputContainer: {
     padding: SPACING.lg,
     borderTopWidth: 1,
+  },
+  quickReplyContainer: {
+    marginBottom: SPACING.md,
+  },
+  quickReplyContent: {
+    paddingRight: SPACING.lg,
+    gap: SPACING.sm,
+  },
+  quickReplyChip: {
+    paddingHorizontal: 12,
+    paddingVertical: 8,
+    borderRadius: RADIUS.full,
+    borderWidth: 1,
   },
   inputWrapper: {
     flexDirection: 'row',

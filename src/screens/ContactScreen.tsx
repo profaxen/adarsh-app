@@ -75,13 +75,6 @@ export const ContactScreen = ({ navigation }: any) => {
       onPress: handleCall 
     },
     { 
-      icon: Linkedin, 
-      label: 'LinkedIn', 
-      value: 'Adarsh Tiwari', 
-      color: '#0077B5', 
-      onPress: () => Linking.openURL('https://' + PROFILE.linkedin) 
-    },
-    { 
       icon: Github, 
       label: 'GitHub', 
       value: 'profaxen', 
@@ -114,7 +107,11 @@ export const ContactScreen = ({ navigation }: any) => {
       {/* Contact Info Grid */}
       <View style={styles.contactGrid}>
         {contactMethods.map((method, idx) => (
-          <Animated.View key={method.label} entering={ZoomIn.delay(400 + (idx * 100)).duration(600)} style={{ flex: 1, minWidth: '45%' }}>
+          <Animated.View 
+            key={method.label} 
+            entering={ZoomIn.delay(400 + (idx * 100)).duration(600)} 
+            style={styles.gridItem}
+          >
             <Card 
               style={[styles.contactCard, { backgroundColor: colors.card, borderColor: colors.border }]} 
               padding="md"
@@ -244,12 +241,15 @@ const styles = StyleSheet.create({
   contactGrid: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    gap: SPACING.md,
+    justifyContent: 'space-between',
     marginBottom: SPACING.xl,
   },
+  gridItem: {
+    width: '48%',
+    marginBottom: SPACING.md,
+  },
   contactCard: {
-    flex: 1,
-    minWidth: '45%',
+    width: '100%',
     alignItems: 'center',
   },
   contactIconContainer: {

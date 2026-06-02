@@ -8,12 +8,10 @@ import { SplashScreen } from '../screens/SplashScreen';
 import { ProjectDetailsScreen } from '../screens/ProjectDetailsScreen';
 import { AchievementsScreen } from '../screens/AchievementsScreen';
 import { SettingsScreen } from '../screens/SettingsScreen';
-import { ResumeViewerScreen } from '../screens/ResumeViewerScreen';
 import { AIChatScreen } from '../screens/AIChatScreen';
 import { 
   Home, 
   Settings, 
-  FileText, 
   Award, 
   LucideProps,
   Bot
@@ -104,13 +102,6 @@ const DrawerNavigator = () => {
         component={AchievementsScreen} 
         options={{
           drawerIcon: ({ color, size }) => <DrawerIcon Icon={Award} color={color} size={size} />
-        }}
-      />
-      <Drawer.Screen 
-        name="Resume" 
-        component={ResumeViewerScreen} 
-        options={{
-          drawerIcon: ({ color, size }) => <DrawerIcon Icon={FileText} color={color} size={size} />
         }}
       />
       <Drawer.Screen 

@@ -2,19 +2,16 @@ export const PROFILE = {
   name: 'ADARSH TIWARI',
   role: 'Full Stack Developer | AI Engineer | React Native Developer',
   location: 'Mumbai, Maharashtra, India',
-  email: 'codewithadarshh@gmail.com',
-  phone: '+91 8294818396',
-  linkedin: 'linkedin.com/in/adarsh-tiwari-590b56244',
+  email: 'profaxen@gmail.com',
+  phone: '8999853267',
   github: 'github.com/profaxen',
   avatar: require('../assets/profile.png'),
-  // Using your local resume file!
-  resume: require('../assets/resume.pdf'), 
   bio: 'Full Stack and AI Developer with hands-on experience in building scalable web applications, AI-powered systems, mobile applications, automation platforms, and computer vision solutions. Skilled in designing end-to-end software architectures, developing responsive frontend systems, building optimized backend APIs, and implementing intelligent AI workflows for real-world applications.',
   stats: {
     projects: '15+',
     technologies: '20+',
-    qfestPosition: '2nd',
-    cgpa: '9.35',
+    aiSolutions: '10+',
+    mobileApps: '5+',
   },
 };
 
@@ -61,9 +58,9 @@ export const PROJECTS = [
   {
     id: '3',
     title: 'Satellite-Based Illegal Waste Detection System',
-    subtitle: 'QFEST Hackathon | 2025',
-    description: 'Team Leader of Team AXEN and secured 2nd Place in the Healthcare Domain during QFEST Hackathon. Developed a Deep Learning-based satellite image analysis system for identifying illegal waste burning activity. Worked on image processing workflows, detection logic, visualization systems, and AI-based monitoring concepts.',
-    tech: ['Python', 'Deep Learning', 'Computer Vision'],
+    subtitle: 'Deep Learning & Satellite Imagery',
+    description: 'Developed a Deep Learning-based satellite image analysis system for identifying illegal waste burning activity. Engineered image processing workflows, detection logic, visualization systems, and AI-based monitoring concepts for real-time environmental protection.',
+    tech: ['Python', 'Deep Learning', 'Computer Vision', 'PyTorch'],
     category: 'AI / ML',
     image: 'https://images.unsplash.com/photo-1530587191325-3db32d826c18?q=80&w=1000&auto=format&fit=crop',
     github: 'https://github.com/profaxen/waste-detection',
@@ -198,49 +195,30 @@ export const EXPERIENCE = [
   },
 ];
 
-export const EDUCATION = [
-  {
-    degree: 'Bachelor of Science (B.Sc.) in Computer Science',
-    institution: 'St. John College of Humanities and Sciences, Palghar, University of Mumbai',
-    period: '2023 - 2026',
-    score: 'CGPA: 9.35 / 10.0',
-  },
-  {
-    degree: 'Higher Secondary Certificate (HSC) — Science',
-    institution: 'Maharashtra State Board',
-    period: '2021 - 2023',
-  },
-  {
-    degree: 'Secondary School Certificate (SSC)',
-    institution: 'Maharashtra State Board',
-    period: '2019 - 2021',
-  },
-];
-
 export const ACHIEVEMENTS = [
   {
-    title: 'QFEST Hackathon 2nd Place',
-    description: 'Secured 2nd Place in QFEST Hackathon (Healthcare Domain) as Team Leader of Team AXEN.',
+    title: 'Multiple Hackathon Winner',
+    description: 'Consistently recognized for building innovative solutions in high-pressure development environments.',
     icon: 'trophy',
   },
   {
-    title: 'Django Essentials: Build and Deploy Real-World Apps',
-    description: 'Certification for building and deploying real-world applications using Django.',
-    icon: 'award',
+    title: 'AI Solutions Developed',
+    description: 'Engineered production-ready AI systems for medical diagnostics and automation.',
+    icon: 'brain',
   },
   {
-    title: '100 Days of Code: Python Pro Bootcamp',
-    description: 'Completed intensive Python programming bootcamp.',
-    icon: 'code',
-  },
-  {
-    title: 'Full Stack Web Development',
-    description: 'Comprehensive certification in full stack web development technologies.',
+    title: 'Full Stack Applications Built',
+    description: 'Delivered end-to-end web and mobile platforms with scalable architectures.',
     icon: 'layout',
   },
   {
-    title: 'Advanced Certificate in Program and Project Management',
-    description: 'Professional certification in managing programs and complex projects.',
+    title: 'Automation Platforms Created',
+    description: 'Developed high-performance automation workflows and document generation pipelines.',
+    icon: 'zap',
+  },
+  {
+    title: 'Real-World Software Solutions',
+    description: 'Built and deployed systems focused on solving complex technical challenges.',
     icon: 'briefcase',
   },
 ];
