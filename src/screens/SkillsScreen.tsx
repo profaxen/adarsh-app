@@ -2,7 +2,8 @@ import React, { useState } from 'react';
 import { 
   View, 
   StyleSheet, 
-  TouchableOpacity
+  TouchableOpacity,
+  Dimensions
 } from 'react-native';
 import { 
   ChevronLeft, 
