@@ -1,12 +1,9 @@
 import React, { useState } from 'react';
 import { 
   View, 
-  ScrollView, 
   StyleSheet, 
-  TouchableOpacity, 
-  Dimensions 
+  TouchableOpacity
 } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
 import { 
   ChevronLeft, 
   Filter, 
@@ -25,11 +22,20 @@ import {
   Crown,
   Palette
 } from 'lucide-react-native';
-import { SPACING, RADIUS, SHADOWS } from '../constants/theme';
+import { SPACING, RADIUS } from '../constants/theme';
 import { Typography } from '../components/common/Typography';
 import { Card } from '../components/common/Card';
 import { SKILLS } from '../data/data';
 import { useTheme } from '../context/ThemeContext';
+import { ScreenWrapper } from '../components/common/ScreenWrapper';
+import Animated, { 
+  FadeInDown, 
+  FadeIn,
+  useSharedValue,
+  useAnimatedStyle,
+  withDelay,
+  withTiming
+} from 'react-native-reanimated';
 
 const { width } = Dimensions.get('window');
 
@@ -51,24 +57,34 @@ const SkillIcon = ({ name, color }: { name: string, color: string }) => {
   }
 };
 
-import { ScreenWrapper } from '../components/common/ScreenWrapper';
+const AnimatedProgress = ({ level, color, delay }: { level: number, color: string, delay: number }) => {
+  const width = useSharedValue(0);
+  
+  React.useEffect(() => {
+    width.value = withDelay(delay, withTiming(level, { duration: 1000 }));
+  }, [level]);
+
+  const animatedStyle = useAnimatedStyle(() => ({
+    width: `${width.value}%`,
+  }));
+
+  return (
+    <View style={styles.progressContainer}>
+      <View style={[styles.progressBar, { backgroundColor: color + '20' }]}>
+        <Animated.View style={[styles.progressFill, animatedStyle, { backgroundColor: color }]} />
+      </View>
+      <Typography variant="label" color={color} style={styles.levelText}>{level}%</Typography>
+    </View>
+  );
+};
 
 export const SkillsScreen = ({ navigation }: any) => {
   const { colors } = useTheme();
   const [activeTab, setActiveTab] = useState<'technical' | 'professional'>('technical');
 
-  const renderProgressBar = (level: number, color: string) => (
-    <View style={styles.progressContainer}>
-      <View style={[styles.progressBar, { backgroundColor: color + '20' }]}>
-        <View style={[styles.progressFill, { width: `${level}%`, backgroundColor: color }]} />
-      </View>
-      <Typography variant="label" color={color} style={styles.levelText}>{level}%</Typography>
-    </View>
-  );
-
   const header = (
     <>
-      <View style={styles.header}>
+      <Animated.View entering={FadeIn.duration(600)} style={styles.header}>
         <TouchableOpacity 
           style={[styles.iconButton, { backgroundColor: colors.surface, borderColor: colors.border }]}
           onPress={() => navigation.goBack()}
@@ -82,10 +98,10 @@ export const SkillsScreen = ({ navigation }: any) => {
         <TouchableOpacity style={[styles.iconButton, { backgroundColor: colors.surface, borderColor: colors.border }]}>
           <Filter size={24} color={colors.text} />
         </TouchableOpacity>
-      </View>
+      </Animated.View>
 
       {/* Custom Tab Switcher */}
-      <View style={[styles.tabContainer, { backgroundColor: colors.surface }]}>
+      <Animated.View entering={FadeInDown.delay(200).duration(600)} style={[styles.tabContainer, { backgroundColor: colors.surface }]}>
         <TouchableOpacity 
           style={[styles.tab, activeTab === 'technical' && [styles.activeTab, { backgroundColor: colors.card }]]}
           onPress={() => setActiveTab('technical')}
@@ -112,7 +128,7 @@ export const SkillsScreen = ({ navigation }: any) => {
             Professional Skills
           </Typography>
         </TouchableOpacity>
-      </View>
+      </Animated.View>
     </>
   );
 
@@ -120,44 +136,48 @@ export const SkillsScreen = ({ navigation }: any) => {
     <ScreenWrapper header={header} contentContainerStyle={styles.scrollContent}>
       {activeTab === 'technical' ? (
         SKILLS.technical.map((category, idx) => (
-          <Card key={idx} style={[styles.skillCategoryCard, { backgroundColor: colors.card }]} padding="lg">
-            <View style={styles.categoryHeader}>
-              <View style={[styles.categoryIconContainer, { backgroundColor: colors.primary + '10' }]}>
-                <SkillIcon name={category.category} color={colors.primary} />
-              </View>
-              <View style={styles.categoryInfo}>
-                <Typography variant="h3" color={colors.text}>{category.category}</Typography>
-                <View style={[styles.badgeContainer, { backgroundColor: colors.primary + '15' }]}>
-                  <Typography variant="label" color={colors.primary} style={styles.badge}>Expert</Typography>
+          <Animated.View key={idx} entering={FadeInDown.delay(400 + (idx * 150)).duration(600)}>
+            <Card style={[styles.skillCategoryCard, { backgroundColor: colors.card }]} padding="lg">
+              <View style={styles.categoryHeader}>
+                <View style={[styles.categoryIconContainer, { backgroundColor: colors.primary + '10' }]}>
+                  <SkillIcon name={category.category} color={colors.primary} />
                 </View>
-              </View>
-            </View>
-            
-            <View style={styles.skillsList}>
-              {category.skills.map((skill, sIdx) => (
-                <View key={sIdx} style={styles.skillItem}>
-                  <View style={styles.skillInfo}>
-                    <Typography variant="bodyBold" color={colors.text}>{skill.name}</Typography>
+                <View style={styles.categoryInfo}>
+                  <Typography variant="h3" color={colors.text}>{category.category}</Typography>
+                  <View style={[styles.badgeContainer, { backgroundColor: colors.primary + '15' }]}>
+                    <Typography variant="label" color={colors.primary} style={styles.badge}>Expert</Typography>
                   </View>
-                  {renderProgressBar(skill.level, colors.primary)}
                 </View>
-              ))}
-            </View>
-          </Card>
+              </View>
+              
+              <View style={styles.skillsList}>
+                {category.skills.map((skill, sIdx) => (
+                  <View key={sIdx} style={styles.skillItem}>
+                    <View style={styles.skillInfo}>
+                      <Typography variant="bodyBold" color={colors.text}>{skill.name}</Typography>
+                    </View>
+                    <AnimatedProgress level={skill.level} color={colors.primary} delay={600 + (idx * 200) + (sIdx * 100)} />
+                  </View>
+                ))}
+              </View>
+            </Card>
+          </Animated.View>
         ))
       ) : (
         <View style={styles.professionalSkillsGrid}>
           {SKILLS.professional.map((skill, idx) => (
-            <Card key={idx} style={[styles.profSkillCard, { backgroundColor: colors.card }]} padding="md">
-              <View style={[styles.profIconContainer, { backgroundColor: colors.accent + '10' }]}>
-                <SkillIcon name={skill.name} color={colors.accent} />
-              </View>
-              <Typography variant="bodyBold" style={styles.profSkillName} color={colors.text}>{skill.name}</Typography>
-              <Typography variant="caption" color={colors.textSecondary} align="center">
-                Core strength and soft skill
-              </Typography>
-              {renderProgressBar(skill.level, colors.accent)}
-            </Card>
+            <Animated.View key={idx} entering={FadeInDown.delay(400 + (idx * 100)).duration(600)} style={{ flex: 1, minWidth: '45%' }}>
+              <Card style={[styles.profSkillCard, { backgroundColor: colors.card }]} padding="md">
+                <View style={[styles.profIconContainer, { backgroundColor: colors.accent + '10' }]}>
+                  <SkillIcon name={skill.name} color={colors.accent} />
+                </View>
+                <Typography variant="bodyBold" style={styles.profSkillName} color={colors.text}>{skill.name}</Typography>
+                <Typography variant="caption" color={colors.textSecondary} align="center">
+                  Core strength and soft skill
+                </Typography>
+                <AnimatedProgress level={skill.level} color={colors.accent} delay={600 + (idx * 100)} />
+              </Card>
+            </Animated.View>
           ))}
         </View>
       )}

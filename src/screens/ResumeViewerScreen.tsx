@@ -3,44 +3,37 @@ import {
   View, 
   StyleSheet, 
   TouchableOpacity, 
-  ActivityIndicator,
   Alert,
   Share as RNShare,
   Linking,
   Image
 } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
 import { 
   ChevronLeft, 
-  Download, 
   Share2,
   FileText,
   ExternalLink
 } from 'lucide-react-native';
-import { SPACING, RADIUS } from '../constants/theme';
+import { SPACING } from '../constants/theme';
 import { Typography } from '../components/common/Typography';
 import { Button } from '../components/common/Button';
-import WebView from 'react-native-webview';
 import { useTheme } from '../context/ThemeContext';
 import { PROFILE } from '../data/data';
 
+import { ScreenWrapper } from '../components/common/ScreenWrapper';
+import Animated, { FadeInDown, FadeIn, ZoomIn } from 'react-native-reanimated';
+
 export const ResumeViewerScreen = ({ navigation }: any) => {
   const { colors } = useTheme();
-  const [loading, setLoading] = React.useState(true);
   
   // Resolve the resume source (handle both local require and remote URL)
   const resumeSource = Image.resolveAssetSource(PROFILE.resume);
   const resumeUrl = resumeSource?.uri;
-  const isLocalAsset = typeof PROFILE.resume === 'number';
-
-  // Google Docs Viewer ONLY works with public URLs
-  const googleDocsUrl = !isLocalAsset 
-    ? `https://docs.google.com/viewer?url=${encodeURIComponent(resumeUrl)}&embedded=true`
-    : null;
 
   const handleDownload = async () => {
     try {
       if (resumeUrl) {
+        // Use Linking for direct browser/viewer access
         await Linking.openURL(resumeUrl);
       } else {
         Alert.alert('Error', 'Resume file not found.');
@@ -64,40 +57,42 @@ export const ResumeViewerScreen = ({ navigation }: any) => {
     }
   };
 
-  return (
-    <SafeAreaView style={[styles.container, { backgroundColor: colors.background }]}>
-      {/* Header */}
-      <View style={styles.header}>
-        <TouchableOpacity 
-          style={[styles.iconButton, { backgroundColor: colors.surface, borderColor: colors.border }]}
-          onPress={() => navigation.goBack()}
-        >
-          <ChevronLeft size={24} color={colors.text} />
-        </TouchableOpacity>
-        <Typography variant="h2" color={colors.text}>Resume</Typography>
-        <TouchableOpacity 
-          style={[styles.iconButton, { backgroundColor: colors.surface, borderColor: colors.border }]}
-          onPress={handleShare}
-        >
-          <Share2 size={24} color={colors.text} />
-        </TouchableOpacity>
-      </View>
+  const header = (
+    <View style={styles.header}>
+      <TouchableOpacity 
+        style={[styles.iconButton, { backgroundColor: colors.surface, borderColor: colors.border }]}
+        onPress={() => navigation.goBack()}
+      >
+        <ChevronLeft size={24} color={colors.text} />
+      </TouchableOpacity>
+      <Typography variant="h2" color={colors.text}>Resume</Typography>
+      <TouchableOpacity 
+        style={[styles.iconButton, { backgroundColor: colors.surface, borderColor: colors.border }]}
+        onPress={handleShare}
+      >
+        <Share2 size={24} color={colors.text} />
+      </TouchableOpacity>
+    </View>
+  );
 
-      <View style={[styles.viewerContainer, { backgroundColor: colors.surface, borderColor: colors.border }]}>
+  return (
+    <ScreenWrapper header={header}>
+      <Animated.View entering={FadeInDown.delay(200).duration(800)} style={[styles.viewerContainer, { backgroundColor: colors.card, borderColor: colors.border }]}>
         <View style={styles.localContainer}>
-          <View style={[styles.iconCircle, { backgroundColor: colors.primary + '15' }]}>
-            <FileText size={64} color={colors.primary} />
-          </View>
-          <Typography variant="h2" color={colors.text} style={{ marginTop: 24 }}>
+          <Animated.View entering={ZoomIn.delay(400).duration(600)} style={[styles.iconCircle, { backgroundColor: colors.primary + '15' }]}>
+            <FileText size={80} color={colors.primary} />
+          </Animated.View>
+          
+          <Typography variant="h2" color={colors.text} style={{ marginTop: 32 }}>
             Adarsh's Resume
           </Typography>
           <Typography variant="body" color={colors.textSecondary} align="center" style={styles.localDescription}>
-            Professional Resume - Full Stack Developer & AI Engineer
+            Full Stack Developer & AI Engineer Portfolio
           </Typography>
           
-          <View style={styles.actionCard}>
-            <Typography variant="caption" color={colors.textMuted} align="center" style={{ marginBottom: 20 }}>
-              The file is ready to be viewed or downloaded.
+          <Animated.View entering={FadeInDown.delay(600).duration(600)} style={styles.actionCard}>
+            <Typography variant="caption" color={colors.textMuted} align="center" style={{ marginBottom: 24 }}>
+              Tap below to view the official PDF document.
             </Typography>
             <Button 
               title="View & Download PDF" 
@@ -105,27 +100,24 @@ export const ResumeViewerScreen = ({ navigation }: any) => {
               icon={ExternalLink}
               style={{ width: '100%' }}
             />
-          </View>
+          </Animated.View>
         </View>
-      </View>
+      </Animated.View>
 
-      <View style={styles.footer}>
+      <Animated.View entering={FadeIn.delay(1000).duration(600)} style={styles.footer}>
         <Button 
-          title="Share Resume" 
+          title="Share with Recruiters" 
           onPress={handleShare} 
           variant="outline"
           icon={Share2} 
           style={styles.downloadButton}
         />
-      </View>
-    </SafeAreaView>
+      </Animated.View>
+    </ScreenWrapper>
   );
 };
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
   header: {
     flexDirection: 'row',
     justifyContent: 'space-between',
@@ -147,14 +139,6 @@ const styles = StyleSheet.create({
     borderRadius: RADIUS.lg,
     overflow: 'hidden',
     borderWidth: 1,
-  },
-  webview: {
-    flex: 1,
-  },
-  loading: {
-    ...StyleSheet.absoluteFillObject,
-    alignItems: 'center',
-    justifyContent: 'center',
   },
   localContainer: {
     flex: 1,
@@ -181,21 +165,6 @@ const styles = StyleSheet.create({
     backgroundColor: 'rgba(0,0,0,0.02)',
     borderWidth: 1,
     borderColor: 'rgba(0,0,0,0.05)',
-  },
-  localNotice: {
-    marginTop: 16,
-    paddingHorizontal: 20,
-  },
-  fallbackButton: {
-    position: 'absolute',
-    bottom: 20,
-    alignSelf: 'center',
-    backgroundColor: 'rgba(255,255,255,0.9)',
-    paddingHorizontal: 16,
-    paddingVertical: 8,
-    borderRadius: 20,
-    borderWidth: 1,
-    borderColor: 'rgba(0,0,0,0.1)',
   },
   footer: {
     padding: SPACING.lg,

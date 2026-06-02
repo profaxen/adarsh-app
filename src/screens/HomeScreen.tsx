@@ -8,16 +8,13 @@ import {
   TouchableOpacity,
   Platform 
 } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
 import { 
-  Bell, 
   Menu, 
   Download, 
   Send, 
   ChevronRight,
   Star,
-  Bot,
-  Sparkles
+  Bot
 } from 'lucide-react-native';
 import { SPACING, RADIUS, SHADOWS } from '../constants/theme';
 import { Typography } from '../components/common/Typography';
@@ -31,11 +28,19 @@ import { ScreenWrapper } from '../components/common/ScreenWrapper';
 
 const { width } = Dimensions.get('window');
 
+import Animated, { 
+  FadeInDown, 
+  FadeInRight, 
+  Layout, 
+  FadeIn,
+  SlideInUp
+} from 'react-native-reanimated';
+
 export const HomeScreen = ({ navigation }: any) => {
   const { colors, isDark } = useTheme();
 
   const header = (
-    <View style={styles.header}>
+    <Animated.View entering={SlideInUp.duration(600)} style={styles.header}>
       <TouchableOpacity 
         style={[styles.iconButton, { backgroundColor: colors.surface, borderColor: colors.border }]}
         onPress={() => (navigation as any).openDrawer()}
@@ -52,25 +57,27 @@ export const HomeScreen = ({ navigation }: any) => {
       >
         <Star size={24} color={colors.warning} fill={colors.warning + '20'} />
       </TouchableOpacity>
-    </View>
+    </Animated.View>
   );
 
   const footer = (
     /* Floating AI Assistant Button */
-    <TouchableOpacity 
-      style={[styles.fab, { backgroundColor: colors.primary }]}
-      onPress={() => navigation.navigate('AI Assistant')}
-      activeOpacity={0.8}
-    >
-      <Bot size={28} color="#FFFFFF" />
-      <View style={[styles.fabBadge, { backgroundColor: colors.success }]} />
-    </TouchableOpacity>
+    <Animated.View entering={FadeIn.delay(1000).duration(600)}>
+      <TouchableOpacity 
+        style={[styles.fab, { backgroundColor: colors.primary }]}
+        onPress={() => navigation.navigate('AI Assistant')}
+        activeOpacity={0.8}
+      >
+        <Bot size={28} color="#FFFFFF" />
+        <View style={[styles.fabBadge, { backgroundColor: colors.success }]} />
+      </TouchableOpacity>
+    </Animated.View>
   );
 
   return (
     <ScreenWrapper header={header} footer={footer} contentContainerStyle={styles.scrollContent}>
         {/* Profile Section */}
-        <View style={styles.profileSection}>
+        <Animated.View entering={FadeInDown.delay(200).duration(800)} style={styles.profileSection}>
           <View style={styles.profileInfo}>
             <Typography variant="body" color={colors.textSecondary}>Hello, I'm 👋</Typography>
             <Typography variant="h1" style={styles.name} color={colors.text}>{PROFILE.name}</Typography>
@@ -96,10 +103,10 @@ export const HomeScreen = ({ navigation }: any) => {
               <View style={[styles.onlineStatus, { backgroundColor: colors.success, borderColor: colors.background }]} />
             </View>
           </View>
-        </View>
+        </Animated.View>
 
         {/* Action Buttons */}
-        <View style={styles.actionRow}>
+        <Animated.View entering={FadeInDown.delay(400).duration(800)} style={styles.actionRow}>
           <Button 
             title="Resume" 
             onPress={() => navigation.navigate('Resume')} 
@@ -113,139 +120,146 @@ export const HomeScreen = ({ navigation }: any) => {
             icon={Send} 
             style={styles.actionButton}
           />
-        </View>
+        </Animated.View>
 
         {/* AI Chat Invitation Card - Enhanced */}
-        <TouchableOpacity 
-          style={styles.aiCardContainer} 
-          onPress={() => navigation.navigate('AI Assistant')}
-          activeOpacity={0.9}
-        >
+        <Animated.View entering={FadeInDown.delay(600).duration(800)}>
+          <TouchableOpacity 
+            style={styles.aiCardContainer} 
+            onPress={() => navigation.navigate('AI Assistant')}
+            activeOpacity={0.9}
+          >
+            <LinearGradient
+              colors={[colors.primary, colors.accent]}
+              start={{ x: 0, y: 0 }}
+              end={{ x: 1, y: 1 }}
+              style={styles.aiCard}
+            >
+              <View style={styles.aiCardContent}>
+                <View style={styles.aiIconContainer}>
+                  <Bot size={32} color="#FFFFFF" />
+                </View>
+                <View style={styles.aiTextContainer}>
+                  <Typography variant="subtitle" color="#FFFFFF">Chat with my AI Assistant</Typography>
+                  <Typography variant="caption" color="rgba(255,255,255,0.9)">
+                    Ask me about projects, skills, or hiring
+                  </Typography>
+                </View>
+                <View style={styles.aiSparkle}>
+                  <ChevronRight size={24} color="#FFFFFF" />
+                </View>
+              </View>
+            </LinearGradient>
+          </TouchableOpacity>
+        </Animated.View>
+
+        {/* Stats Section */}
+        <View style={styles.statsGrid}>
+          {[
+            { label: 'Projects', value: PROFILE.stats.projects, color: colors.primary },
+            { label: 'Technologies', value: PROFILE.stats.technologies, color: colors.accent },
+            { label: 'QFEST Position', value: PROFILE.stats.qfestPosition, color: colors.success },
+            { label: 'CGPA', value: PROFILE.stats.cgpa, color: colors.warning },
+          ].map((stat, i) => (
+            <Card 
+              key={stat.label} 
+              delay={800 + (i * 100)} 
+              style={[styles.statCard, { backgroundColor: colors.card }]} 
+              padding="lg"
+            >
+              <Typography variant="h2" color={stat.color}>{stat.value}</Typography>
+              <Typography variant="caption" color={colors.textSecondary}>{stat.label}</Typography>
+            </Card>
+          ))}
+        </View>
+
+        {/* Tech Stack Preview */}
+        <Animated.View entering={FadeInRight.delay(1200).duration(800)}>
+          <View style={styles.sectionHeader}>
+            <Typography variant="h3" color={colors.text}>Tech Stack Overview</Typography>
+            <TouchableOpacity onPress={() => navigation.navigate('Skills')}>
+              <Typography variant="bodyBold" color={colors.primary}>View All</Typography>
+            </TouchableOpacity>
+          </View>
+          <ScrollView 
+            horizontal 
+            showsHorizontalScrollIndicator={false} 
+            contentContainerStyle={styles.techStackContent}
+          >
+            {TECH_STACK.slice(0, 8).map((tech, index) => (
+              <Card 
+                key={index} 
+                variant="outlined" 
+                animate={false} 
+                style={[styles.techChip, { backgroundColor: colors.card, borderColor: colors.border }]} 
+                padding="sm"
+              >
+                <Typography variant="bodyBold" color={colors.text}>{tech.name}</Typography>
+              </Card>
+            ))}
+          </ScrollView>
+        </Animated.View>
+
+        {/* Featured Projects */}
+        <Animated.View entering={FadeInDown.delay(1400).duration(800)}>
+          <View style={styles.sectionHeader}>
+            <Typography variant="h3" color={colors.text}>Featured Projects</Typography>
+            <TouchableOpacity onPress={() => navigation.navigate('Projects')}>
+              <Typography variant="bodyBold" color={colors.primary}>View All</Typography>
+            </TouchableOpacity>
+          </View>
+          <ScrollView 
+            horizontal 
+            showsHorizontalScrollIndicator={false} 
+            contentContainerStyle={styles.projectsContent}
+            snapToInterval={width * 0.7 + SPACING.md}
+            decelerationRate="fast"
+          >
+            {PROJECTS.slice(0, 3).map((project, i) => (
+              <Card 
+                key={project.id} 
+                delay={1600 + (i * 200)}
+                style={[styles.projectCard, { backgroundColor: colors.card }]} 
+                padding="none"
+                onPress={() => navigation.navigate('ProjectDetails', { projectId: project.id })}
+              >
+                <Image source={{ uri: project.image }} style={styles.projectImage} />
+                <View style={[styles.projectBadge, { backgroundColor: colors.primary }]}>
+                  <Typography variant="label" color="#FFFFFF" style={{ fontSize: 10 }}>{project.category}</Typography>
+                </View>
+                <View style={styles.projectInfo}>
+                  <Typography variant="bodyBold" numberOfLines={1} color={colors.text}>{project.title}</Typography>
+                  <Typography variant="caption" color={colors.textSecondary} numberOfLines={2} style={styles.projectDesc}>
+                    {project.description}
+                  </Typography>
+                </View>
+              </Card>
+            ))}
+          </ScrollView>
+        </Animated.View>
+
+        {/* Premium Quote Banner */}
+        <Animated.View entering={FadeInDown.delay(1800).duration(800)}>
           <LinearGradient
             colors={[colors.primary, colors.accent]}
             start={{ x: 0, y: 0 }}
             end={{ x: 1, y: 1 }}
-            style={styles.aiCard}
+            style={styles.quoteBanner}
           >
-            <View style={styles.aiCardContent}>
-              <View style={styles.aiIconContainer}>
-                <Bot size={32} color="#FFFFFF" />
-              </View>
-              <View style={styles.aiTextContainer}>
-                <Typography variant="subtitle" color="#FFFFFF">Chat with my AI Assistant</Typography>
-                <Typography variant="caption" color="rgba(255,255,255,0.9)">
-                  Ask me about projects, skills, or hiring
-                </Typography>
-              </View>
-              <View style={styles.aiSparkle}>
-                <ChevronRight size={24} color="#FFFFFF" />
-              </View>
-            </View>
+            <Typography variant="bodyBold" color="#FFFFFF" style={styles.quoteText}>
+              "Crafting intelligent solutions with code, AI, and creativity."
+            </Typography>
+            <Image 
+              source={{ uri: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=500&auto=format&fit=crop' }} 
+              style={styles.quoteImage} 
+            />
           </LinearGradient>
-        </TouchableOpacity>
-
-        {/* Stats Section */}
-        <View style={styles.statsGrid}>
-          <Card style={[styles.statCard, { backgroundColor: colors.card }]} padding="lg">
-            <Typography variant="h2" color={colors.primary}>{PROFILE.stats.projects}</Typography>
-            <Typography variant="caption" color={colors.textSecondary}>Projects</Typography>
-          </Card>
-          <Card style={[styles.statCard, { backgroundColor: colors.card }]} padding="lg">
-            <Typography variant="h2" color={colors.accent}>{PROFILE.stats.technologies}</Typography>
-            <Typography variant="caption" color={colors.textSecondary}>Technologies</Typography>
-          </Card>
-          <Card style={[styles.statCard, { backgroundColor: colors.card }]} padding="lg">
-            <Typography variant="h2" color={colors.success}>{PROFILE.stats.qfestPosition}</Typography>
-            <Typography variant="caption" color={colors.textSecondary}>QFEST Position</Typography>
-          </Card>
-          <Card style={[styles.statCard, { backgroundColor: colors.card }]} padding="lg">
-            <Typography variant="h2" color={colors.warning}>{PROFILE.stats.cgpa}</Typography>
-            <Typography variant="caption" color={colors.textSecondary}>CGPA</Typography>
-          </Card>
-        </View>
-
-        {/* Tech Stack Preview */}
-        <View style={styles.sectionHeader}>
-          <Typography variant="h3" color={colors.text}>Tech Stack Overview</Typography>
-          <TouchableOpacity onPress={() => navigation.navigate('Skills')}>
-            <Typography variant="bodyBold" color={colors.primary}>View All</Typography>
-          </TouchableOpacity>
-        </View>
-        <ScrollView 
-          horizontal 
-          showsHorizontalScrollIndicator={false} 
-          contentContainerStyle={styles.techStackContent}
-        >
-          {TECH_STACK.slice(0, 8).map((tech, index) => (
-            <Card key={index} variant="outlined" style={[styles.techChip, { backgroundColor: colors.card, borderColor: colors.border }]} padding="sm">
-              <Typography variant="bodyBold" color={colors.text}>{tech.name}</Typography>
-            </Card>
-          ))}
-          <TouchableOpacity onPress={() => navigation.navigate('Skills')}>
-            <Card variant="outlined" style={[styles.techChip, { backgroundColor: colors.card, borderColor: colors.border }]} padding="sm">
-              <Typography variant="bodyBold" color={colors.primary}>+ more</Typography>
-            </Card>
-          </TouchableOpacity>
-        </ScrollView>
-
-        {/* Featured Projects */}
-        <View style={styles.sectionHeader}>
-          <Typography variant="h3" color={colors.text}>Featured Projects</Typography>
-          <TouchableOpacity onPress={() => navigation.navigate('Projects')}>
-            <Typography variant="bodyBold" color={colors.primary}>View All</Typography>
-          </TouchableOpacity>
-        </View>
-        <ScrollView 
-          horizontal 
-          showsHorizontalScrollIndicator={false} 
-          contentContainerStyle={styles.projectsContent}
-          snapToInterval={width * 0.7 + SPACING.md}
-          decelerationRate="fast"
-        >
-          {PROJECTS.slice(0, 3).map((project) => (
-            <Card 
-              key={project.id} 
-              style={[styles.projectCard, { backgroundColor: colors.card }]} 
-              padding="none"
-              onPress={() => navigation.navigate('ProjectDetails', { projectId: project.id })}
-            >
-              <Image source={{ uri: project.image }} style={styles.projectImage} />
-              <View style={[styles.projectBadge, { backgroundColor: colors.primary }]}>
-                <Typography variant="label" color="#FFFFFF" style={{ fontSize: 10 }}>{project.category}</Typography>
-              </View>
-              <View style={styles.projectInfo}>
-                <Typography variant="bodyBold" numberOfLines={1} color={colors.text}>{project.title}</Typography>
-                <Typography variant="caption" color={colors.textSecondary} numberOfLines={2} style={styles.projectDesc}>
-                  {project.description}
-                </Typography>
-              </View>
-            </Card>
-          ))}
-        </ScrollView>
-
-        {/* Premium Quote Banner */}
-        <LinearGradient
-          colors={[colors.primary, colors.accent]}
-          start={{ x: 0, y: 0 }}
-          end={{ x: 1, y: 1 }}
-          style={styles.quoteBanner}
-        >
-          <Typography variant="bodyBold" color="#FFFFFF" style={styles.quoteText}>
-            "Crafting intelligent solutions with code, AI, and creativity."
-          </Typography>
-          <Image 
-            source={{ uri: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=500&auto=format&fit=crop' }} 
-            style={styles.quoteImage} 
-          />
-        </LinearGradient>
+        </Animated.View>
     </ScreenWrapper>
   );
 };
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
   scrollContent: {
     paddingHorizontal: SPACING.lg,
   },

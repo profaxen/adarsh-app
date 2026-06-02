@@ -1,16 +1,13 @@
 import React, { useEffect } from 'react';
-import { View, StyleSheet, Dimensions, Animated } from 'react-native';
-import { SPACING, RADIUS } from '../constants/theme';
+import { View, StyleSheet, Animated } from 'react-native';
 import { Typography } from '../components/common/Typography';
 import { Zap } from 'lucide-react-native';
 import { useTheme } from '../context/ThemeContext';
 
-const { height } = Dimensions.get('window');
-
 export const SplashScreen = ({ navigation }: any) => {
   const { colors } = useTheme();
-  const fadeAnim = new Animated.Value(0);
-  const scaleAnim = new Animated.Value(0.8);
+  const fadeAnim = React.useRef(new Animated.Value(0)).current;
+  const scaleAnim = React.useRef(new Animated.Value(0.8)).current;
 
   useEffect(() => {
     Animated.parallel([

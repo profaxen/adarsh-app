@@ -9,19 +9,25 @@ import {
   FlatList,
   ActivityIndicator
 } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
 import { 
   ChevronLeft, 
   Send, 
   Bot, 
   User as UserIcon,
   Sparkles,
-  RefreshCcw
+  Trash2
 } from 'lucide-react-native';
 import { SPACING, RADIUS, SHADOWS } from '../constants/theme';
 import { Typography } from '../components/common/Typography';
 import { useTheme } from '../context/ThemeContext';
 import { getAIResponse } from '../utils/AiService';
+import { ScreenWrapper } from '../components/common/ScreenWrapper';
+import Animated, { 
+  FadeIn, 
+  Layout,
+  SlideInRight,
+  SlideInLeft
+} from 'react-native-reanimated';
 
 interface Message {
   id: string;
@@ -82,10 +88,14 @@ export const AIChatScreen = ({ navigation }: any) => {
   const renderMessage = ({ item }: { item: Message }) => {
     const isAI = item.sender === 'ai';
     return (
-      <View style={[
-        styles.messageWrapper,
-        isAI ? styles.aiWrapper : styles.userWrapper
-      ]}>
+      <Animated.View 
+        entering={isAI ? SlideInLeft.duration(400) : SlideInRight.duration(400)}
+        layout={Layout.springify()}
+        style={[
+          styles.messageWrapper,
+          isAI ? styles.aiWrapper : styles.userWrapper
+        ]}
+      >
         {isAI && (
           <View style={[styles.avatar, { backgroundColor: colors.primary }]}>
             <Bot size={16} color="#FFFFFF" />
@@ -118,35 +128,36 @@ export const AIChatScreen = ({ navigation }: any) => {
             <UserIcon size={16} color="#FFFFFF" />
           </View>
         )}
-      </View>
+      </Animated.View>
     );
   };
 
-  return (
-    <SafeAreaView style={[styles.container, { backgroundColor: colors.background }]}>
-      {/* Header */}
-      <View style={styles.header}>
-        <TouchableOpacity 
-          style={[styles.iconButton, { backgroundColor: colors.surface, borderColor: colors.border }]}
-          onPress={() => navigation.goBack()}
-        >
-          <ChevronLeft size={24} color={colors.text} />
-        </TouchableOpacity>
-        <View style={styles.headerTitle}>
-          <Typography variant="h3" color={colors.text}>AI Assistant</Typography>
-          <View style={styles.onlineRow}>
-            <View style={styles.onlineDot} />
-            <Typography variant="caption" color={colors.success}>Always Online</Typography>
-          </View>
+  const header = (
+    <Animated.View entering={FadeIn.duration(600)} style={styles.header}>
+      <TouchableOpacity 
+        style={[styles.iconButton, { backgroundColor: colors.surface, borderColor: colors.border }]}
+        onPress={() => navigation.goBack()}
+      >
+        <ChevronLeft size={24} color={colors.text} />
+      </TouchableOpacity>
+      <View style={styles.headerTitle}>
+        <Typography variant="h2" color={colors.text}>AI Assistant</Typography>
+        <View style={styles.onlineRow}>
+          <View style={[styles.onlineDot, { backgroundColor: colors.success }]} />
+          <Typography variant="caption" color={colors.textSecondary}>Online | Powered by Groq</Typography>
         </View>
-        <TouchableOpacity 
-          style={[styles.iconButton, { backgroundColor: colors.surface, borderColor: colors.border }]}
-          onPress={() => setMessages([messages[0]])}
-        >
-          <RefreshCcw size={20} color={colors.text} />
-        </TouchableOpacity>
       </View>
+      <TouchableOpacity 
+        style={[styles.iconButton, { backgroundColor: colors.surface, borderColor: colors.border }]}
+        onPress={() => setMessages([messages[0]])}
+      >
+        <Trash2 size={20} color={colors.error || colors.text} />
+      </TouchableOpacity>
+    </Animated.View>
+  );
 
+  return (
+    <ScreenWrapper header={header} scrollable={false} keyboardAvoiding={false}>
       {/* Chat Area */}
       <KeyboardAvoidingView 
         style={{ flex: 1 }} 
@@ -197,7 +208,7 @@ export const AIChatScreen = ({ navigation }: any) => {
           </View>
         </View>
       </KeyboardAvoidingView>
-    </SafeAreaView>
+    </ScreenWrapper>
   );
 };
 

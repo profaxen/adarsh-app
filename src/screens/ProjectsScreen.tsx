@@ -1,13 +1,10 @@
 import React, { useState } from 'react';
 import { 
   View, 
-  ScrollView, 
   StyleSheet, 
   TouchableOpacity, 
-  Image, 
-  FlatList 
+  Image
 } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
 import { 
   ChevronLeft, 
   Filter, 
@@ -28,6 +25,13 @@ const CATEGORIES = ['All Projects', 'AI / ML', 'Full Stack', 'Mobile', 'Other'];
 
 import { ScreenWrapper } from '../components/common/ScreenWrapper';
 
+import Animated, { 
+  FadeInDown, 
+  FadeIn,
+  Layout,
+  SlideInRight
+} from 'react-native-reanimated';
+
 export const ProjectsScreen = ({ navigation }: any) => {
   const { colors } = useTheme();
   const [activeCategory, setActiveCategory] = useState('All Projects');
@@ -38,7 +42,7 @@ export const ProjectsScreen = ({ navigation }: any) => {
 
   const header = (
     <>
-      <View style={styles.header}>
+      <Animated.View entering={FadeIn.duration(600)} style={styles.header}>
         <TouchableOpacity 
           style={[styles.iconButton, { backgroundColor: colors.surface, borderColor: colors.border }]}
           onPress={() => navigation.goBack()}
@@ -52,10 +56,10 @@ export const ProjectsScreen = ({ navigation }: any) => {
         <TouchableOpacity style={[styles.iconButton, { backgroundColor: colors.surface, borderColor: colors.border }]}>
           <Filter size={24} color={colors.text} />
         </TouchableOpacity>
-      </View>
+      </Animated.View>
 
       {/* Categories */}
-      <View>
+      <Animated.View entering={SlideInRight.delay(200).duration(600)}>
         <ScrollView 
           horizontal 
           showsHorizontalScrollIndicator={false} 
@@ -80,75 +84,78 @@ export const ProjectsScreen = ({ navigation }: any) => {
             </TouchableOpacity>
           ))}
         </ScrollView>
-      </View>
+      </Animated.View>
     </>
   );
 
   return (
     <ScreenWrapper header={header} scrollable={false}>
-      <FlatList
+      <Animated.FlatList
+        itemLayoutAnimation={Layout.springify()}
         data={filteredProjects}
         keyExtractor={(item) => item.id}
         contentContainerStyle={styles.listContent}
         showsVerticalScrollIndicator={false}
-        renderItem={({ item }) => (
-          <Card 
-            style={[styles.projectCard, { backgroundColor: colors.card }]} 
-            padding="none"
-            onPress={() => navigation.navigate('ProjectDetails', { projectId: item.id })}
-          >
-            <View style={styles.projectImageContainer}>
-              <Image source={{ uri: item.image }} style={styles.projectImage} />
-              <View style={[styles.projectBadge, { backgroundColor: colors.primary }]}>
-                <Typography variant="label" color="#FFFFFF" style={{ fontSize: 10 }}>{item.category}</Typography>
-              </View>
-              <TouchableOpacity style={[styles.favoriteButton, { backgroundColor: colors.card }]}>
-                <Star size={18} color={colors.primary} fill={colors.primary} />
-              </TouchableOpacity>
-            </View>
-            
-            <View style={styles.projectInfo}>
-              <Typography variant="h3" color={colors.text}>{item.title}</Typography>
-              {item.subtitle && (
-                <Typography variant="caption" color={colors.primary} style={styles.projectSubtitle}>
-                  {item.subtitle}
-                </Typography>
-              )}
-              <Typography variant="body" color={colors.textSecondary} style={styles.projectDesc}>
-                {item.description}
-              </Typography>
-              
-              <View style={styles.techRow}>
-                {item.tech.map((t, i) => (
-                  <Chip key={i} label={t} />
-                ))}
-              </View>
-
-              <View style={styles.actionRow}>
-                <Button 
-                  title="GitHub" 
-                  onPress={() => {}} 
-                  variant="outline" 
-                  size="sm" 
-                  icon={Github} 
-                  style={styles.actionButton}
-                />
-                <Button 
-                  title="Live Demo" 
-                  onPress={() => {}} 
-                  size="sm" 
-                  icon={ExternalLink} 
-                  style={styles.actionButton}
-                />
-                <TouchableOpacity 
-                  style={[styles.detailsButton, { backgroundColor: colors.surface }]}
-                  onPress={() => navigation.navigate('ProjectDetails', { projectId: item.id })}
-                >
-                  <ChevronRight size={20} color={colors.textMuted} />
+        renderItem={({ item, index }) => (
+          <Animated.View entering={FadeInDown.delay(300 + (index * 100)).duration(600)}>
+            <Card 
+              style={[styles.projectCard, { backgroundColor: colors.card }]} 
+              padding="none"
+              onPress={() => navigation.navigate('ProjectDetails', { projectId: item.id })}
+            >
+              <View style={styles.projectImageContainer}>
+                <Image source={{ uri: item.image }} style={styles.projectImage} />
+                <View style={[styles.projectBadge, { backgroundColor: colors.primary }]}>
+                  <Typography variant="label" color="#FFFFFF" style={{ fontSize: 10 }}>{item.category}</Typography>
+                </View>
+                <TouchableOpacity style={[styles.favoriteButton, { backgroundColor: colors.card }]}>
+                  <Star size={18} color={colors.primary} fill={colors.primary} />
                 </TouchableOpacity>
               </View>
-            </View>
-          </Card>
+              
+              <View style={styles.projectInfo}>
+                <Typography variant="h3" color={colors.text}>{item.title}</Typography>
+                {item.subtitle && (
+                  <Typography variant="caption" color={colors.primary} style={styles.projectSubtitle}>
+                    {item.subtitle}
+                  </Typography>
+                )}
+                <Typography variant="body" color={colors.textSecondary} style={styles.projectDesc}>
+                  {item.description}
+                </Typography>
+                
+                <View style={styles.techRow}>
+                  {item.tech.map((t, i) => (
+                    <Chip key={i} label={t} />
+                  ))}
+                </View>
+
+                <View style={styles.actionRow}>
+                  <Button 
+                    title="GitHub" 
+                    onPress={() => {}} 
+                    variant="outline" 
+                    size="sm" 
+                    icon={Github} 
+                    style={styles.actionButton}
+                  />
+                  <Button 
+                    title="Live Demo" 
+                    onPress={() => {}} 
+                    size="sm" 
+                    icon={ExternalLink} 
+                    style={styles.actionButton}
+                  />
+                  <TouchableOpacity 
+                    style={[styles.detailsButton, { backgroundColor: colors.surface }]}
+                    onPress={() => navigation.navigate('ProjectDetails', { projectId: item.id })}
+                  >
+                    <ChevronRight size={20} color={colors.textMuted} />
+                  </TouchableOpacity>
+                </View>
+              </View>
+            </Card>
+          </Animated.View>
         )}
         ListFooterComponent={<View style={{ height: 120 }} />}
       />
@@ -157,9 +164,6 @@ export const ProjectsScreen = ({ navigation }: any) => {
 };
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
   header: {
     flexDirection: 'row',
     justifyContent: 'space-between',

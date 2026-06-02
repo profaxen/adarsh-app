@@ -1,27 +1,21 @@
 import React from 'react';
 import { 
   View, 
-  ScrollView, 
   StyleSheet, 
   TouchableOpacity,
   Dimensions
 } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
 import { 
   ChevronLeft, 
   Download, 
   Briefcase, 
   User, 
   Code, 
-  Book,
-  LayoutGrid,
-  History as TimelineIcon
+  Book
 } from 'lucide-react-native';
 import { 
-  COLORS, 
   SPACING, 
-  RADIUS, 
-  SHADOWS 
+  RADIUS
 } from '../constants/theme';
 import { Typography } from '../components/common/Typography';
 import { Card } from '../components/common/Card';
@@ -42,13 +36,21 @@ const ExpIcon = ({ name, color }: { name: string, color: string }) => {
 
 import { ScreenWrapper } from '../components/common/ScreenWrapper';
 
+import Animated, { 
+  FadeInDown, 
+  FadeIn,
+  FadeInLeft,
+  Layout,
+  SlideInUp
+} from 'react-native-reanimated';
+
 export const ExperienceScreen = ({ navigation }: any) => {
   const { colors } = useTheme();
   const [viewMode, setViewMode] = React.useState<'timeline' | 'list'>('timeline');
 
   const header = (
     <>
-      <View style={styles.header}>
+      <Animated.View entering={FadeIn.duration(600)} style={styles.header}>
         <TouchableOpacity 
           style={[styles.iconButton, { backgroundColor: colors.surface, borderColor: colors.border }]}
           onPress={() => navigation.goBack()}
@@ -62,10 +64,10 @@ export const ExperienceScreen = ({ navigation }: any) => {
         <TouchableOpacity style={[styles.iconButton, { backgroundColor: colors.surface, borderColor: colors.border }]}>
           <Download size={24} color={colors.text} />
         </TouchableOpacity>
-      </View>
+      </Animated.View>
 
       {/* View Toggle */}
-      <View style={[styles.tabContainer, { backgroundColor: colors.surface }]}>
+      <Animated.View entering={FadeInDown.delay(200).duration(600)} style={[styles.tabContainer, { backgroundColor: colors.surface }]}>
         <TouchableOpacity 
           style={[styles.tab, viewMode === 'timeline' && [styles.activeTab, { backgroundColor: colors.card }]]}
           onPress={() => setViewMode('timeline')}
@@ -78,7 +80,7 @@ export const ExperienceScreen = ({ navigation }: any) => {
         >
           <Typography variant="bodyBold" color={viewMode === 'list' ? colors.primary : colors.textSecondary}>List View</Typography>
         </TouchableOpacity>
-      </View>
+      </Animated.View>
     </>
   );
 
@@ -87,10 +89,12 @@ export const ExperienceScreen = ({ navigation }: any) => {
       {viewMode === 'timeline' ? (
         <>
           {/* Experience Section */}
-          <Typography variant="h3" style={styles.sectionTitle} color={colors.text}>Professional Experience</Typography>
+          <Animated.View entering={FadeInLeft.delay(400).duration(600)}>
+            <Typography variant="h3" style={styles.sectionTitle} color={colors.text}>Professional Experience</Typography>
+          </Animated.View>
           <View style={styles.timelineContainer}>
             {EXPERIENCE.map((exp, idx) => (
-              <View key={idx} style={styles.timelineItem}>
+              <Animated.View key={idx} entering={FadeInDown.delay(500 + (idx * 150)).duration(600)} style={styles.timelineItem}>
                 {/* Left side (Timeline line) */}
                 <View style={styles.timelineLineContainer}>
                   <View style={[styles.timelineDot, { backgroundColor: colors.primary }]}>
@@ -135,78 +139,78 @@ export const ExperienceScreen = ({ navigation }: any) => {
                     </View>
                   </Card>
                 </View>
-              </View>
+              </Animated.View>
             ))}
           </View>
         </>
       ) : (
         <View style={styles.listContainer}>
           {EXPERIENCE.map((exp, idx) => (
-            <Card key={idx} style={[styles.listCard, { backgroundColor: colors.card }]} variant="outlined">
-              <View style={styles.listCardHeader}>
-                <View style={[styles.listIconContainer, { backgroundColor: colors.primary + '15' }]}>
-                  <ExpIcon name={exp.icon} color={colors.primary} />
+            <Animated.View key={idx} entering={FadeInDown.delay(400 + (idx * 100)).duration(600)}>
+              <Card style={[styles.listCard, { backgroundColor: colors.card }]} variant="outlined">
+                <View style={styles.listCardHeader}>
+                  <View style={[styles.listIconContainer, { backgroundColor: colors.primary + '15' }]}>
+                    <ExpIcon name={exp.icon} color={colors.primary} />
+                  </View>
+                  <View style={{ flex: 1 }}>
+                    <Typography variant="h3" color={colors.text}>{exp.title}</Typography>
+                    <Typography variant="bodyBold" color={colors.primaryLight}>{exp.company}</Typography>
+                  </View>
+                  <Typography variant="caption" color={colors.textMuted}>{exp.period}</Typography>
                 </View>
-                <View style={{ flex: 1 }}>
-                  <Typography variant="h3" color={colors.text}>{exp.title}</Typography>
-                  <Typography variant="bodyBold" color={colors.primaryLight}>{exp.company}</Typography>
-                </View>
-                <Typography variant="caption" color={colors.textMuted}>{exp.period}</Typography>
-              </View>
-              <Typography variant="body" color={colors.textSecondary} style={{ marginTop: 12 }}>
-                {exp.description[0]}
-              </Typography>
-            </Card>
+                <Typography variant="body" color={colors.textSecondary} style={{ marginTop: 12 }}>
+                  {exp.description[0]}
+                </Typography>
+              </Card>
+            </Animated.View>
           ))}
         </View>
       )}
 
       {/* Education Section */}
-      <Typography variant="h3" style={StyleSheet.flatten([styles.sectionTitle, { marginTop: SPACING.xl }])} color={colors.text}>Education</Typography>
+      <Animated.View entering={FadeInLeft.delay(800).duration(600)}>
+        <Typography variant="h3" style={StyleSheet.flatten([styles.sectionTitle, { marginTop: SPACING.xl }])} color={colors.text}>Education</Typography>
+      </Animated.View>
       <View style={styles.educationList}>
         {EDUCATION.map((edu, idx) => (
-          <Card key={idx} style={[styles.eduCard, { backgroundColor: colors.card, borderColor: colors.border }]} variant="outlined">
-            <View style={styles.eduHeader}>
-              <Typography variant="bodyBold" color={colors.primary}>{edu.period}</Typography>
-              {edu.score && (
-                <View style={[styles.scoreBadge, { backgroundColor: colors.primary }]}>
-                  <Typography variant="label" color="#FFFFFF" style={{ fontSize: 9 }}>{edu.score}</Typography>
-                </View>
-              )}
-            </View>
-            <Typography variant="subtitle" style={styles.eduDegree} color={colors.text}>{edu.degree}</Typography>
-            <Typography variant="caption" color={colors.textSecondary}>{edu.institution}</Typography>
-          </Card>
+          <Animated.View key={idx} entering={FadeInDown.delay(900 + (idx * 150)).duration(600)}>
+            <Card style={[styles.eduCard, { backgroundColor: colors.card, borderColor: colors.border }]} variant="outlined">
+              <View style={styles.eduHeader}>
+                <Typography variant="bodyBold" color={colors.primary}>{edu.period}</Typography>
+                {edu.score && (
+                  <View style={[styles.scoreBadge, { backgroundColor: colors.primary }]}>
+                    <Typography variant="label" color="#FFFFFF" style={{ fontSize: 9 }}>{edu.score}</Typography>
+                  </View>
+                )}
+              </View>
+              <Typography variant="subtitle" style={styles.eduDegree} color={colors.text}>{edu.degree}</Typography>
+              <Typography variant="caption" color={colors.textSecondary}>{edu.institution}</Typography>
+            </Card>
+          </Animated.View>
         ))}
       </View>
 
       {/* Stats Summary at bottom */}
       <View style={styles.bottomStats}>
-        <Card style={[styles.summaryStatCard, { backgroundColor: colors.card }]} padding="md">
-          <Typography variant="h2" color={colors.primary}>2+</Typography>
-          <Typography variant="caption" color={colors.textSecondary}>Years of Experience</Typography>
-        </Card>
-        <Card style={[styles.summaryStatCard, { backgroundColor: colors.card }]} padding="md">
-          <Typography variant="h2" color={colors.accent}>15+</Typography>
-          <Typography variant="caption" color={colors.textSecondary}>Projects Built</Typography>
-        </Card>
-        <Card style={[styles.summaryStatCard, { backgroundColor: colors.card }]} padding="md">
-          <Typography variant="h2" color={colors.success}>8+</Typography>
-          <Typography variant="caption" color={colors.textSecondary}>Happy Clients</Typography>
-        </Card>
-        <Card style={[styles.summaryStatCard, { backgroundColor: colors.card }]} padding="md">
-          <Typography variant="h2" color={colors.warning}>100%</Typography>
-          <Typography variant="caption" color={colors.textSecondary}>Commitment</Typography>
-        </Card>
+        {[
+          { label: 'Years of Experience', value: '2+', color: colors.primary },
+          { label: 'Projects Built', value: '15+', color: colors.accent },
+          { label: 'Happy Clients', value: '8+', color: colors.success },
+          { label: 'Commitment', value: '100%', color: colors.warning },
+        ].map((stat, i) => (
+          <Animated.View key={stat.label} entering={FadeInDown.delay(1200 + (i * 100)).duration(600)} style={{ flex: 1, minWidth: '45%', margin: 4 }}>
+            <Card style={[styles.summaryStatCard, { backgroundColor: colors.card, width: '100%' }]} padding="md">
+              <Typography variant="h2" color={stat.color}>{stat.value}</Typography>
+              <Typography variant="caption" color={colors.textSecondary}>{stat.label}</Typography>
+            </Card>
+          </Animated.View>
+        ))}
       </View>
     </ScreenWrapper>
   );
 };
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
   header: {
     flexDirection: 'row',
     justifyContent: 'space-between',

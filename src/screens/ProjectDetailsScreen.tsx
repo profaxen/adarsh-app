@@ -1,12 +1,18 @@
 import React from 'react';
 import { 
   View, 
-  ScrollView, 
   StyleSheet, 
   Image, 
-  Dimensions, 
   TouchableOpacity 
 } from 'react-native';
+import Animated, { 
+  FadeInDown, 
+  useSharedValue, 
+  useAnimatedStyle, 
+  interpolate, 
+  Extrapolate, 
+  useAnimatedScrollHandler 
+} from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { 
   ChevronLeft, 
@@ -14,7 +20,7 @@ import {
   ExternalLink, 
   CheckCircle2
 } from 'lucide-react-native';
-import { SPACING, RADIUS } from '../constants/theme';
+import { SPACING } from '../constants/theme';
 import { Typography } from '../components/common/Typography';
 import { Card } from '../components/common/Card';
 import { Button } from '../components/common/Button';
@@ -25,15 +31,33 @@ export const ProjectDetailsScreen = ({ route, navigation }: any) => {
   const { colors } = useTheme();
   const { projectId } = route.params || { projectId: '1' };
   const project = PROJECTS.find(p => p.id === projectId) || PROJECTS[0];
+  
+  const scrollY = useSharedValue(0);
+
+  const scrollHandler = useAnimatedScrollHandler((event) => {
+    scrollY.value = event.contentOffset.y;
+  });
+
+  const imageStyle = useAnimatedStyle(() => {
+    const scale = interpolate(scrollY.value, [-100, 0], [1.2, 1], Extrapolate.CLAMP);
+    const translateY = interpolate(scrollY.value, [-100, 0, 100], [-50, 0, 50]);
+    return {
+      transform: [{ scale }, { translateY }],
+    };
+  });
 
   return (
     <View style={[styles.container, { backgroundColor: colors.background }]}>
-      <ScrollView showsVerticalScrollIndicator={false}>
+      <Animated.ScrollView 
+        onScroll={scrollHandler}
+        scrollEventThrottle={16}
+        showsVerticalScrollIndicator={false}
+      >
         {/* Hero Image */}
         <View style={styles.heroContainer}>
-          <Image 
+          <Animated.Image 
             source={{ uri: project.image }} 
-            style={styles.heroImage} 
+            style={[styles.heroImage, imageStyle]} 
           />
           <SafeAreaView style={styles.headerActions}>
             <TouchableOpacity 
@@ -58,44 +82,50 @@ export const ProjectDetailsScreen = ({ route, navigation }: any) => {
 
         <View style={styles.content}>
           {/* Overview */}
-          <Section title="Overview" colors={colors}>
-            <Typography variant="body" color={colors.textSecondary} style={styles.description}>
-              {project.description}
-            </Typography>
-          </Section>
+          <Animated.View entering={FadeInDown.delay(200).duration(600)}>
+            <Section title="Overview" colors={colors}>
+              <Typography variant="body" color={colors.textSecondary} style={styles.description}>
+                {project.description}
+              </Typography>
+            </Section>
+          </Animated.View>
 
           {/* Tech Stack */}
-          <Section title="Tech Stack" colors={colors}>
-            <View style={styles.techGrid}>
-              {project.tech.map((t, i) => (
-                <Card key={i} variant="outlined" style={[styles.techItem, { backgroundColor: colors.card, borderColor: colors.border }]} padding="sm">
-                  <Typography variant="bodyBold" align="center" color={colors.text}>{t}</Typography>
-                </Card>
-              ))}
-            </View>
-          </Section>
+          <Animated.View entering={FadeInDown.delay(400).duration(600)}>
+            <Section title="Tech Stack" colors={colors}>
+              <View style={styles.techGrid}>
+                {project.tech.map((t, i) => (
+                  <Card key={i} variant="outlined" style={[styles.techItem, { backgroundColor: colors.card, borderColor: colors.border }]} padding="sm">
+                    <Typography variant="bodyBold" align="center" color={colors.text}>{t}</Typography>
+                  </Card>
+                ))}
+              </View>
+            </Section>
+          </Animated.View>
 
           {/* Features */}
-          <Section title="Key Features" colors={colors}>
-            <View style={styles.featureList}>
-              {[
-                'Real-time processing with low latency',
-                'Intuitive and modern user interface',
-                'Scalable backend architecture',
-                'Advanced AI/ML model integration',
-              ].map((feature, idx) => (
-                <View key={idx} style={styles.featureItem}>
-                  <CheckCircle2 size={20} color={colors.primary} />
-                  <Typography variant="body" color={colors.textSecondary} style={styles.featureText}>
-                    {feature}
-                  </Typography>
-                </View>
-              ))}
-            </View>
-          </Section>
+          <Animated.View entering={FadeInDown.delay(600).duration(600)}>
+            <Section title="Key Features" colors={colors}>
+              <View style={styles.featureList}>
+                {[
+                  'Real-time processing with low latency',
+                  'Intuitive and modern user interface',
+                  'Scalable backend architecture',
+                  'Advanced AI/ML model integration',
+                ].map((feature, idx) => (
+                  <View key={idx} style={styles.featureItem}>
+                    <CheckCircle2 size={20} color={colors.primary} />
+                    <Typography variant="body" color={colors.textSecondary} style={styles.featureText}>
+                      {feature}
+                    </Typography>
+                  </View>
+                ))}
+              </View>
+            </Section>
+          </Animated.View>
 
           {/* Action Buttons */}
-          <View style={styles.actionRow}>
+          <Animated.View entering={FadeInDown.delay(800).duration(600)} style={styles.actionRow}>
             <Button 
               title="GitHub Repository" 
               onPress={() => {}} 
@@ -109,10 +139,10 @@ export const ProjectDetailsScreen = ({ route, navigation }: any) => {
               icon={ExternalLink} 
               style={styles.actionButton}
             />
-          </View>
+          </Animated.View>
         </View>
         <View style={{ height: 40 }} />
-      </ScrollView>
+      </Animated.ScrollView>
     </View>
   );
 };

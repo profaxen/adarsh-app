@@ -1,33 +1,41 @@
 import React from 'react';
 import { 
   View, 
-  ScrollView, 
   StyleSheet, 
   TouchableOpacity,
   Switch,
-  Linking,
   Share,
-  Alert
+  Alert,
+  Platform
 } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
 import { 
   ChevronLeft, 
   Moon, 
   Palette, 
-  Zap, 
   Type, 
   Info,
   ChevronRight,
   Share2
 } from 'lucide-react-native';
-import { SPACING, RADIUS, SHADOWS } from '../constants/theme';
+import { SPACING, RADIUS } from '../constants/theme';
 import { Typography } from '../components/common/Typography';
 import { Card } from '../components/common/Card';
 import { useTheme } from '../context/ThemeContext';
 import { PROFILE } from '../data/data';
 
+import { ScreenWrapper } from '../components/common/ScreenWrapper';
+import Animated, { FadeInDown, FadeIn } from 'react-native-reanimated';
+
 export const SettingsScreen = ({ navigation }: any) => {
   const { isDark, toggleTheme, colors, animationsEnabled, setAnimationsEnabled } = useTheme();
+
+  const handleComingSoon = (feature: string) => {
+    Alert.alert(
+      '✨ Premium Feature',
+      `${feature} is part of our upcoming "Pro Pack". Stay tuned for the next update!`,
+      [{ text: 'Cool!', style: 'default' }]
+    );
+  };
 
   const handleShare = async () => {
     try {
@@ -46,14 +54,14 @@ export const SettingsScreen = ({ navigation }: any) => {
       label: 'Accent Color', 
       value: 'Indigo', 
       type: 'link',
-      onPress: () => Alert.alert('Premium Feature', 'Custom accent colors are coming soon!')
+      onPress: () => handleComingSoon('Custom accent colors')
     },
     { 
       icon: Type, 
       label: 'Font Size', 
       value: 'Medium', 
       type: 'link',
-      onPress: () => Alert.alert('Premium Feature', 'Font size customization is coming soon!')
+      onPress: () => handleComingSoon('Font size customization')
     },
     { 
       icon: Share2, 
@@ -70,21 +78,22 @@ export const SettingsScreen = ({ navigation }: any) => {
     },
   ];
 
-  return (
-    <SafeAreaView style={[styles.container, { backgroundColor: colors.background }]}>
-      {/* Header */}
-      <View style={styles.header}>
-        <TouchableOpacity 
-          style={[styles.iconButton, { backgroundColor: colors.surface, borderColor: colors.border }]}
-          onPress={() => navigation.goBack()}
-        >
-          <ChevronLeft size={24} color={colors.text} />
-        </TouchableOpacity>
-        <Typography variant="h2" color={colors.text}>Settings</Typography>
-        <View style={{ width: 40 }} />
-      </View>
+  const header = (
+    <View style={styles.header}>
+      <TouchableOpacity 
+        style={[styles.iconButton, { backgroundColor: colors.surface, borderColor: colors.border }]}
+        onPress={() => navigation.goBack()}
+      >
+        <ChevronLeft size={24} color={colors.text} />
+      </TouchableOpacity>
+      <Typography variant="h2" color={colors.text}>Settings</Typography>
+      <View style={{ width: 40 }} />
+    </View>
+  );
 
-      <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.scrollContent}>
+  return (
+    <ScreenWrapper header={header} contentContainerStyle={styles.scrollContent}>
+      <Animated.View entering={FadeInDown.delay(200).duration(600)}>
         <Typography variant="label" color={colors.textSecondary} style={styles.sectionLabel}>
           Appearance
         </Typography>
@@ -100,12 +109,12 @@ export const SettingsScreen = ({ navigation }: any) => {
             <Switch 
               value={isDark} 
               onValueChange={toggleTheme}
-              trackColor={{ false: colors.divider, true: colors.primaryLight }}
-              thumbColor={isDark ? colors.primary : '#FFFFFF'}
+              trackColor={{ false: colors.border, true: colors.primary }}
+              thumbColor={Platform.OS === 'android' ? '#FFFFFF' : undefined}
             />
           </View>
           
-          <View style={[styles.divider, { backgroundColor: colors.divider }]} />
+          <View style={[styles.divider, { backgroundColor: colors.border }]} />
           
           <View style={styles.settingItem}>
             <View style={styles.settingLeft}>
@@ -117,62 +126,67 @@ export const SettingsScreen = ({ navigation }: any) => {
             <Switch 
               value={animationsEnabled} 
               onValueChange={setAnimationsEnabled}
-              trackColor={{ false: colors.divider, true: colors.primaryLight }}
-              thumbColor={animationsEnabled ? colors.primary : '#FFFFFF'}
+              trackColor={{ false: colors.border, true: colors.primary }}
+              thumbColor={Platform.OS === 'android' ? '#FFFFFF' : undefined}
             />
           </View>
         </Card>
+      </Animated.View>
 
-        <Typography variant="label" color={colors.textSecondary} style={styles.sectionLabel}>
+      <Animated.View entering={FadeInDown.delay(400).duration(600)}>
+        <Typography variant="label" color={colors.textSecondary} style={[styles.sectionLabel, { marginTop: SPACING.xl }]}>
           Customization
         </Typography>
-
-        <Card style={{ backgroundColor: colors.card }} padding="none">
-          {settingItems.map((item, idx) => {
-            const Icon = item.icon;
-            return (
-              <React.Fragment key={idx}>
-                <TouchableOpacity style={styles.settingItem} onPress={item.onPress}>
-                  <View style={styles.settingLeft}>
-                    <View style={[styles.settingIcon, { backgroundColor: colors.primary + '10' }]}>
-                      <Icon size={20} color={colors.primary} />
-                    </View>
-                    <Typography variant="bodyBold" color={colors.text}>{item.label}</Typography>
-                  </View>
-                  <View style={styles.settingRight}>
-                    {item.value && (
-                      <Typography variant="body" color={colors.textMuted} style={styles.settingValue}>
-                        {item.value}
-                      </Typography>
-                    )}
-                    {item.type === 'link' && <ChevronRight size={18} color={colors.textMuted} />}
-                  </View>
-                </TouchableOpacity>
-                {idx !== settingItems.length - 1 && <View style={[styles.divider, { backgroundColor: colors.divider }]} />}
-              </React.Fragment>
-            );
-          })}
-        </Card>
-
-        <View style={styles.footer}>
-          <Typography variant="caption" color={colors.textMuted} align="center">
-            Designed & Developed by {PROFILE.name}
-          </Typography>
-          <Typography variant="caption" color={colors.textMuted} align="center">
-            © 2024 All Rights Reserved
-          </Typography>
-        </View>
         
-        <View style={{ height: 40 }} />
-      </ScrollView>
-    </SafeAreaView>
+        <Card style={{ backgroundColor: colors.card }} padding="none">
+          {settingItems.map((item, index) => (
+            <React.Fragment key={item.label}>
+              <TouchableOpacity 
+                style={styles.settingItem}
+                onPress={item.onPress}
+                activeOpacity={0.7}
+              >
+                <View style={styles.settingLeft}>
+                  <View style={[styles.settingIcon, { backgroundColor: colors.primary + '15' }]}>
+                    <item.icon size={20} color={colors.primary} />
+                  </View>
+                  <Typography variant="bodyBold" color={colors.text}>{item.label}</Typography>
+                </View>
+                <View style={styles.settingRight}>
+                  {item.value && (
+                    <Typography variant="body" color={colors.textSecondary} style={{ marginRight: 8 }}>
+                      {item.value}
+                    </Typography>
+                  )}
+                  {item.type === 'link' && (
+                    <ChevronRight size={18} color={colors.textMuted} />
+                  )}
+                </View>
+              </TouchableOpacity>
+              {index < settingItems.length - 1 && (
+                <View style={[styles.divider, { backgroundColor: colors.border }]} />
+              )}
+            </React.Fragment>
+          ))}
+        </Card>
+      </Animated.View>
+
+      <Animated.View 
+        entering={FadeIn.delay(800).duration(1000)}
+        style={styles.footerInfo}
+      >
+        <Typography variant="caption" color={colors.textMuted} align="center">
+          Portfolio App Version 1.0.0
+        </Typography>
+        <Typography variant="caption" color={colors.textMuted} align="center" style={{ marginTop: 4 }}>
+          Created by Adarsh Tiwari
+        </Typography>
+      </Animated.View>
+    </ScreenWrapper>
   );
 };
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
   header: {
     flexDirection: 'row',
     justifyContent: 'space-between',
@@ -227,8 +241,9 @@ const styles = StyleSheet.create({
     height: 1,
     marginHorizontal: SPACING.md,
   },
-  footer: {
+  footerInfo: {
     marginTop: SPACING.xxl,
     gap: 4,
+    paddingBottom: SPACING.xl,
   },
 });
