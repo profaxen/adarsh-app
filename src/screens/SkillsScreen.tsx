@@ -21,7 +21,8 @@ import {
   RefreshCcw,
   Clock,
   Crown,
-  Palette
+  Palette,
+  Smartphone
 } from 'lucide-react-native';
 import { SPACING, RADIUS, SHADOWS } from '../constants/theme';
 import { Typography } from '../components/common/Typography';
@@ -40,124 +41,152 @@ import Animated, {
 
 const { width: SCREEN_WIDTH } = Dimensions.get('window');
 
+import { LinearGradient } from 'expo-linear-gradient';
+
 const SkillIcon = ({ name, color }: { name: string, color: string }) => {
   switch (name) {
-    case 'Frontend': return <Monitor size={24} color={color} />;
-    case 'Backend': return <Server size={24} color={color} />;
-    case 'AI & Computer Vision': return <Brain size={24} color={color} />;
-    case 'Database & Cloud': return <Database size={24} color={color} />;
-    case 'Languages': return <Wrench size={24} color={color} />;
-    case 'Problem Solving': return <Lightbulb size={24} color={color} />;
-    case 'Communication': return <MessageCircle size={24} color={color} />;
-    case 'Teamwork': return <Users size={24} color={color} />;
-    case 'Adaptability': return <RefreshCcw size={24} color={color} />;
-    case 'Time Management': return <Clock size={24} color={color} />;
-    case 'Leadership': return <Crown size={24} color={color} />;
-    case 'Creativity': return <Palette size={24} color={color} />;
-    default: return <Zap size={24} color={color} />;
+    case 'Frontend': return <Monitor size={22} color={color} />;
+    case 'Backend': return <Server size={22} color={color} />;
+    case 'AI & Computer Vision': return <Brain size={22} color={color} />;
+    case 'Database & Cloud': return <Database size={22} color={color} />;
+    case 'Languages': return <Wrench size={22} color={color} />;
+    case 'Mobile Development': return <Smartphone size={22} color={color} />;
+    case 'Problem Solving': return <Lightbulb size={22} color={color} />;
+    case 'Communication': return <MessageCircle size={22} color={color} />;
+    case 'Teamwork': return <Users size={22} color={color} />;
+    case 'Adaptability': return <RefreshCcw size={22} color={color} />;
+    case 'Time Management': return <Clock size={22} color={color} />;
+    case 'Leadership': return <Crown size={22} color={color} />;
+    case 'Creativity': return <Palette size={22} color={color} />;
+    default: return <Zap size={22} color={color} />;
   }
 };
 
 const AnimatedProgress = ({ level, color, delay }: { level: number, color: string, delay: number }) => {
   const width = useSharedValue(0);
+  const opacity = useSharedValue(0);
   
   React.useEffect(() => {
-    width.value = withDelay(delay, withTiming(level, { duration: 1000 }));
+    width.value = withDelay(delay, withTiming(level, { duration: 1500 }));
+    opacity.value = withDelay(delay, withTiming(1, { duration: 1000 }));
   }, [level]);
 
   const animatedStyle = useAnimatedStyle(() => ({
     width: `${width.value}%`,
+    opacity: opacity.value,
   }));
 
   return (
     <View style={styles.progressContainer}>
-      <View style={[styles.progressBar, { backgroundColor: color + '20' }]}>
-        <Animated.View style={[styles.progressFill, animatedStyle, { backgroundColor: color }]} />
+      <View style={[styles.progressBar, { backgroundColor: color + '10' }]}>
+        <LinearGradient
+          colors={[color, color + '60']}
+          start={{ x: 0, y: 0 }}
+          end={{ x: 1, y: 0 }}
+          style={[StyleSheet.absoluteFill, animatedStyle, { borderRadius: RADIUS.full }]}
+        />
+        <Animated.View 
+          style={[
+            styles.progressGlow, 
+            { backgroundColor: color }, 
+            animatedStyle,
+            { left: undefined, right: 0, width: 4 }
+          ]} 
+        />
       </View>
-      <Typography variant="label" color={color} style={styles.levelText}>{level}%</Typography>
+      <View style={styles.levelBadge}>
+        <Typography variant="small" color={color} style={styles.levelText}>{level}%</Typography>
+      </View>
     </View>
   );
 };
 
 export const SkillsScreen = ({ navigation }: any) => {
-  const { colors } = useTheme();
+  const { colors, isDark } = useTheme();
   const [activeTab, setActiveTab] = useState<'technical' | 'professional'>('technical');
 
   const header = (
-    <>
+    <View style={styles.headerContainer}>
       <Animated.View entering={FadeIn.duration(600)} style={styles.header}>
         <TouchableOpacity 
           style={[styles.iconButton, { backgroundColor: colors.surface, borderColor: colors.border }]}
           onPress={() => navigation.canGoBack() ? navigation.goBack() : navigation.navigate('Home')}
         >
-          <ChevronLeft size={24} color={colors.text} />
+          <ChevronLeft size={22} color={colors.text} />
         </TouchableOpacity>
         <View style={styles.headerTitleContainer}>
-          <Typography variant="h2" color={colors.text}>Skills ✨</Typography>
-          <Typography variant="caption" color={colors.textSecondary}>Technologies and tools I work with</Typography>
+          <Typography variant="h3" color={colors.text}>Expertise</Typography>
+          <Typography variant="caption" color={colors.textMuted}>Technical & Professional Stack</Typography>
         </View>
-        <TouchableOpacity style={[styles.iconButton, { backgroundColor: colors.surface, borderColor: colors.border }]}>
-          <Filter size={24} color={colors.text} />
-        </TouchableOpacity>
+        <View style={{ width: 40 }} />
       </Animated.View>
 
-      {/* Custom Tab Switcher */}
+      {/* Premium Tab Switcher */}
       <Animated.View entering={FadeInDown.delay(200).duration(600)} style={[styles.tabContainer, { backgroundColor: colors.surface }]}>
         <TouchableOpacity 
           style={[styles.tab, activeTab === 'technical' && [styles.activeTab, { backgroundColor: colors.card }]]}
           onPress={() => setActiveTab('technical')}
         >
-          <Zap size={18} color={activeTab === 'technical' ? colors.primary : colors.textSecondary} />
+          <Zap size={16} color={activeTab === 'technical' ? colors.primary : colors.textMuted} />
           <Typography 
             variant="bodyBold" 
-            color={activeTab === 'technical' ? colors.primary : colors.textSecondary}
-            style={styles.tabText}
+            color={activeTab === 'technical' ? colors.primary : colors.textMuted}
+            style={[styles.tabText, { fontSize: 13 }]}
           >
-            Technical Skills
+            Technical
           </Typography>
         </TouchableOpacity>
         <TouchableOpacity 
           style={[styles.tab, activeTab === 'professional' && [styles.activeTab, { backgroundColor: colors.card }]]}
           onPress={() => setActiveTab('professional')}
         >
-          <Briefcase size={18} color={activeTab === 'professional' ? colors.primary : colors.textSecondary} />
+          <Briefcase size={16} color={activeTab === 'professional' ? colors.primary : colors.textMuted} />
           <Typography 
             variant="bodyBold" 
-            color={activeTab === 'professional' ? colors.primary : colors.textSecondary}
-            style={styles.tabText}
+            color={activeTab === 'professional' ? colors.primary : colors.textMuted}
+            style={[styles.tabText, { fontSize: 13 }]}
           >
-            Professional Skills
+            Professional
           </Typography>
         </TouchableOpacity>
       </Animated.View>
-    </>
+    </View>
   );
 
   return (
     <ScreenWrapper header={header} contentContainerStyle={styles.scrollContent}>
       {activeTab === 'technical' ? (
         SKILLS.technical.map((category, idx) => (
-          <Animated.View key={idx} entering={FadeInDown.delay(400 + (idx * 150)).duration(600)}>
-            <Card style={[styles.skillCategoryCard, { backgroundColor: colors.card }]} padding="lg">
+          <Animated.View key={idx} entering={FadeInDown.delay(300 + (idx * 100)).springify().damping(12)}>
+            <Card variant="premium" style={styles.skillCategoryCard} padding="none">
               <View style={styles.categoryHeader}>
-                <View style={[styles.categoryIconContainer, { backgroundColor: colors.primary + '10' }]}>
-                  <SkillIcon name={category.category} color={colors.primary} />
-                </View>
+                <LinearGradient
+                  colors={[colors.primary + '15', 'transparent']}
+                  style={styles.categoryHeaderGradient}
+                />
+                <LinearGradient
+                  colors={colors.gradients.primary}
+                  style={styles.categoryIconContainer}
+                >
+                  <SkillIcon name={category.category} color="#FFF" />
+                </LinearGradient>
                 <View style={styles.categoryInfo}>
-                  <Typography variant="h3" color={colors.text}>{category.category}</Typography>
-                  <View style={[styles.badgeContainer, { backgroundColor: colors.primary + '15' }]}>
-                    <Typography variant="label" color={colors.primary} style={styles.badge}>Expert</Typography>
-                  </View>
+                  <Typography variant="h4" color={colors.text}>{category.category}</Typography>
+                  <Typography variant="caption" color={colors.textMuted} style={{ textTransform: 'uppercase', letterSpacing: 1, fontSize: 10 }}>Expertise Layer</Typography>
+                </View>
+                <View style={[styles.badgeContainer, { backgroundColor: colors.success + '10', borderColor: colors.success + '20', borderWidth: 1 }]}>
+                  <Typography variant="label" color={colors.success} style={{ fontSize: 9 }}>ADVANCED</Typography>
                 </View>
               </View>
               
               <View style={styles.skillsList}>
                 {category.skills.map((skill, sIdx) => (
                   <View key={sIdx} style={styles.skillItem}>
-                    <View style={styles.skillInfo}>
-                      <Typography variant="bodyBold" color={colors.text}>{skill.name}</Typography>
+                    <View style={styles.skillHeaderRow}>
+                      <Typography variant="bodyBold" color={colors.text} style={{ fontSize: 14 }}>{skill.name}</Typography>
+                      <Typography variant="small" color={colors.textMuted}>{skill.level >= 90 ? 'Master' : 'Expert'}</Typography>
                     </View>
-                    <AnimatedProgress level={skill.level} color={colors.primary} delay={600 + (idx * 200) + (sIdx * 100)} />
+                    <AnimatedProgress level={skill.level} color={colors.primary} delay={500 + (idx * 150) + (sIdx * 80)} />
                   </View>
                 ))}
               </View>
@@ -167,28 +196,32 @@ export const SkillsScreen = ({ navigation }: any) => {
       ) : (
         <View style={styles.professionalSkillsGrid}>
           {SKILLS.professional.map((skill, idx) => (
-            <Animated.View key={idx} entering={FadeInDown.delay(400 + (idx * 100)).duration(600)} style={{ flex: 1, minWidth: '45%' }}>
-              <Card style={[styles.profSkillCard, { backgroundColor: colors.card }]} padding="md">
+            <Animated.View key={idx} entering={FadeInDown.delay(300 + (idx * 80)).springify().damping(12)} style={styles.profSkillCardWrapper}>
+              <Card variant="glass" style={styles.profSkillCard} padding="lg">
+                <LinearGradient
+                  colors={[colors.accent + '10', 'transparent']}
+                  style={StyleSheet.absoluteFill}
+                />
                 <View style={[styles.profIconContainer, { backgroundColor: colors.accent + '10' }]}>
                   <SkillIcon name={skill.name} color={colors.accent} />
                 </View>
-                <Typography variant="bodyBold" style={styles.profSkillName} color={colors.text}>{skill.name}</Typography>
-                <Typography variant="caption" color={colors.textSecondary} align="center">
-                  Core strength and soft skill
+                <Typography variant="bodyBold" style={styles.profSkillName} color={colors.text} align="center">
+                  {skill.name}
                 </Typography>
-                <AnimatedProgress level={skill.level} color={colors.accent} delay={600 + (idx * 100)} />
+                <AnimatedProgress level={skill.level} color={colors.accent} delay={500 + (idx * 80)} />
               </Card>
             </Animated.View>
           ))}
         </View>
       )}
+      <View style={{ height: 100 }} />
     </ScreenWrapper>
   );
 };
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
+  headerContainer: {
+    paddingBottom: SPACING.md,
   },
   header: {
     flexDirection: 'row',
@@ -211,9 +244,9 @@ const styles = StyleSheet.create({
   tabContainer: {
     flexDirection: 'row',
     marginHorizontal: SPACING.lg,
-    borderRadius: RADIUS.md,
-    padding: 4,
-    marginTop: SPACING.md,
+    borderRadius: RADIUS.lg,
+    padding: 6,
+    marginTop: SPACING.xs,
   },
   tab: {
     flex: 1,
@@ -221,7 +254,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     paddingVertical: 10,
-    borderRadius: RADIUS.sm,
+    borderRadius: RADIUS.md,
   },
   activeTab: {
     ...SHADOWS.soft,
@@ -231,85 +264,101 @@ const styles = StyleSheet.create({
   },
   scrollContent: {
     paddingHorizontal: SPACING.lg,
-    paddingTop: SPACING.lg,
+    paddingTop: SPACING.md,
   },
   skillCategoryCard: {
-    marginBottom: SPACING.lg,
+    marginBottom: SPACING.xl,
   },
   categoryHeader: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginBottom: SPACING.lg,
+    padding: SPACING.lg,
+    overflow: 'hidden',
+  },
+  categoryHeaderGradient: {
+    ...StyleSheet.absoluteFillObject,
   },
   categoryIconContainer: {
-    width: 50,
-    height: 50,
+    width: 48,
+    height: 48,
     borderRadius: RADIUS.md,
     alignItems: 'center',
     justifyContent: 'center',
+    ...SHADOWS.medium,
   },
   categoryInfo: {
     marginLeft: SPACING.md,
     flex: 1,
   },
   badgeContainer: {
-    alignSelf: 'flex-start',
-    paddingHorizontal: 8,
-    paddingVertical: 2,
-    borderRadius: 4,
-    marginTop: 2,
-  },
-  badge: {
-    fontSize: 10,
+    paddingHorizontal: 10,
+    paddingVertical: 6,
+    borderRadius: RADIUS.sm,
   },
   skillsList: {
-    gap: SPACING.md,
+    padding: SPACING.lg,
+    paddingTop: 0,
+    gap: SPACING.xl,
   },
   skillItem: {
-    gap: 4,
+    gap: SPACING.xs,
   },
-  skillInfo: {
+  skillHeaderRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
+    marginBottom: 4,
   },
   progressContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: SPACING.sm,
+    gap: SPACING.md,
   },
   progressBar: {
     flex: 1,
     height: 6,
-    borderRadius: 3,
+    borderRadius: RADIUS.full,
+    backgroundColor: 'rgba(0,0,0,0.05)',
     overflow: 'hidden',
+    position: 'relative',
   },
-  progressFill: {
-    height: '100%',
-    borderRadius: 3,
+  progressGlow: {
+    position: 'absolute',
+    top: 0,
+    bottom: 0,
+    opacity: 0.8,
+  },
+  levelBadge: {
+    minWidth: 40,
+    alignItems: 'flex-end',
   },
   levelText: {
-    width: 35,
-    textAlign: 'right',
+    fontWeight: '800',
+    fontSize: 12,
   },
   professionalSkillsGrid: {
     flexDirection: 'row',
     flexWrap: 'wrap',
     gap: SPACING.md,
   },
-  profSkillCard: {
+  profSkillCardWrapper: {
     width: (SCREEN_WIDTH - SPACING.lg * 2 - SPACING.md) / 2,
+  },
+  profSkillCard: {
+    width: '100%',
     alignItems: 'center',
   },
   profIconContainer: {
-    width: 44,
-    height: 44,
-    borderRadius: RADIUS.md,
+    width: 48,
+    height: 48,
+    borderRadius: 24,
     alignItems: 'center',
     justifyContent: 'center',
-    marginBottom: SPACING.sm,
+    marginBottom: SPACING.md,
   },
   profSkillName: {
-    marginBottom: 4,
+    fontSize: 14,
+    marginBottom: SPACING.lg,
+    height: 40,
   },
 });

@@ -30,31 +30,38 @@ import Animated, {
 
 const AchievementIcon = React.memo(({ name, color }: { name: string, color: string }) => {
   switch (name) {
-    case 'trophy': return <Trophy size={32} color={color} />;
-    case 'award': return <Award size={32} color={color} />;
-    case 'graduation-cap': return <GraduationCap size={32} color={color} />;
-    case 'rocket': return <Rocket size={32} color={color} />;
-    case 'code': return <Code size={32} color={color} />;
-    case 'layout': return <Layout size={32} color={color} />;
-    case 'briefcase': return <Briefcase size={32} color={color} />;
-    default: return <Star size={32} color={color} />;
+    case 'trophy': return <Trophy size={28} color={color} />;
+    case 'award': return <Award size={28} color={color} />;
+    case 'graduation-cap': return <GraduationCap size={28} color={color} />;
+    case 'rocket': return <Rocket size={28} color={color} />;
+    case 'code': return <Code size={28} color={color} />;
+    case 'layout': return <Layout size={28} color={color} />;
+    case 'briefcase': return <Briefcase size={28} color={color} />;
+    default: return <Star size={28} color={color} />;
   }
 });
 
+import { LinearGradient } from 'expo-linear-gradient';
+
 export const AchievementsScreen = ({ navigation }: any) => {
-  const { colors } = useTheme();
+  const { colors, isDark } = useTheme();
 
   const header = (
-    <Animated.View entering={FadeIn.duration(600)} style={styles.header}>
-      <TouchableOpacity 
-        style={[styles.iconButton, { backgroundColor: colors.surface, borderColor: colors.border }]}
-        onPress={() => navigation.canGoBack() ? navigation.goBack() : navigation.navigate('Home')}
-      >
-        <ChevronLeft size={24} color={colors.text} />
-      </TouchableOpacity>
-      <Typography variant="h2" color={colors.text}>Achievements</Typography>
-      <View style={{ width: 40 }} />
-    </Animated.View>
+    <View style={styles.headerContainer}>
+      <Animated.View entering={FadeIn.duration(600)} style={styles.header}>
+        <TouchableOpacity 
+          style={[styles.iconButton, { backgroundColor: colors.surface, borderColor: colors.border }]}
+          onPress={() => navigation.canGoBack() ? navigation.canGoBack() : navigation.navigate('Home')}
+        >
+          <ChevronLeft size={22} color={colors.text} />
+        </TouchableOpacity>
+        <View style={styles.headerTitleContainer}>
+          <Typography variant="h3" color={colors.text}>Achievements</Typography>
+          <Typography variant="caption" color={colors.textMuted}>Professional milestones</Typography>
+        </View>
+        <View style={{ width: 40 }} />
+      </Animated.View>
+    </View>
   );
 
   return (
@@ -64,13 +71,13 @@ export const AchievementsScreen = ({ navigation }: any) => {
         entering={FadeInDown.delay(200).duration(600)} 
         style={styles.statsRow}
       >
-        <Card style={[styles.summaryCard, { backgroundColor: colors.card }]} padding="md">
+        <Card variant="premium" style={styles.summaryCard} padding="md">
           <Typography variant="h2" color={colors.primary}>10+</Typography>
-          <Typography variant="caption" color={colors.textSecondary}>AI Solutions</Typography>
+          <Typography variant="label" color={colors.textMuted} style={{ fontSize: 9 }}>AI SOLUTIONS</Typography>
         </Card>
-        <Card style={[styles.summaryCard, { backgroundColor: colors.card }]} padding="md">
+        <Card variant="premium" style={styles.summaryCard} padding="md">
           <Typography variant="h2" color={colors.accent}>15+</Typography>
-          <Typography variant="caption" color={colors.textSecondary}>Projects Built</Typography>
+          <Typography variant="label" color={colors.textMuted} style={{ fontSize: 9 }}>PROJECTS BUILT</Typography>
         </Card>
       </Animated.View>
 
@@ -79,19 +86,23 @@ export const AchievementsScreen = ({ navigation }: any) => {
         {ACHIEVEMENTS.map((item, idx) => (
           <Animated.View 
             key={idx} 
-            entering={FadeInDown.delay(300 + (idx * 150)).duration(600)}
+            entering={FadeInDown.delay(300 + (idx * 150)).springify()}
           >
-            <Card style={[styles.achievementCard, { backgroundColor: colors.card }]} padding="lg">
+            <Card variant="premium" style={styles.achievementCard} padding="lg">
               <View style={styles.achievementContent}>
                 <Animated.View 
                   entering={ZoomIn.delay(500 + (idx * 150)).duration(500)}
-                  style={[styles.iconContainer, { backgroundColor: colors.primary + '10' }]}
                 >
-                  <AchievementIcon name={item.icon} color={colors.primary} />
+                  <LinearGradient
+                    colors={[colors.primary + '20', colors.primary + '05']}
+                    style={styles.iconContainer}
+                  >
+                    <AchievementIcon name={item.icon} color={colors.primary} />
+                  </LinearGradient>
                 </Animated.View>
                 <View style={styles.achievementInfo}>
-                  <Typography variant="h3" color={colors.text}>{item.title}</Typography>
-                  <Typography variant="body" color={colors.textSecondary} style={styles.itemDesc}>
+                  <Typography variant="h4" color={colors.text}>{item.title}</Typography>
+                  <Typography variant="caption" color={colors.textSecondary} style={styles.itemDesc}>
                     {item.description}
                   </Typography>
                 </View>
@@ -101,14 +112,14 @@ export const AchievementsScreen = ({ navigation }: any) => {
         ))}
       </View>
       
-      <View style={{ height: 40 }} />
+      <View style={{ height: 100 }} />
     </ScreenWrapper>
   );
 };
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
+  headerContainer: {
+    paddingBottom: SPACING.md,
   },
   header: {
     flexDirection: 'row',
@@ -116,6 +127,9 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingHorizontal: SPACING.lg,
     paddingVertical: SPACING.md,
+  },
+  headerTitleContainer: {
+    alignItems: 'center',
   },
   iconButton: {
     width: 40,
@@ -150,9 +164,9 @@ const styles = StyleSheet.create({
     gap: SPACING.lg,
   },
   iconContainer: {
-    width: 64,
-    height: 64,
-    borderRadius: 32,
+    width: 56,
+    height: 56,
+    borderRadius: 28,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -160,7 +174,7 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   itemDesc: {
-    marginTop: 4,
+    marginTop: 6,
     lineHeight: 20,
   },
 });

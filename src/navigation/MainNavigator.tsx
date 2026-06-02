@@ -14,7 +14,7 @@ import {
   Settings, 
   Award, 
   LucideProps,
-  Bot
+  Cpu
 } from 'lucide-react-native';
 import { useTheme } from '../context/ThemeContext';
 import { PROFILE } from '../data/data';
@@ -94,7 +94,7 @@ const DrawerNavigator = () => {
         name="AI Assistant" 
         component={AIChatScreen} 
         options={{
-          drawerIcon: ({ color, size }) => <DrawerIcon Icon={Bot} color={color} size={size} />
+          drawerIcon: ({ color, size }) => <DrawerIcon Icon={Cpu} color={color} size={size} />
         }}
       />
       <Drawer.Screen 

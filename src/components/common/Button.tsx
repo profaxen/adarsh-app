@@ -7,15 +7,25 @@ import {
   ActivityIndicator,
   View
 } from 'react-native';
-import { RADIUS, SPACING } from '../../constants/theme';
+import { RADIUS, SPACING, SHADOWS } from '../../constants/theme';
 import { Typography } from './Typography';
 import { LucideProps } from 'lucide-react-native';
 import { useTheme } from '../../context/ThemeContext';
+import { LinearGradient } from 'expo-linear-gradient';
+
+import Animated, { 
+  useSharedValue, 
+  useAnimatedStyle, 
+  withSpring,
+  PressableProps
+} from 'react-native-reanimated';
+
+const AnimatedPressable = Animated.createAnimatedComponent(TouchableOpacity);
 
 interface ButtonProps {
   title: string;
   onPress: () => void;
-  variant?: 'primary' | 'secondary' | 'outline' | 'ghost';
+  variant?: 'primary' | 'secondary' | 'outline' | 'ghost' | 'accent' | 'gradient' | 'premium';
   size?: 'sm' | 'md' | 'lg';
   icon?: React.FC<LucideProps>;
   iconPosition?: 'left' | 'right';
@@ -36,6 +46,8 @@ export const Button: React.FC<ButtonProps> = ({
   style,
 }) => {
   const { colors } = useTheme();
+  const scale = useSharedValue(1);
+  const opacity = useSharedValue(1);
 
   const getVariantStyles = () => {
     switch (variant) {
@@ -45,11 +57,29 @@ export const Button: React.FC<ButtonProps> = ({
           textColor: colors.primary,
           icon: colors.primary,
         };
+      case 'accent':
+        return {
+          container: [styles.primary, { backgroundColor: colors.accent }, disabled && styles.disabled, SHADOWS.medium],
+          textColor: '#FFFFFF',
+          icon: '#FFFFFF',
+        };
+      case 'gradient':
+        return {
+          container: [styles.primary, { backgroundColor: 'transparent' }, disabled && styles.disabled, SHADOWS.medium],
+          textColor: '#FFFFFF',
+          icon: '#FFFFFF',
+        };
+      case 'premium':
+        return {
+          container: [styles.primary, { backgroundColor: 'transparent' }, disabled && styles.disabled, SHADOWS.premium],
+          textColor: '#FFFFFF',
+          icon: '#FFFFFF',
+        };
       case 'outline':
         return {
-          container: [styles.outline, { borderColor: colors.primary }, disabled && styles.disabled],
-          textColor: colors.primary,
-          icon: colors.primary,
+          container: [styles.outline, { borderColor: colors.border }, disabled && styles.disabled],
+          textColor: colors.text,
+          icon: colors.text,
         };
       case 'ghost':
         return {
@@ -59,7 +89,7 @@ export const Button: React.FC<ButtonProps> = ({
         };
       default:
         return {
-          container: [styles.primary, { backgroundColor: colors.primary }, disabled && styles.disabled],
+          container: [styles.primary, { backgroundColor: colors.primary }, disabled && styles.disabled, SHADOWS.medium],
           textColor: '#FFFFFF',
           icon: '#FFFFFF',
         };
@@ -92,22 +122,27 @@ export const Button: React.FC<ButtonProps> = ({
   const vStyles = getVariantStyles();
   const sStyles = getSizeStyles();
 
-  return (
-    <TouchableOpacity
-      onPress={onPress}
-      disabled={disabled || loading}
-      style={[
-        styles.base,
-        vStyles.container,
-        sStyles.container,
-        style,
-      ]}
-      activeOpacity={0.7}
-    >
+  const animatedStyle = useAnimatedStyle(() => ({
+    transform: [{ scale: scale.value }],
+    opacity: opacity.value,
+  }));
+
+  const onPressIn = () => {
+    scale.value = withSpring(0.95, { damping: 12, stiffness: 200 });
+    opacity.value = withSpring(0.85);
+  };
+
+  const onPressOut = () => {
+    scale.value = withSpring(1, { damping: 12, stiffness: 200 });
+    opacity.value = withSpring(1);
+  };
+
+  const content = (
+    <View style={styles.content}>
       {loading ? (
         <ActivityIndicator color={vStyles.icon} size="small" />
       ) : (
-        <View style={styles.content}>
+        <>
           {Icon && iconPosition === 'left' && (
             <Icon 
               size={sStyles.iconSize} 
@@ -128,29 +163,65 @@ export const Button: React.FC<ButtonProps> = ({
               style={styles.rightIcon} 
             />
           )}
-        </View>
+        </>
       )}
-    </TouchableOpacity>
+    </View>
+  );
+
+  return (
+    <AnimatedPressable
+      onPress={onPress}
+      onPressIn={onPressIn}
+      onPressOut={onPressOut}
+      disabled={disabled || loading}
+      style={[
+        styles.base,
+        vStyles.container,
+        sStyles.container,
+        animatedStyle,
+        style,
+      ]}
+      activeOpacity={0.9}
+    >
+      {(variant === 'gradient' || variant === 'premium') ? (
+        <LinearGradient
+          colors={variant === 'premium' ? colors.gradients.premium : colors.gradients.primary}
+          start={{ x: 0, y: 0 }}
+          end={{ x: 1, y: 1 }}
+          style={[StyleSheet.absoluteFill, styles.gradient]}
+        >
+          {content}
+        </LinearGradient>
+      ) : content}
+    </AnimatedPressable>
   );
 };
 
 const styles = StyleSheet.create({
   base: {
     borderRadius: RADIUS.md,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    overflow: 'hidden',
+  },
+  gradient: {
     alignItems: 'center',
     justifyContent: 'center',
   },
   content: {
     flexDirection: 'row',
-    alignItems: 'center',
+    alignItems: 'center', 
   },
   primary: {
+    borderWidth: 0,
   },
   secondary: {
+    borderWidth: 0,
   },
   outline: {
+    borderWidth: 1.5,
     backgroundColor: 'transparent',
-    borderWidth: 1,
   },
   ghost: {
     backgroundColor: 'transparent',
@@ -159,16 +230,19 @@ const styles = StyleSheet.create({
     opacity: 0.5,
   },
   smContainer: {
+    paddingHorizontal: SPACING.md,
     paddingVertical: SPACING.xs,
-    paddingHorizontal: SPACING.sm,
+    height: 36,
   },
   mdContainer: {
+    paddingHorizontal: SPACING.lg,
     paddingVertical: SPACING.sm,
-    paddingHorizontal: SPACING.md,
+    height: 48,
   },
   lgContainer: {
+    paddingHorizontal: SPACING.xl,
     paddingVertical: SPACING.md,
-    paddingHorizontal: SPACING.lg,
+    height: 56,
   },
   leftIcon: {
     marginRight: SPACING.xs,

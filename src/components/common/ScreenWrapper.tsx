@@ -53,6 +53,8 @@ export const ScreenWrapper: React.FC<ScreenWrapperProps> = ({
     <ScrollView
       showsVerticalScrollIndicator={false}
       contentContainerStyle={[styles.scrollContent, contentContainerStyle]}
+      scrollEventThrottle={16}
+      decelerationRate="normal"
       {...scrollViewProps}
     >
       {content}

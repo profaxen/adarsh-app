@@ -6,7 +6,7 @@ import { useTheme } from '../../context/ThemeContext';
 
 interface TypographyProps {
   children: React.ReactNode;
-  variant?: 'h1' | 'h2' | 'h3' | 'subtitle' | 'body' | 'bodyBold' | 'caption' | 'label';
+  variant?: 'h1' | 'h2' | 'h3' | 'h4' | 'subtitle' | 'body' | 'bodyBold' | 'caption' | 'label' | 'small';
   color?: string;
   style?: StyleProp<TextStyle>;
   numberOfLines?: number;
@@ -32,6 +32,8 @@ export const Typography: React.FC<TypographyProps> = ({
         return styles.h2;
       case 'h3':
         return styles.h3;
+      case 'h4':
+        return styles.h4;
       case 'subtitle':
         return styles.subtitle;
       case 'bodyBold':
@@ -40,6 +42,8 @@ export const Typography: React.FC<TypographyProps> = ({
         return styles.caption;
       case 'label':
         return styles.label;
+      case 'small':
+        return styles.small;
       default:
         return styles.body;
     }
@@ -61,60 +65,74 @@ export const Typography: React.FC<TypographyProps> = ({
 
 const styles = StyleSheet.create({
   h1: {
-    fontSize: 34,
-    fontWeight: '800',
-    lineHeight: 42,
-    letterSpacing: -1.2,
+    fontSize: 38,
+    fontWeight: '900',
+    lineHeight: 46,
+    letterSpacing: -1.5,
     fontFamily: Platform.OS === 'ios' ? 'System' : 'sans-serif-medium',
   },
   h2: {
-    fontSize: 26,
-    fontWeight: '700',
-    lineHeight: 34,
-    letterSpacing: -0.8,
+    fontSize: 28,
+    fontWeight: '800',
+    lineHeight: 36,
+    letterSpacing: -1,
     fontFamily: Platform.OS === 'ios' ? 'System' : 'sans-serif-medium',
   },
   h3: {
-    fontSize: 20,
+    fontSize: 22,
+    fontWeight: '700',
+    lineHeight: 30,
+    letterSpacing: -0.6,
+    fontFamily: Platform.OS === 'ios' ? 'System' : 'sans-serif-medium',
+  },
+  h4: {
+    fontSize: 18,
     fontWeight: '600',
-    lineHeight: 28,
-    letterSpacing: -0.5,
+    lineHeight: 24,
+    letterSpacing: -0.4,
     fontFamily: Platform.OS === 'ios' ? 'System' : 'sans-serif-medium',
   },
   subtitle: {
     fontSize: 17,
     fontWeight: '500',
-    lineHeight: 24,
+    lineHeight: 26,
     letterSpacing: -0.3,
     fontFamily: Platform.OS === 'ios' ? 'System' : 'sans-serif',
   },
   body: {
     fontSize: 15,
     fontWeight: '400',
-    lineHeight: 22,
-    letterSpacing: -0.2,
+    lineHeight: 23,
+    letterSpacing: -0.1,
     fontFamily: Platform.OS === 'ios' ? 'System' : 'sans-serif',
   },
   bodyBold: {
     fontSize: 15,
-    fontWeight: '600',
-    lineHeight: 22,
-    letterSpacing: -0.2,
+    fontWeight: '700',
+    lineHeight: 23,
+    letterSpacing: -0.1,
     fontFamily: Platform.OS === 'ios' ? 'System' : 'sans-serif-medium',
   },
   caption: {
     fontSize: 13,
-    fontWeight: '400',
+    fontWeight: '500',
     lineHeight: 18,
     letterSpacing: 0,
     fontFamily: Platform.OS === 'ios' ? 'System' : 'sans-serif',
   },
+  small: {
+    fontSize: 11,
+    fontWeight: '500',
+    lineHeight: 15,
+    letterSpacing: 0.2,
+    fontFamily: Platform.OS === 'ios' ? 'System' : 'sans-serif',
+  },
   label: {
     fontSize: 12,
-    fontWeight: '700',
+    fontWeight: '800',
     lineHeight: 16,
     textTransform: 'uppercase',
-    letterSpacing: 1.5,
+    letterSpacing: 1.8,
     fontFamily: Platform.OS === 'ios' ? 'System' : 'sans-serif-condensed',
   },
 });

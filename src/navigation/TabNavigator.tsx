@@ -15,6 +15,9 @@ const TabIcon = ({ Icon, color, size }: { Icon: React.FC<LucideProps>, color: st
   <Icon color={color} size={size} />
 );
 
+import { BlurView } from 'expo-blur';
+import { StyleSheet } from 'react-native';
+
 export const TabNavigator = () => {
   const { colors, isDark } = useTheme();
 
@@ -23,20 +26,29 @@ export const TabNavigator = () => {
       screenOptions={{
         headerShown: false,
         tabBarActiveTintColor: colors.primary,
-        tabBarInactiveTintColor: isDark ? 'rgba(255,255,255,0.5)' : 'rgba(0,0,0,0.4)',
+        tabBarInactiveTintColor: colors.textMuted,
         tabBarStyle: {
-          borderTopWidth: 1,
-          borderTopColor: colors.border,
-          elevation: 8,
-          height: Platform.OS === 'ios' ? 88 : 68,
-          paddingBottom: Platform.OS === 'ios' ? 28 : 12,
-          paddingTop: 8,
-          backgroundColor: colors.card,
+          position: 'absolute',
+          borderTopWidth: 0,
+          elevation: 0,
+          height: Platform.OS === 'ios' ? 94 : 74,
+          paddingBottom: Platform.OS === 'ios' ? 34 : 14,
+          paddingTop: 10,
+          backgroundColor: isDark ? 'rgba(2, 6, 23, 0.85)' : 'rgba(255, 255, 255, 0.85)',
+          borderTopColor: 'transparent',
         },
+        tabBarBackground: () => (
+          <BlurView 
+            tint={isDark ? 'dark' : 'light'} 
+            intensity={Platform.OS === 'ios' ? 30 : 100} 
+            style={StyleSheet.absoluteFill} 
+          />
+        ),
         tabBarLabelStyle: {
-          fontSize: 11,
-          fontWeight: '600',
-          marginBottom: 4,
+          fontSize: 10,
+          fontWeight: '700',
+          marginTop: 2,
+          letterSpacing: 0.5,
         },
       }}
     >

@@ -15,7 +15,8 @@ import {
   MapPin,
   Send,
   MessageCircle,
-  ChevronLeft
+  ChevronLeft,
+  ChevronRight
 } from 'lucide-react-native';
 import { SPACING, RADIUS, SHADOWS } from '../constants/theme';
 import { Typography } from '../components/common/Typography';
@@ -23,6 +24,7 @@ import { Card } from '../components/common/Card';
 import { Button } from '../components/common/Button';
 import { PROFILE } from '../data/data';
 import { useTheme } from '../context/ThemeContext';
+import { LinearGradient } from 'expo-linear-gradient';
 import { ScreenWrapper } from '../components/common/ScreenWrapper';
 import Animated, { 
   FadeInDown, 
@@ -33,7 +35,7 @@ import Animated, {
 } from 'react-native-reanimated';
 
 export const ContactScreen = ({ navigation }: any) => {
-  const { colors } = useTheme();
+  const { colors, isDark } = useTheme();
 
   const handleWhatsApp = () => {
     const message = "Hi Adarsh, I saw your portfolio app and would like to connect!";
@@ -43,7 +45,6 @@ export const ContactScreen = ({ navigation }: any) => {
       if (supported) {
         Linking.openURL(url);
       } else {
-        // Fallback to web WhatsApp if app is not installed
         Linking.openURL(`https://wa.me/${PROFILE.phone.replace(/\D/g, '')}`);
       }
     });
@@ -62,104 +63,112 @@ export const ContactScreen = ({ navigation }: any) => {
       icon: Mail, 
       label: 'Email', 
       value: PROFILE.email, 
-      color: '#EF4444',
+      colors: colors.gradients.primary,
       onPress: handleEmail 
     },
     { 
       icon: Phone, 
       label: 'Phone', 
       value: PROFILE.phone, 
-      color: '#10B981',
+      colors: colors.gradients.secondary,
       onPress: handleCall 
     },
   ];
 
   const header = (
-    <Animated.View entering={FadeIn.duration(600)} style={styles.header}>
-      <TouchableOpacity 
-        style={[styles.iconButton, { backgroundColor: colors.surface, borderColor: colors.border }]}
-        onPress={() => navigation.canGoBack() ? navigation.goBack() : navigation.navigate('Home')}
-      >
-        <ChevronLeft size={24} color={colors.text} />
-      </TouchableOpacity>
-      <Typography variant="h2" color={colors.text}>Get in Touch</Typography>
-      <View style={{ width: 40 }} />
-    </Animated.View>
+    <View style={styles.headerContainer}>
+      <Animated.View entering={FadeIn.duration(600)} style={styles.header}>
+        <TouchableOpacity 
+          style={[styles.iconButton, { backgroundColor: colors.surface, borderColor: colors.border }]}
+          onPress={() => navigation.canGoBack() ? navigation.goBack() : navigation.navigate('Home')}
+        >
+          <ChevronLeft size={22} color={colors.text} />
+        </TouchableOpacity>
+        <View style={styles.headerTitleContainer}>
+          <Typography variant="h3" color={colors.text}>Connect</Typography>
+          <Typography variant="caption" color={colors.textMuted}>Get in touch today</Typography>
+        </View>
+        <View style={{ width: 40 }} />
+      </Animated.View>
+    </View>
   );
 
   return (
     <ScreenWrapper header={header} contentContainerStyle={styles.scrollContent}>
-      <Animated.View entering={FadeInDown.delay(200).duration(600)}>
+      <Animated.View entering={FadeInDown.springify().delay(200)}>
         <Typography variant="body" color={colors.textSecondary} align="center" style={styles.intro}>
-          Have a project in mind or want to collaborate? Feel free to reach out!
+          Ready to architect your next high-performance solution? Reach out for collaboration or professional consulting.
         </Typography>
       </Animated.View>
 
-      {/* Contact Info Grid */}
       <View style={styles.contactGrid}>
         {contactMethods.map((method, idx) => (
           <Animated.View 
             key={method.label} 
-            entering={ZoomIn.delay(400 + (idx * 100)).duration(600)} 
+            entering={FadeInDown.springify().damping(12).delay(400 + (idx * 100))} 
             style={styles.gridItem}
           >
             <Card 
-              style={[styles.contactCard, { backgroundColor: colors.card, borderColor: colors.border }]} 
-              padding="md"
+              style={styles.contactCard} 
+              padding="none"
               onPress={method.onPress}
-              variant="outlined"
+              variant="premium"
             >
-              <View style={[styles.contactIconContainer, { backgroundColor: method.color + '15' }]}>
-                <method.icon size={24} color={method.color} />
+              <View style={styles.contactCardInner}>
+                <LinearGradient
+                  colors={method.colors}
+                  style={styles.contactIconContainer}
+                >
+                  <method.icon size={20} color="#FFF" />
+                </LinearGradient>
+                <View style={{ flex: 1 }}>
+                  <Typography variant="label" color={colors.textMuted} style={{ fontSize: 9, letterSpacing: 1 }}>{method.label.toUpperCase()}</Typography>
+                  <Typography variant="bodyBold" color={colors.text} style={{ fontSize: 16 }}>{method.value}</Typography>
+                </View>
+                <View style={[styles.arrowContainer, { backgroundColor: colors.surface }]}>
+                  <ChevronRight size={16} color={colors.primary} />
+                </View>
               </View>
-              <Typography variant="bodyBold" style={styles.contactLabel} color={colors.text}>{method.label}</Typography>
-              <Typography variant="caption" color={colors.textSecondary} numberOfLines={1}>
-                {method.value}
-              </Typography>
+              <View style={[styles.contactIndicator, { backgroundColor: method.colors[0] }]} />
             </Card>
           </Animated.View>
         ))}
       </View>
 
-      {/* Contact Form */}
-      <Animated.View entering={FadeInDown.delay(800).duration(800)}>
-        <Card style={[styles.formCard, { backgroundColor: colors.card }]} padding="lg">
-          <Typography variant="h3" style={styles.formTitle} color={colors.text}>Send a Message</Typography>
+      <Animated.View entering={FadeInDown.springify().delay(700)}>
+        <Card style={styles.formCard} padding="lg" variant="glass">
+          <Typography variant="h3" style={styles.formTitle} color={colors.text}>Direct Inquiry</Typography>
           
-          <Animated.View entering={FadeInLeft.delay(1000).duration(600)} style={styles.inputGroup}>
-            <Typography variant="bodyBold" style={styles.inputLabel} color={colors.text}>Name</Typography>
-            <TextInput 
-              style={[styles.input, { backgroundColor: colors.surface, borderColor: colors.border, color: colors.text }]} 
-              placeholder="Your Name"
-              placeholderTextColor={colors.textMuted}
-            />
-          </Animated.View>
+          {[
+            { label: 'FULL NAME', placeholder: 'Enter your name' },
+            { label: 'EMAIL ADDRESS', placeholder: 'your@email.com', keyboardType: 'email-address' },
+            { label: 'MESSAGE', placeholder: 'How can we collaborate?', multiline: true },
+          ].map((field, i) => (
+            <Animated.View key={i} entering={FadeInLeft.delay(900 + (i * 100))} style={styles.inputGroup}>
+              <Typography variant="label" style={styles.inputLabel} color={colors.primary}>{field.label}</Typography>
+              <View style={[styles.inputWrapper, { backgroundColor: colors.surface, borderColor: colors.border }]}>
+                <TextInput 
+                  style={[
+                    styles.input, 
+                    field.multiline && styles.textArea,
+                    { color: colors.text }
+                  ]} 
+                  placeholder={field.placeholder}
+                  placeholderTextColor={colors.textMuted}
+                  multiline={field.multiline}
+                  numberOfLines={field.multiline ? 4 : 1}
+                  keyboardType={field.keyboardType as any}
+                  selectionColor={colors.primary}
+                />
+              </View>
+            </Animated.View>
+          ))}
 
-          <Animated.View entering={FadeInLeft.delay(1100).duration(600)} style={styles.inputGroup}>
-            <Typography variant="bodyBold" style={styles.inputLabel} color={colors.text}>Email</Typography>
-            <TextInput 
-              style={[styles.input, { backgroundColor: colors.surface, borderColor: colors.border, color: colors.text }]} 
-              placeholder="Your Email"
-              keyboardType="email-address"
-              placeholderTextColor={colors.textMuted}
-            />
-          </Animated.View>
-
-          <Animated.View entering={FadeInLeft.delay(1200).duration(600)} style={styles.inputGroup}>
-            <Typography variant="bodyBold" style={styles.inputLabel} color={colors.text}>Message</Typography>
-            <TextInput 
-              style={[styles.input, styles.textArea, { backgroundColor: colors.surface, borderColor: colors.border, color: colors.text }]} 
-              placeholder="How can I help you?"
-              multiline
-              numberOfLines={4}
-              placeholderTextColor={colors.textMuted}
-            />
-          </Animated.View>
-
-          <Animated.View entering={FadeInDown.delay(1400).duration(600)}>
+          <Animated.View entering={FadeInDown.delay(1300)}>
             <Button 
               title="Send Message" 
-              onPress={() => Alert.alert('Sent', 'Message received! Adarsh will get back to you soon.')} 
+              onPress={() => Alert.alert('Inquiry Sent', 'Adarsh will review your message and respond shortly.')} 
+              variant="premium"
               icon={Send} 
               style={styles.submitButton}
             />
@@ -167,36 +176,39 @@ export const ContactScreen = ({ navigation }: any) => {
         </Card>
       </Animated.View>
 
-      {/* Location Card */}
-      <Animated.View entering={FadeInDown.delay(1600).duration(800)}>
-        <Card style={[styles.locationCard, { backgroundColor: colors.card, borderColor: colors.border }]} variant="outlined">
-          <View style={styles.locationIcon}>
-            <MapPin size={24} color={colors.primary} />
-          </View>
+      <Animated.View entering={FadeInDown.springify().delay(1500)}>
+        <Card style={styles.locationCard} variant="premium" padding="md">
+          <LinearGradient
+            colors={[colors.primary + '20', colors.primary + '05']}
+            style={styles.locationIcon}
+          >
+            <MapPin size={20} color={colors.primary} />
+          </LinearGradient>
           <View>
-            <Typography variant="bodyBold" color={colors.text}>Location</Typography>
-            <Typography variant="body" color={colors.textSecondary}>{PROFILE.location}</Typography>
+            <Typography variant="label" color={colors.textMuted} style={{ fontSize: 9 }}>LOCATION</Typography>
+            <Typography variant="bodyBold" color={colors.text}>{PROFILE.location}</Typography>
           </View>
         </Card>
       </Animated.View>
 
-      {/* Quick Actions */}
-      <View style={styles.quickActions}>
-        <Animated.View entering={FadeInLeft.delay(1800).duration(600)} style={{ flex: 1 }}>
+      <View style={[styles.quickActions, { marginBottom: 100 }]}>
+        <Animated.View entering={FadeInLeft.delay(1700)} style={{ flex: 1 }}>
           <Button 
             title="WhatsApp" 
             onPress={handleWhatsApp} 
             variant="outline" 
             icon={MessageCircle} 
+            size="md"
             style={styles.quickActionButton}
           />
         </Animated.View>
-        <Animated.View entering={FadeInDown.delay(1900).duration(600)} style={{ flex: 1 }}>
+        <Animated.View entering={FadeInDown.delay(1800)} style={{ flex: 1 }}>
           <Button 
             title="Call Now" 
             onPress={handleCall} 
             variant="outline" 
             icon={Phone} 
+            size="md"
             style={styles.quickActionButton}
           />
         </Animated.View>
@@ -206,12 +218,18 @@ export const ContactScreen = ({ navigation }: any) => {
 };
 
 const styles = StyleSheet.create({
+  headerContainer: {
+    paddingBottom: SPACING.md,
+  },
   header: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
     paddingHorizontal: SPACING.lg,
     paddingVertical: SPACING.md,
+  },
+  headerTitleContainer: {
+    alignItems: 'center',
   },
   iconButton: {
     width: 40,
@@ -227,55 +245,77 @@ const styles = StyleSheet.create({
   },
   intro: {
     marginBottom: SPACING.xl,
-    paddingHorizontal: SPACING.md,
+    lineHeight: 22,
+    opacity: 0.8,
   },
   contactGrid: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    justifyContent: 'space-between',
+    gap: SPACING.md,
     marginBottom: SPACING.xl,
   },
   gridItem: {
     width: '100%',
-    marginBottom: SPACING.md,
   },
   contactCard: {
-    width: '100%',
+    overflow: 'hidden',
+  },
+  contactCardInner: {
+    flexDirection: 'row',
     alignItems: 'center',
+    padding: SPACING.lg,
+    gap: SPACING.md,
   },
   contactIconContainer: {
     width: 48,
     height: 48,
-    borderRadius: 24,
+    borderRadius: RADIUS.md,
     alignItems: 'center',
     justifyContent: 'center',
-    marginBottom: SPACING.sm,
+    ...SHADOWS.medium,
   },
-  contactLabel: {
-    marginBottom: 2,
+  arrowContainer: {
+    width: 32,
+    height: 32,
+    borderRadius: 16,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  contactIndicator: {
+    position: 'absolute',
+    right: 0,
+    top: '25%',
+    bottom: '25%',
+    width: 3,
+    borderTopLeftRadius: 3,
+    borderBottomLeftRadius: 3,
   },
   formCard: {
     marginBottom: SPACING.xl,
   },
   formTitle: {
-    marginBottom: SPACING.lg,
+    marginBottom: SPACING.xl,
   },
   inputGroup: {
-    marginBottom: SPACING.md,
+    marginBottom: SPACING.lg,
   },
   inputLabel: {
     marginBottom: 8,
-    fontSize: 14,
+    fontWeight: '800',
+    letterSpacing: 1.5,
+    fontSize: 10,
+  },
+  inputWrapper: {
+    borderRadius: RADIUS.md,
+    borderWidth: 1,
+    overflow: 'hidden',
   },
   input: {
-    borderWidth: 1,
-    borderRadius: RADIUS.md,
     paddingHorizontal: SPACING.md,
-    paddingVertical: 12,
-    fontSize: 14,
+    paddingVertical: 14,
+    fontSize: 15,
+    fontFamily: Platform.OS === 'ios' ? 'System' : 'sans-serif',
   },
   textArea: {
-    height: 100,
+    height: 120,
     textAlignVertical: 'top',
   },
   submitButton: {
@@ -284,15 +324,13 @@ const styles = StyleSheet.create({
   locationCard: {
     flexDirection: 'row',
     alignItems: 'center',
-    padding: SPACING.md,
     gap: SPACING.md,
     marginBottom: SPACING.xl,
   },
   locationIcon: {
-    width: 40,
-    height: 40,
-    borderRadius: 20,
-    backgroundColor: '#6366f110',
+    width: 48,
+    height: 48,
+    borderRadius: RADIUS.md,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -301,6 +339,6 @@ const styles = StyleSheet.create({
     gap: SPACING.md,
   },
   quickActionButton: {
-    flex: 1,
+    width: '100%',
   },
 });

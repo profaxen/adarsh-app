@@ -5,7 +5,7 @@ export const PROFILE = {
   email: 'codewithadarshh@gmail.com',
   phone: '8999853267',
   avatar: require('../assets/profile.png'),
-  bio: 'Professional Full Stack and AI Developer with a focus on engineering high-performance software systems. Expert in architecting scalable web platforms, intelligent AI workflows, and cross-platform mobile applications. Dedicated to delivering production-ready solutions that combine technical precision with exceptional user experiences.',
+  bio: 'Expert Full Stack and AI Developer dedicated to engineering high-performance software systems. Specializing in architecting scalable web platforms, intelligent AI workflows, and cross-platform mobile applications. My approach combines technical precision with a product-driven mindset to deliver production-ready solutions that solve complex real-world challenges.',
   stats: {
     projects: '15+',
     technologies: '20+',
@@ -56,6 +56,21 @@ export const PHILOSOPHY = [
   },
 ];
 
+export const TESTIMONIALS = [
+  {
+    id: 't1',
+    name: 'Tech Visionaries',
+    role: 'Innovation Hub',
+    content: 'Adarsh delivered an AI solution that transformed our data processing speed by 40%. His technical precision is unmatched.',
+  },
+  {
+    id: 't2',
+    name: 'Global Solutions',
+    role: 'Enterprise Partner',
+    content: 'The mobile application developed by Adarsh exceeded our expectations in both performance and user experience design.',
+  },
+];
+
 export const TECH_STACK = [
   { name: 'Python', icon: 'code' },
   { name: 'JavaScript', icon: 'code' },
@@ -98,12 +113,12 @@ export const PROJECTS = [
   },
   {
     id: '3',
-    title: 'Satellite-Based Illegal Waste Detection System',
+    title: 'WebBurn AI',
     subtitle: 'Deep Learning & Satellite Imagery',
-    description: 'Developed a Deep Learning-based satellite image analysis system for identifying illegal waste burning activity. Engineered image processing workflows, detection logic, visualization systems, and AI-based monitoring concepts for real-time environmental protection.',
+    description: 'Advanced illegal waste burning detection system using deep learning and satellite image analysis. Developed highly optimized image processing workflows to identify environmental hazards with high precision.',
     tech: ['Python', 'Deep Learning', 'Computer Vision', 'PyTorch'],
     category: 'AI / ML',
-    image: 'https://images.unsplash.com/photo-1530587191325-3db32d826c18?q=80&w=1000&auto=format&fit=crop',
+    image: 'https://images.unsplash.com/photo-1533134486753-c833f0ed4866?q=80&w=1000&auto=format&fit=crop',
     github: null,
     demo: null,
     year: '2025',

@@ -11,7 +11,10 @@ import {
   Briefcase, 
   User, 
   Code, 
-  Book
+  Book,
+  Zap,
+  Sparkles,
+  Clock
 } from 'lucide-react-native';
 import { 
   SPACING, 
@@ -27,100 +30,107 @@ const { width: SCREEN_WIDTH } = Dimensions.get('window');
 
 const ExpIcon = ({ name, color }: { name: string, color: string }) => {
   switch (name) {
-    case 'briefcase': return <Briefcase size={20} color={color} />;
-    case 'user': return <User size={20} color={color} />;
-    case 'code': return <Code size={20} color={color} />;
-    case 'book': return <Book size={20} color={color} />;
-    default: return <Briefcase size={20} color={color} />;
+    case 'briefcase': return <Briefcase size={18} color={color} />;
+    case 'user': return <User size={18} color={color} />;
+    case 'code': return <Code size={18} color={color} />;
+    case 'book': return <Book size={18} color={color} />;
+    default: return <Briefcase size={18} color={color} />;
   }
 };
 
 import { ScreenWrapper } from '../components/common/ScreenWrapper';
+import { LinearGradient } from 'expo-linear-gradient';
 
 import Animated, { 
   FadeInDown, 
   FadeIn,
   FadeInLeft,
   Layout,
-  SlideInUp
+  SlideInUp,
+  interpolate,
+  useAnimatedStyle,
+  useSharedValue,
+  withSpring
 } from 'react-native-reanimated';
 
 export const ExperienceScreen = ({ navigation }: any) => {
-  const { colors } = useTheme();
+  const { colors, isDark } = useTheme();
   const [viewMode, setViewMode] = React.useState<'timeline' | 'list'>('timeline');
 
   const header = (
-    <>
+    <View style={styles.headerContainer}>
       <Animated.View entering={FadeIn.duration(600)} style={styles.header}>
         <TouchableOpacity 
-        style={[styles.iconButton, { backgroundColor: colors.surface, borderColor: colors.border }]}
-        onPress={() => navigation.canGoBack() ? navigation.goBack() : navigation.navigate('Home')}
-      >
-        <ChevronLeft size={24} color={colors.text} />
-      </TouchableOpacity>
+          style={[styles.iconButton, { backgroundColor: colors.surface, borderColor: colors.border }]}
+          onPress={() => navigation.canGoBack() ? navigation.goBack() : navigation.navigate('Home')}
+        >
+          <ChevronLeft size={22} color={colors.text} />
+        </TouchableOpacity>
         <View style={styles.headerTitleContainer}>
-          <Typography variant="h2" color={colors.text}>Experience</Typography>
-          <Typography variant="caption" color={colors.textSecondary}>My professional journey so far</Typography>
+          <Typography variant="h3" color={colors.text}>Career Path</Typography>
+          <Typography variant="caption" color={colors.textMuted}>My professional evolution</Typography>
         </View>
         <View style={{ width: 40 }} />
       </Animated.View>
 
-      {/* View Toggle */}
+      {/* Premium View Toggle */}
       <Animated.View entering={FadeInDown.delay(200).duration(600)} style={[styles.tabContainer, { backgroundColor: colors.surface }]}>
         <TouchableOpacity 
           style={[styles.tab, viewMode === 'timeline' && [styles.activeTab, { backgroundColor: colors.card }]]}
           onPress={() => setViewMode('timeline')}
         >
-          <Typography variant="bodyBold" color={viewMode === 'timeline' ? colors.primary : colors.textSecondary}>Timeline View</Typography>
+          <Typography variant="bodyBold" color={viewMode === 'timeline' ? colors.primary : colors.textMuted} style={{ fontSize: 13 }}>Timeline</Typography>
         </TouchableOpacity>
         <TouchableOpacity 
           style={[styles.tab, viewMode === 'list' && [styles.activeTab, { backgroundColor: colors.card }]]}
           onPress={() => setViewMode('list')}
         >
-          <Typography variant="bodyBold" color={viewMode === 'list' ? colors.primary : colors.textSecondary}>List View</Typography>
+          <Typography variant="bodyBold" color={viewMode === 'list' ? colors.primary : colors.textMuted} style={{ fontSize: 13 }}>Overview</Typography>
         </TouchableOpacity>
       </Animated.View>
-    </>
+    </View>
   );
 
   return (
     <ScreenWrapper header={header} contentContainerStyle={styles.scrollContent}>
       {viewMode === 'timeline' ? (
-        <>
-          {/* Experience Section */}
-          <Animated.View entering={FadeInLeft.delay(400).duration(600)}>
-            <Typography variant="h3" style={styles.sectionTitle} color={colors.text}>Professional Experience</Typography>
-          </Animated.View>
-          <View style={styles.timelineContainer}>
-            {EXPERIENCE.map((exp, idx) => (
-              <Animated.View key={idx} entering={FadeInDown.delay(500 + (idx * 150)).duration(600)} style={styles.timelineItem}>
-                {/* Left side (Timeline line) */}
-                <View style={styles.timelineLineContainer}>
-                  <View style={[styles.timelineDot, { backgroundColor: colors.primary }]}>
-                    <ExpIcon name={exp.icon} color="#FFFFFF" />
+        <View style={styles.timelineWrapper}>
+          <View style={[styles.timelineMainLine, { backgroundColor: colors.border + '30' }]} />
+          
+          {EXPERIENCE.map((exp, idx) => (
+            <Animated.View key={idx} entering={FadeInDown.delay(400 + (idx * 150)).springify().damping(12)} style={styles.timelineItem}>
+              {/* Timeline Indicator */}
+              <View style={styles.timelineIndicator}>
+                <LinearGradient
+                  colors={colors.gradients.primary}
+                  style={styles.timelineDot}
+                >
+                  <ExpIcon name={exp.icon} color="#FFFFFF" />
+                </LinearGradient>
+                {idx < EXPERIENCE.length - 1 && <View style={[styles.timelineSubLine, { backgroundColor: colors.primary + '20' }]} />}
+              </View>
+
+              {/* Content Card */}
+              <View style={styles.timelineContent}>
+                <View style={styles.timeInfo}>
+                  <View style={[styles.periodBadge, { backgroundColor: colors.primary + '10' }]}>
+                    <Typography variant="label" color={colors.primary} style={{ fontSize: 10 }}>{exp.period}</Typography>
                   </View>
-                  {idx !== EXPERIENCE.length - 1 && <View style={[styles.timelineLine, { backgroundColor: colors.border }]} />}
+                  <Typography variant="small" color={colors.textMuted}>{exp.duration}</Typography>
                 </View>
 
-                {/* Right side (Content) */}
-                <View style={styles.timelineContent}>
-                  <View style={styles.timeInfo}>
-                    <Typography variant="bodyBold" color={colors.primary}>{exp.period}</Typography>
-                    <Typography variant="caption" color={colors.textMuted}>{exp.duration}</Typography>
-                  </View>
-
-                  <Card style={{ backgroundColor: colors.card }} padding="md">
+                <Card variant="premium" padding="none" style={styles.expCard}>
+                  <View style={styles.expCardContent}>
                     <View style={styles.expHeader}>
-                      <View style={styles.expTitleInfo}>
-                        <Typography variant="h3" color={colors.text}>{exp.title}</Typography>
-                        <View style={styles.companyRow}>
-                          <Typography variant="bodyBold" color={colors.primaryLight}>{exp.company}</Typography>
-                          {exp.type === 'current' && (
-                            <View style={[styles.currentBadge, { backgroundColor: colors.success + '15', borderColor: colors.success + '30' }]}>
-                              <Typography variant="label" color={colors.success} style={{ fontSize: 8 }}>Current</Typography>
-                            </View>
-                          )}
-                        </View>
+                      <Typography variant="h4" color={colors.text}>{exp.title}</Typography>
+                      <View style={styles.companyRow}>
+                        <Typography variant="bodyBold" color={colors.primaryLight}>{exp.company}</Typography>
+                        {exp.type === 'current' && (
+                          <View style={[styles.currentBadge, { backgroundColor: colors.success + '10' }]}>
+                            <View style={[styles.pulseDot, { backgroundColor: colors.success }]} />
+                            <Typography variant="label" color={colors.success} style={{ fontSize: 8 }}>ACTIVE</Typography>
+                          </View>
+                        )}
                       </View>
                     </View>
 
@@ -131,62 +141,98 @@ export const ExperienceScreen = ({ navigation }: any) => {
                     <View style={styles.bulletList}>
                       {exp.description.slice(1).map((bullet, bIdx) => (
                         <View key={bIdx} style={styles.bulletItem}>
-                          <View style={[styles.bullet, { backgroundColor: colors.primaryLight }]} />
-                          <Typography variant="caption" color={colors.textSecondary}>{bullet}</Typography>
+                          <View style={[styles.bullet, { backgroundColor: colors.primary }]} />
+                          <Typography variant="caption" color={colors.textSecondary} style={{ flex: 1, lineHeight: 18 }}>{bullet}</Typography>
                         </View>
                       ))}
                     </View>
-                  </Card>
-                </View>
-              </Animated.View>
-            ))}
-          </View>
-        </>
+                  </View>
+                </Card>
+              </View>
+            </Animated.View>
+          ))}
+        </View>
       ) : (
         <View style={styles.listContainer}>
           {EXPERIENCE.map((exp, idx) => (
-            <Animated.View key={idx} entering={FadeInDown.delay(400 + (idx * 100)).duration(600)}>
-              <Card style={[styles.listCard, { backgroundColor: colors.card }]} variant="outlined">
-                <View style={styles.listCardHeader}>
-                  <View style={[styles.listIconContainer, { backgroundColor: colors.primary + '15' }]}>
-                    <ExpIcon name={exp.icon} color={colors.primary} />
+            <Animated.View key={idx} entering={FadeInDown.delay(300 + (idx * 100)).springify().damping(12)}>
+              <Card variant="premium" padding="none" style={styles.listCard}>
+                <View style={styles.listCardContent}>
+                  <View style={styles.listCardHeader}>
+                    <LinearGradient
+                      colors={colors.gradients.primary}
+                      style={styles.listIconContainer}
+                    >
+                      <ExpIcon name={exp.icon} color="#FFFFFF" />
+                    </LinearGradient>
+                    <View style={{ flex: 1 }}>
+                      <Typography variant="h4" color={colors.text}>{exp.title}</Typography>
+                      <Typography variant="bodyBold" color={colors.primaryLight}>{exp.company}</Typography>
+                    </View>
+                    <View style={[styles.listDateBadge, { backgroundColor: colors.surface }]}>
+                      <Typography variant="small" color={colors.textMuted}>{exp.period.split(' - ')[0]}</Typography>
+                    </View>
                   </View>
-                  <View style={{ flex: 1 }}>
-                    <Typography variant="h3" color={colors.text}>{exp.title}</Typography>
-                    <Typography variant="bodyBold" color={colors.primaryLight}>{exp.company}</Typography>
+                  <Typography variant="body" color={colors.textSecondary} style={{ marginTop: 16, lineHeight: 22 }}>
+                    {exp.description[0]}
+                  </Typography>
+                  <View style={[styles.listCardLine, { backgroundColor: colors.border }]} />
+                  <View style={styles.listCardFooter}>
+                    <View style={styles.durationInfo}>
+                      <Clock size={12} color={colors.primary} />
+                      <Typography variant="small" color={colors.primary} style={{ fontWeight: '700' }}>{exp.duration}</Typography>
+                    </View>
+                    {exp.type === 'current' && (
+                      <View style={[styles.activeIndicator, { backgroundColor: colors.success + '10' }]}>
+                        <Typography variant="small" color={colors.success} style={{ fontWeight: '700', fontSize: 10 }}>CURRENT ROLE</Typography>
+                      </View>
+                    )}
                   </View>
-                  <Typography variant="caption" color={colors.textMuted}>{exp.period}</Typography>
                 </View>
-                <Typography variant="body" color={colors.textSecondary} style={{ marginTop: 12 }}>
-                  {exp.description[0]}
-                </Typography>
               </Card>
             </Animated.View>
           ))}
         </View>
       )}
 
-      {/* Stats Summary at bottom */}
+      {/* Stats Summary */}
       <View style={styles.bottomStats}>
-        {[
-          { label: 'Years of Experience', value: '2+', color: colors.primary },
-          { label: 'Projects Built', value: '15+', color: colors.accent },
-          { label: 'Happy Clients', value: '8+', color: colors.success },
-          { label: 'Commitment', value: '100%', color: colors.warning },
-        ].map((stat, i) => (
-          <Animated.View key={stat.label} entering={FadeInDown.delay(1200 + (i * 100)).duration(600)} style={{ flex: 1, minWidth: '45%', margin: 4 }}>
-            <Card style={[styles.summaryStatCard, { backgroundColor: colors.card, width: '100%' }]} padding="md">
-              <Typography variant="h2" color={stat.color}>{stat.value}</Typography>
-              <Typography variant="caption" color={colors.textSecondary}>{stat.label}</Typography>
-            </Card>
-          </Animated.View>
-        ))}
+        <View style={styles.sectionHeader}>
+          <Typography variant="h3" color={colors.text}>Impact Summary</Typography>
+          <Typography variant="caption" color={colors.textMuted}>Key metrics from my journey</Typography>
+        </View>
+        <View style={styles.statsGrid}>
+          {[
+            { label: 'Experience', value: '2+', color: colors.primary, icon: Briefcase },
+            { label: 'Projects', value: '15+', color: colors.accent, icon: Code },
+            { label: 'Technologies', value: '20+', color: colors.success, icon: Zap },
+            { label: 'Commitment', value: '100%', color: colors.secondary, icon: Sparkles },
+          ].map((stat, i) => (
+            <Animated.View key={stat.label} entering={FadeInDown.delay(800 + (i * 100)).springify().damping(12)} style={styles.statItem}>
+              <Card variant="glass" padding="md" style={styles.summaryStatCard}>
+                <LinearGradient
+                  colors={[stat.color + '10', 'transparent']}
+                  style={StyleSheet.absoluteFill}
+                />
+                <View style={[styles.summaryStatIcon, { backgroundColor: stat.color + '10' }]}>
+                  <stat.icon size={18} color={stat.color} />
+                </View>
+                <Typography variant="h2" color={colors.text} style={{ fontSize: 24, marginBottom: 2 }}>{stat.value}</Typography>
+                <Typography variant="small" color={colors.textMuted} style={{ textTransform: 'uppercase', letterSpacing: 1, fontSize: 9 }}>{stat.label}</Typography>
+              </Card>
+            </Animated.View>
+          ))}
+        </View>
       </View>
+      <View style={{ height: 100 }} />
     </ScreenWrapper>
   );
 };
 
 const styles = StyleSheet.create({
+  headerContainer: {
+    paddingBottom: SPACING.md,
+  },
   header: {
     flexDirection: 'row',
     justifyContent: 'space-between',
@@ -208,15 +254,15 @@ const styles = StyleSheet.create({
   tabContainer: {
     flexDirection: 'row',
     marginHorizontal: SPACING.lg, 
-    borderRadius: RADIUS.md,
-    padding: 4,
-    marginTop: SPACING.md,
+    borderRadius: RADIUS.lg,
+    padding: 6,
+    marginTop: SPACING.xs,
   },
   tab: {
     flex: 1,
     paddingVertical: 10,
     alignItems: 'center',
-    borderRadius: RADIUS.sm,
+    borderRadius: RADIUS.md,
   },
   activeTab: {
     ...SHADOWS.soft,
@@ -225,134 +271,176 @@ const styles = StyleSheet.create({
     paddingHorizontal: SPACING.lg,
     paddingTop: SPACING.xl,
   },
-  timelineContainer: {
-    paddingLeft: SPACING.sm,
+  timelineWrapper: {
+    position: 'relative',
+  },
+  timelineMainLine: {
+    position: 'absolute',
+    left: 17,
+    top: 0,
+    bottom: 0,
+    width: 2,
+    borderRadius: 1,
   },
   timelineItem: {
     flexDirection: 'row', 
-    marginBottom: SPACING.xl,
+    marginBottom: SPACING.xxl,
   },
-  timelineLineContainer: {
-    width: 40,
+  timelineIndicator: {
+    width: 36,
     alignItems: 'center',
+    marginRight: SPACING.md,
   },
   timelineDot: {
     width: 36,
     height: 36,
     borderRadius: 18,
     alignItems: 'center',
-    justifyContent: 'center', 
-    zIndex: 1,
+    justifyContent: 'center',
+    zIndex: 2,
     ...SHADOWS.medium,
   },
-  timelineLine: {
-    position: 'absolute', 
+  timelineSubLine: {
+    position: 'absolute',
     top: 36,
     bottom: -SPACING.xl,
     width: 2,
+    left: 17,
   },
   timelineContent: {
     flex: 1,
-    marginLeft: SPACING.sm,
+    paddingBottom: SPACING.xl,
   },
   timeInfo: {
-    flexDirection: 'row', 
-    justifyContent: 'space-between', 
-    alignItems: 'center', 
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
     marginBottom: SPACING.sm,
+  },
+  periodBadge: {
+    paddingHorizontal: 12,
+    paddingVertical: 4,
+    borderRadius: RADIUS.full,
   },
   expCard: {
-    padding: SPACING.md,
+    width: '100%',
+  },
+  expCardContent: {
+    padding: SPACING.lg,
   },
   expHeader: {
-    flexDirection: 'row', 
-    justifyContent: 'space-between', 
-    marginBottom: SPACING.sm,
-  },
-  expTitleInfo: {
-    flex: 1,
+    marginBottom: SPACING.md,
   },
   companyRow: {
-    flexDirection: 'row', 
-    alignItems: 'center', 
-    gap: 8,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: SPACING.sm,
     marginTop: 2,
   },
   currentBadge: {
-    backgroundColor: '#22C55E15',
-    paddingHorizontal: 6,
-    paddingVertical: 2,
-    borderRadius: 4,
-    borderWidth: 1,
-    borderColor: '#22C55E30',
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingHorizontal: 8,
+    paddingVertical: 3,
+    borderRadius: RADIUS.full,
+    gap: 4,
+  },
+  pulseDot: {
+    width: 6,
+    height: 6,
+    borderRadius: 3,
   },
   expDesc: {
-    lineHeight: 20,
-    marginBottom: SPACING.md,
+    lineHeight: 22,
+    marginBottom: SPACING.lg,
   },
   bulletList: {
-    gap: 8,
+    gap: SPACING.sm,
   },
   bulletItem: {
-    flexDirection: 'row', 
-    alignItems: 'center', 
-    gap: 8,
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    gap: SPACING.sm,
   },
   bullet: {
     width: 6,
     height: 6,
     borderRadius: 3,
+    marginTop: 8,
+    opacity: 0.6,
   },
   listContainer: {
-    gap: SPACING.md,
+    gap: SPACING.lg,
   },
   listCard: {
-    padding: SPACING.md,
+    width: '100%',
+  },
+  listCardContent: {
+    padding: SPACING.lg,
   },
   listCardHeader: {
-    flexDirection: 'row', 
-    alignItems: 'center', 
-    gap: 12,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: SPACING.md,
+    marginBottom: SPACING.md,
   },
   listIconContainer: {
     width: 44,
     height: 44,
-    borderRadius: 12,
+    borderRadius: RADIUS.md,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  bottomStats: {
-    flexDirection: 'row', 
-    flexWrap: 'wrap',
-    gap: SPACING.md, 
-    marginTop: SPACING.xxl,
+  listDateBadge: {
+    paddingHorizontal: 10,
+    paddingVertical: 4,
+    borderRadius: RADIUS.xs,
   },
-  summaryStatCard: {
-    width: (SCREEN_WIDTH - SPACING.lg * 2 - SPACING.md) / 2,
-    alignItems: 'center', 
-    paddingVertical: SPACING.md,
+  listCardLine: {
+    height: 1,
+    width: '100%',
+    marginVertical: SPACING.lg,
+    opacity: 0.5,
   },
-  sectionTitle: {
-    marginBottom: SPACING.md,
+  listCardFooter: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
   },
-  educationList: {
-    gap: SPACING.md,
+  durationInfo: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
   },
-  eduCard: {
-    padding: SPACING.md,
-  },
-  eduHeader: {
-    flexDirection: 'row', 
-    justifyContent: 'space-between', 
-    alignItems: 'center', 
-    marginBottom: 4,
-  },
-  scoreBadge: {
-    paddingHorizontal: 6,
-    paddingVertical: 2,
+  activeIndicator: {
+    paddingHorizontal: 8,
+    paddingVertical: 4,
     borderRadius: 4,
   },
-  eduDegree: {
-    marginBottom: 2,
+  bottomStats: {
+    marginTop: SPACING.huge,
+  },
+  sectionHeader: {
+    marginBottom: SPACING.lg,
+  },
+  statsGrid: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: SPACING.md,
+  },
+  statItem: {
+    width: (SCREEN_WIDTH - SPACING.lg * 2 - SPACING.md) / 2,
+  },
+  summaryStatCard: {
+    width: '100%',
+    alignItems: 'flex-start',
+  },
+  summaryStatIcon: {
+    width: 36,
+    height: 36,
+    borderRadius: RADIUS.sm,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginBottom: SPACING.md,
   },
 });

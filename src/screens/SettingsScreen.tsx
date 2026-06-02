@@ -27,6 +27,8 @@ import { PROFILE } from '../data/data';
 import { ScreenWrapper } from '../components/common/ScreenWrapper';
 import Animated, { FadeInDown, FadeIn } from 'react-native-reanimated';
 
+import { LinearGradient } from 'expo-linear-gradient';
+
 export const SettingsScreen = ({ navigation }: any) => {
   const { isDark, toggleTheme, colors, animationsEnabled, setAnimationsEnabled } = useTheme();
 
@@ -41,7 +43,7 @@ export const SettingsScreen = ({ navigation }: any) => {
   const handleShare = async () => {
     try {
       await Share.share({
-        message: `Check out ${PROFILE.name}'s professional portfolio! Contact: ${PROFILE.email}`,
+        message: `Check out Adarsh's professional portfolio! Contact: ${PROFILE.email}`,
       });
     } catch (error) {
       Alert.alert('Error', 'Could not share the app.');
@@ -65,45 +67,53 @@ export const SettingsScreen = ({ navigation }: any) => {
     },
     { 
       icon: Share2, 
-      label: 'Share Portfolio', 
+      label: 'Share App', 
       type: 'link',
       onPress: handleShare
     },
     { 
       icon: Info, 
-      label: 'About App', 
+      label: 'About Version', 
       value: 'v1.0.0', 
       type: 'text',
-      onPress: () => Alert.alert('About', `Developed with ❤️ by ${PROFILE.name}`)
+      onPress: () => Alert.alert('About', `Developed & Engineered by Adarsh. A production-grade portfolio experience.`)
     },
   ];
 
   const header = (
-    <View style={styles.header}>
-      <TouchableOpacity 
-        style={[styles.iconButton, { backgroundColor: colors.surface, borderColor: colors.border }]}
-        onPress={() => navigation.canGoBack() ? navigation.goBack() : navigation.navigate('Home')}
-      >
-        <ChevronLeft size={24} color={colors.text} />
-      </TouchableOpacity>
-      <Typography variant="h2" color={colors.text}>Settings</Typography>
-      <View style={{ width: 40 }} />
+    <View style={styles.headerContainer}>
+      <Animated.View entering={FadeIn.duration(600)} style={styles.header}>
+        <TouchableOpacity 
+          style={[styles.iconButton, { backgroundColor: colors.surface, borderColor: colors.border }]}
+          onPress={() => navigation.canGoBack() ? navigation.goBack() : navigation.navigate('Home')}
+        >
+          <ChevronLeft size={22} color={colors.text} />
+        </TouchableOpacity>
+        <View style={styles.headerTitleContainer}>
+          <Typography variant="h3" color={colors.text}>Settings</Typography>
+          <Typography variant="caption" color={colors.textMuted}>App preferences</Typography>
+        </View>
+        <View style={{ width: 40 }} />
+      </Animated.View>
     </View>
   );
 
   return (
     <ScreenWrapper header={header} contentContainerStyle={styles.scrollContent}>
-      <Animated.View entering={FadeInDown.delay(200).duration(600)}>
-        <Typography variant="label" color={colors.textSecondary} style={styles.sectionLabel}>
-          Appearance
+      <Animated.View entering={FadeInDown.delay(200).springify()}>
+        <Typography variant="label" color={colors.primary} style={styles.sectionLabel}>
+          APPEARANCE
         </Typography>
         
-        <Card style={{ backgroundColor: colors.card }} padding="none">
+        <Card variant="premium" padding="none" style={styles.settingsCard}>
           <View style={styles.settingItem}>
             <View style={styles.settingLeft}>
-              <View style={[styles.settingIcon, { backgroundColor: '#3B82F615' }]}>
-                <Moon size={20} color="#3B82F6" />
-              </View>
+              <LinearGradient
+                colors={['#3B82F620', '#3B82F605']}
+                style={styles.settingIcon}
+              >
+                <Moon size={18} color="#3B82F6" />
+              </LinearGradient>
               <Typography variant="bodyBold" color={colors.text}>Dark Mode</Typography>
             </View>
             <Switch 
@@ -118,9 +128,12 @@ export const SettingsScreen = ({ navigation }: any) => {
           
           <View style={styles.settingItem}>
             <View style={styles.settingLeft}>
-              <View style={[styles.settingIcon, { backgroundColor: '#8B5CF615' }]}>
-                <Zap size={20} color="#8B5CF6" />
-              </View>
+              <LinearGradient
+                colors={['#8B5CF620', '#8B5CF605']}
+                style={styles.settingIcon}
+              >
+                <Zap size={18} color="#8B5CF6" />
+              </LinearGradient>
               <Typography variant="bodyBold" color={colors.text}>Animations</Typography>
             </View>
             <Switch 
@@ -133,12 +146,12 @@ export const SettingsScreen = ({ navigation }: any) => {
         </Card>
       </Animated.View>
 
-      <Animated.View entering={FadeInDown.delay(400).duration(600)}>
-        <Typography variant="label" color={colors.textSecondary} style={[styles.sectionLabel, { marginTop: SPACING.xl }]}>
-          Customization
+      <Animated.View entering={FadeInDown.delay(400).springify()}>
+        <Typography variant="label" color={colors.primary} style={[styles.sectionLabel, { marginTop: SPACING.xl }]}>
+          CUSTOMIZATION
         </Typography>
         
-        <Card style={{ backgroundColor: colors.card }} padding="none">
+        <Card variant="premium" padding="none" style={styles.settingsCard}>
           {settingItems.map((item, index) => (
             <React.Fragment key={item.label}>
               <TouchableOpacity 
@@ -147,19 +160,22 @@ export const SettingsScreen = ({ navigation }: any) => {
                 activeOpacity={0.7}
               >
                 <View style={styles.settingLeft}>
-                  <View style={[styles.settingIcon, { backgroundColor: colors.primary + '15' }]}>
-                    <item.icon size={20} color={colors.primary} />
-                  </View>
+                  <LinearGradient
+                    colors={[colors.primary + '20', colors.primary + '05']}
+                    style={styles.settingIcon}
+                  >
+                    <item.icon size={18} color={colors.primary} />
+                  </LinearGradient>
                   <Typography variant="bodyBold" color={colors.text}>{item.label}</Typography>
                 </View>
                 <View style={styles.settingRight}>
                   {item.value && (
-                    <Typography variant="body" color={colors.textSecondary} style={{ marginRight: 8 }}>
+                    <Typography variant="body" color={colors.textMuted} style={{ marginRight: 8, fontSize: 13 }}>
                       {item.value}
                     </Typography>
                   )}
                   {item.type === 'link' && (
-                    <ChevronRight size={18} color={colors.textMuted} />
+                    <ChevronRight size={16} color={colors.textMuted} />
                   )}
                 </View>
               </TouchableOpacity>
@@ -175,11 +191,11 @@ export const SettingsScreen = ({ navigation }: any) => {
         entering={FadeIn.delay(800).duration(1000)}
         style={styles.footerInfo}
       >
-        <Typography variant="caption" color={colors.textMuted} align="center">
-          Portfolio App Version 1.0.0
+        <Typography variant="label" color={colors.textMuted} align="center" style={{ fontSize: 10, letterSpacing: 2 }}>
+          PRODUCTION READY v1.0.0
         </Typography>
-        <Typography variant="caption" color={colors.textMuted} align="center" style={{ marginTop: 4 }}>
-          Created by Adarsh
+        <Typography variant="caption" color={colors.textMuted} align="center" style={{ marginTop: 8 }}>
+          Engineered with precision by Adarsh
         </Typography>
       </Animated.View>
     </ScreenWrapper>
@@ -187,12 +203,18 @@ export const SettingsScreen = ({ navigation }: any) => {
 };
 
 const styles = StyleSheet.create({
+  headerContainer: {
+    paddingBottom: SPACING.md,
+  },
   header: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
     paddingHorizontal: SPACING.lg,
     paddingVertical: SPACING.md,
+  },
+  headerTitleContainer: {
+    alignItems: 'center',
   },
   iconButton: {
     width: 40,
@@ -207,15 +229,19 @@ const styles = StyleSheet.create({
     paddingTop: SPACING.md,
   },
   sectionLabel: {
-    marginTop: SPACING.xl,
     marginBottom: SPACING.sm,
     marginLeft: SPACING.xs,
+    fontSize: 10,
+    letterSpacing: 1,
+  },
+  settingsCard: {
+    overflow: 'hidden',
   },
   settingItem: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    padding: SPACING.md,
+    padding: SPACING.lg,
   },
   settingLeft: {
     flexDirection: 'row',
@@ -225,7 +251,7 @@ const styles = StyleSheet.create({
   settingIcon: {
     width: 36,
     height: 36,
-    borderRadius: RADIUS.sm,
+    borderRadius: RADIUS.md,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -234,16 +260,13 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 4,
   },
-  settingValue: {
-    marginRight: 4,
-  },
   divider: {
     height: 1,
-    marginHorizontal: SPACING.md,
+    marginHorizontal: SPACING.lg,
+    opacity: 0.5,
   },
   footerInfo: {
-    marginTop: SPACING.xxl,
-    gap: 4,
-    paddingBottom: SPACING.xl,
+    marginTop: SPACING.xxxl,
+    paddingBottom: 100,
   },
 });

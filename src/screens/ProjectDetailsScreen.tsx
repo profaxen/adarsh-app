@@ -17,7 +17,6 @@ import Animated, {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { 
   ChevronLeft, 
-  Github, 
   ExternalLink, 
   CheckCircle2
 } from 'lucide-react-native';
@@ -128,15 +127,9 @@ export const ProjectDetailsScreen = ({ route, navigation }: any) => {
           {/* Action Buttons */}
           <Animated.View entering={FadeInDown.delay(800).duration(600)} style={styles.actionRow}>
             <Button 
-              title="GitHub Repository" 
-              onPress={() => {}} 
-              icon={Github} 
-              style={styles.actionButton}
-            />
-            <Button 
               title="Live Demo" 
               onPress={() => {}} 
-              variant="outline"
+              variant="premium"
               icon={ExternalLink} 
               style={styles.actionButton}
             />

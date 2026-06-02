@@ -35,14 +35,23 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   // Dynamic colors based on theme
   const dynamicColors = {
     ...COLORS,
-    background: isDark ? '#0F172A' : '#FFFFFF',
-    surface: isDark ? '#1E293B' : '#F8FAFC',
-    card: isDark ? '#1E293B' : '#FFFFFF',
+    background: isDark ? '#020617' : '#FFFFFF', // Slate 950 for dark
+    surface: isDark ? '#0F172A' : '#F8FAFC', // Slate 900 for dark
+    card: isDark ? '#1E293B' : '#FFFFFF', // Slate 800 for dark
     text: isDark ? '#F8FAFC' : '#0F172A',
-    textSecondary: isDark ? '#94A3B8' : '#64748B',
+    textSecondary: isDark ? '#94A3B8' : '#475569',
     textMuted: isDark ? '#64748B' : '#94A3B8',
-    border: isDark ? '#334155' : '#E2E8F0',
-    divider: isDark ? '#1E293B' : '#F1F5F9',
+    border: isDark ? '#1E293B' : '#E2E8F0',
+    divider: isDark ? '#0F172A' : '#F1F5F9',
+    gradients: {
+      ...COLORS.gradients,
+      glass: isDark 
+        ? ['rgba(30, 41, 59, 0.7)', 'rgba(15, 23, 42, 0.3)'] 
+        : ['rgba(255, 255, 255, 0.7)', 'rgba(255, 255, 255, 0.3)'],
+      surface: isDark
+        ? ['#0F172A', '#020617']
+        : ['#F8FAFC', '#F1F5F9'],
+    }
   };
 
   return (
