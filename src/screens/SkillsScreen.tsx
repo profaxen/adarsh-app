@@ -23,7 +23,7 @@ import {
   Crown,
   Palette
 } from 'lucide-react-native';
-import { SPACING, RADIUS } from '../constants/theme';
+import { SPACING, RADIUS, SHADOWS } from '../constants/theme';
 import { Typography } from '../components/common/Typography';
 import { Card } from '../components/common/Card';
 import { SKILLS } from '../data/data';

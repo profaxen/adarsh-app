@@ -15,7 +15,8 @@ import {
 } from 'lucide-react-native';
 import { 
   SPACING, 
-  RADIUS
+  RADIUS,
+  SHADOWS
 } from '../constants/theme';
 import { Typography } from '../components/common/Typography';
 import { Card } from '../components/common/Card';
