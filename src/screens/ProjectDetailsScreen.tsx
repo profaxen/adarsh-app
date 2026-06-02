@@ -1,6 +1,7 @@
 import React from 'react';
 import { 
   View, 
+  ScrollView,
   StyleSheet, 
   Image, 
   TouchableOpacity 

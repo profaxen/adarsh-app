@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import { 
   View, 
+  ScrollView,
+  FlatList,
   StyleSheet, 
   TouchableOpacity, 
   Image
