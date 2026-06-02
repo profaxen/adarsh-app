@@ -38,7 +38,7 @@ import Animated, {
   withTiming
 } from 'react-native-reanimated';
 
-const { width } = Dimensions.get('window');
+const { width: SCREEN_WIDTH } = Dimensions.get('window');
 
 const SkillIcon = ({ name, color }: { name: string, color: string }) => {
   switch (name) {
@@ -298,7 +298,7 @@ const styles = StyleSheet.create({
     gap: SPACING.md,
   },
   profSkillCard: {
-    width: (width - SPACING.lg * 2 - SPACING.md) / 2,
+    width: (SCREEN_WIDTH - SPACING.lg * 2 - SPACING.md) / 2,
     alignItems: 'center',
   },
   profIconContainer: {

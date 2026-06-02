@@ -26,7 +26,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { useTheme } from '../context/ThemeContext';
 import { ScreenWrapper } from '../components/common/ScreenWrapper';
 
-const { width } = Dimensions.get('window');
+const { width: SCREEN_WIDTH } = Dimensions.get('window');
 
 import Animated, { 
   FadeInDown, 
@@ -212,7 +212,7 @@ export const HomeScreen = ({ navigation }: any) => {
             horizontal 
             showsHorizontalScrollIndicator={false} 
             contentContainerStyle={styles.projectsContent}
-            snapToInterval={width * 0.7 + SPACING.md}
+            snapToInterval={SCREEN_WIDTH * 0.7 + SPACING.md}
             decelerationRate="fast"
           >
             {PROJECTS.slice(0, 3).map((project, i) => (
@@ -428,7 +428,7 @@ const styles = StyleSheet.create({
     paddingBottom: SPACING.md,
   },
   projectCard: {
-    width: width * 0.7,
+    width: SCREEN_WIDTH * 0.7,
     marginRight: SPACING.md,
     overflow: 'hidden',
   },

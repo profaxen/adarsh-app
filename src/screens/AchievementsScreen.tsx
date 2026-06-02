@@ -28,9 +28,7 @@ import Animated, {
   ZoomIn
 } from 'react-native-reanimated';
 
-const { width } = Dimensions.get('window');
-
-const AchievementIcon = ({ name, color }: { name: string, color: string }) => {
+const AchievementIcon = React.memo(({ name, color }: { name: string, color: string }) => {
   switch (name) {
     case 'trophy': return <Trophy size={32} color={color} />;
     case 'award': return <Award size={32} color={color} />;
@@ -41,7 +39,7 @@ const AchievementIcon = ({ name, color }: { name: string, color: string }) => {
     case 'briefcase': return <Briefcase size={32} color={color} />;
     default: return <Star size={32} color={color} />;
   }
-};
+});
 
 export const AchievementsScreen = ({ navigation }: any) => {
   const { colors } = useTheme();

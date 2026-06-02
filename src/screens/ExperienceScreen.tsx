@@ -23,7 +23,7 @@ import { Card } from '../components/common/Card';
 import { EXPERIENCE, EDUCATION } from '../data/data';
 import { useTheme } from '../context/ThemeContext';
 
-const { width } = Dimensions.get('window');
+const { width: SCREEN_WIDTH } = Dimensions.get('window');
 
 const ExpIcon = ({ name, color }: { name: string, color: string }) => {
   switch (name) {
@@ -353,7 +353,7 @@ const styles = StyleSheet.create({
     marginTop: SPACING.xxl,
   },
   summaryStatCard: {
-    width: (width - SPACING.lg * 2 - SPACING.md) / 2,
+    width: (SCREEN_WIDTH - SPACING.lg * 2 - SPACING.md) / 2,
     alignItems: 'center', 
     paddingVertical: SPACING.md,
   },
