@@ -12,7 +12,6 @@ import {
 import { 
   Mail, 
   Phone, 
-  Linkedin, 
   Github, 
   MapPin,
   Send,

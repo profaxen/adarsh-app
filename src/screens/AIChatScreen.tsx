@@ -42,7 +42,7 @@ export const AIChatScreen = ({ navigation }: any) => {
   const [messages, setMessages] = useState<Message[]>([
     {
       id: '1',
-      text: `Hello. I am Adarsh's AI Assistant. How may I assist you with information regarding his professional expertise and projects?`,
+      text: `Hello. I am the AI Assistant for Adarsh Tiwari. Please select a topic below or type your inquiry regarding his professional background and projects.`,
       sender: 'ai',
       timestamp: new Date(),
     },
