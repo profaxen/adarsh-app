@@ -1,5 +1,5 @@
 export const PROFILE = {
-  name: 'ADARSH',
+  name: 'Adarsh',
   role: 'Expert Full Stack and AI Developer',
   avatar: require('../assets/profilephoto.png'),
   email: 'codewithadarshh@gmail.com',

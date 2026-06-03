@@ -1,7 +1,7 @@
 {
   "expo": {
     "name": "Adarsh",
-    "slug": "adarsh-portfolio",
+    "slug": "adarsh-app",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./src/assets/appicon.png",
@@ -30,8 +30,15 @@
     },
     "extra": {
       "eas": {
-        "projectId": "7990460d-ed83-4691-a29f-91247ca22ce5"
+        "projectId": ""
       }
-    }
+    },
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
+    "updates": {
+      "url": ""
+    },
+    "owner": "adarshtiwari"
   }
 }
