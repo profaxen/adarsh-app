@@ -142,19 +142,19 @@ const AnimatedProgress = ({ level, color, delay }: { level: number, color: strin
 
   return (
     <View style={styles.progressContainer}>
-      <View style={[styles.progressBar, { backgroundColor: color + '10' }]}>
+      <View style={[styles.progressBar, { backgroundColor: isDark ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.05)' }]}>
         <AnimatedLinearGradient
-          colors={[color, color + '60']}
+          colors={[color, color + '90']}
           start={{ x: 0, y: 0 }}
           end={{ x: 1, y: 0 }}
           style={[StyleSheet.absoluteFill, animatedProgressStyle, { borderRadius: RADIUS.full }]}
         />
+        {/* Improved Indicator Cap */}
         <Animated.View 
           style={[
-            styles.progressGlow, 
-            { backgroundColor: color }, 
+            styles.progressIndicatorCap, 
+            { backgroundColor: '#FFFFFF' }, 
             animatedProgressStyle,
-            { left: undefined, right: 0, width: 4 }
           ]} 
         />
       </View>
@@ -392,15 +392,16 @@ const styles = StyleSheet.create({
     flex: 1,
     height: 8,
     borderRadius: RADIUS.full,
-    backgroundColor: 'rgba(0,0,0,0.05)',
     overflow: 'hidden',
     position: 'relative',
   },
-  progressGlow: {
+  progressIndicatorCap: {
     position: 'absolute',
-    top: 0,
-    bottom: 0,
-    opacity: 0.8,
+    top: 2,
+    bottom: 2,
+    width: 4,
+    borderRadius: 2,
+    right: 2,
   },
   levelBadge: {
     minWidth: 40,

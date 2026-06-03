@@ -38,8 +38,6 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { useTheme } from '../context/ThemeContext';
 import { ScreenWrapper } from '../components/common/ScreenWrapper';
 
-const { width: SCREEN_WIDTH } = Dimensions.get('window');
-
 import Animated, { 
   useSharedValue,
   useAnimatedStyle,
@@ -57,6 +55,8 @@ import Animated, {
   withSequence,
   Layout
 } from 'react-native-reanimated';
+
+const { width: SCREEN_WIDTH } = Dimensions.get('window');
 
 export const HomeScreen = ({ navigation }: any) => {
   const { colors, isDark, toggleTheme } = useTheme();
@@ -146,7 +146,7 @@ export const HomeScreen = ({ navigation }: any) => {
               <View style={styles.focusContainer}>
                 {[
                   { label: 'AI', icon: Brain, color: colors.primary },
-                  { label: 'Full Stack', icon: Layers, color: colors.accent },
+                  { label: 'Full Stack', icon: Layers, color: colors.secondary },
                   { label: 'Mobile', icon: Smartphone, color: colors.success },
                 ].map((item, i) => (
                   <Animated.View 
@@ -183,7 +183,7 @@ export const HomeScreen = ({ navigation }: any) => {
               />
               <Animated.View 
                 entering={FadeIn.delay(1000)}
-                style={[styles.decoCircle, { borderColor: colors.accent + '20', bottom: -5, left: -20, width: 40, height: 40 }]} 
+                style={[styles.decoCircle, { borderColor: colors.primary + '20', bottom: -5, left: -20, width: 40, height: 40 }]} 
               />
             </Animated.View>
           </View>
@@ -216,9 +216,9 @@ export const HomeScreen = ({ navigation }: any) => {
           <View style={styles.statsGrid}>
             {[
               { label: 'AI Solutions', value: PROFILE.stats.aiSolutions, color: colors.primary, icon: Brain, gradient: colors.gradients.royal },
-              { label: 'Projects', value: PROFILE.stats.projects, color: colors.accent, icon: Zap, gradient: colors.gradients.sunset },
+              { label: 'Projects', value: PROFILE.stats.projects, color: colors.secondary, icon: Zap, gradient: colors.gradients.sky },
               { label: 'Tech Stack', value: PROFILE.stats.technologies, color: colors.success, icon: Cpu, gradient: colors.gradients.success },
-              { label: 'Mobile Apps', value: PROFILE.stats.mobileApps, color: colors.secondary, icon: Smartphone, gradient: colors.gradients.sky },
+              { label: 'Mobile Apps', value: PROFILE.stats.mobileApps, color: colors.accent, icon: Smartphone, gradient: colors.gradients.accent },
             ].map((stat, i) => (
               <Animated.View 
                 key={stat.label} 
@@ -235,6 +235,12 @@ export const HomeScreen = ({ navigation }: any) => {
                     colors={[stat.color + '15', 'transparent']}
                     style={[StyleSheet.absoluteFill, { borderRadius: RADIUS.lg }]}
                   />
+                  
+                  {/* Background Pattern for "Fullness" */}
+                  <View style={[styles.statBgIcon, { opacity: 0.03 }]}>
+                    <stat.icon size={80} color={stat.color} />
+                  </View>
+
                   <View style={styles.statCardContent}>
                     <View style={[styles.statIconBox, { backgroundColor: stat.color + '10' }]}>
                       <stat.icon size={20} color={stat.color} />
@@ -702,6 +708,12 @@ const styles = StyleSheet.create({
     fontSize: 24,
     fontWeight: '800',
     lineHeight: 28,
+  },
+  statBgIcon: {
+    position: 'absolute',
+    right: -10,
+    bottom: -10,
+    zIndex: -1,
   },
   statIndicator: {
     position: 'absolute',

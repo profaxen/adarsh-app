@@ -4,8 +4,8 @@ export const COLORS = {
   primaryLight: '#818CF8', // Indigo 400
   primaryDark: '#4338CA', // Indigo 700
   secondary: '#0EA5E9', // Sky 500
-  accent: '#F43F5E', // Rose 500
-  accentLight: '#FB7185', // Rose 400
+  accent: '#8B5CF6', // Violet 500 (Changed from Rose to avoid "redness")
+  accentLight: '#A78BFA', // Violet 400
   
   // Base Colors
   background: '#FFFFFF',
@@ -35,7 +35,7 @@ export const COLORS = {
   gradients: {
     primary: ['#6366F1', '#8B5CF6'],
     secondary: ['#0EA5E9', '#6366F1'],
-    accent: ['#F43F5E', '#FB7185'],
+    accent: ['#8B5CF6', '#D946EF'], // Violet to Fuchsia
     dark: ['#0F172A', '#1E293B'],
     glass: ['rgba(255, 255, 255, 0.7)', 'rgba(255, 255, 255, 0.3)'],
     premium: ['#1E293B', '#0F172A'],
@@ -44,7 +44,7 @@ export const COLORS = {
     warning: ['#F59E0B', '#D97706'],
     royal: ['#4F46E5', '#7C3AED'],
     sky: ['#0EA5E9', '#2563EB'],
-    sunset: ['#F43F5E', '#EA580C'],
+    sunset: ['#6366F1', '#3B82F6'], // Changed from Rose/Orange to Indigo/Blue to remove redness
   }
 };
 
