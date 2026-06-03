@@ -157,7 +157,7 @@ export const SkillsScreen = ({ navigation }: any) => {
     <ScreenWrapper header={header} contentContainerStyle={styles.scrollContent}>
       {activeTab === 'technical' ? (
         SKILLS.technical.map((category, idx) => (
-          <Animated.View key={idx} entering={FadeInDown.delay(300 + (idx * 100)).springify().damping(12)}>
+          <Animated.View key={idx} entering={FadeInDown.delay(300 + (idx * 100)).duration(800)}>
             <Card variant="premium" style={styles.skillCategoryCard} padding="none">
               <View style={styles.categoryHeader}>
                 <LinearGradient
@@ -196,7 +196,7 @@ export const SkillsScreen = ({ navigation }: any) => {
       ) : (
         <View style={styles.professionalSkillsGrid}>
           {SKILLS.professional.map((skill, idx) => (
-            <Animated.View key={idx} entering={FadeInDown.delay(300 + (idx * 80)).springify().damping(12)} style={styles.profSkillCardWrapper}>
+            <Animated.View key={idx} entering={FadeInDown.delay(300 + (idx * 80)).duration(800)} style={styles.profSkillCardWrapper}>
               <Card variant="glass" style={styles.profSkillCard} padding="lg">
                 <LinearGradient
                   colors={[colors.accent + '10', 'transparent']}

@@ -105,7 +105,7 @@ export const ContactScreen = ({ navigation }: any) => {
         {contactMethods.map((method, idx) => (
           <Animated.View 
             key={method.label} 
-            entering={FadeInDown.springify().damping(12).delay(400 + (idx * 100))} 
+            entering={FadeInDown.duration(800).delay(400 + (idx * 100))} 
             style={styles.gridItem}
           >
             <Card 
@@ -135,7 +135,7 @@ export const ContactScreen = ({ navigation }: any) => {
         ))}
       </View>
 
-      <Animated.View entering={FadeInDown.springify().delay(700)}>
+      <Animated.View entering={FadeInDown.duration(800).delay(700)}>
         <Card style={styles.formCard} padding="lg" variant="glass">
           <Typography variant="h3" style={styles.formTitle} color={colors.text}>Direct Inquiry</Typography>
           

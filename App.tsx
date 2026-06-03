@@ -5,6 +5,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { MainNavigator } from './src/navigation/MainNavigator';
 import { useFonts } from 'expo-font';
 import { ThemeProvider } from './src/context/ThemeContext';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 export default function App() {
   const [fontsLoaded] = useFonts({
@@ -15,11 +16,13 @@ export default function App() {
   // to avoid blocking the user experience in this demo.
 
   return (
-    <SafeAreaProvider>
-      <ThemeProvider>
-        <MainNavigator />
-        <StatusBar style="auto" />
-      </ThemeProvider>
-    </SafeAreaProvider>
+    <GestureHandlerRootView style={{ flex: 1 }}>
+      <SafeAreaProvider>
+        <ThemeProvider>
+          <MainNavigator />
+          <StatusBar style="auto" />
+        </ThemeProvider>
+      </SafeAreaProvider>
+    </GestureHandlerRootView>
   );
 }

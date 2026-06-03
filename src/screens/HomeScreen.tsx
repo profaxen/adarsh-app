@@ -41,17 +41,18 @@ import { ScreenWrapper } from '../components/common/ScreenWrapper';
 const { width: SCREEN_WIDTH } = Dimensions.get('window');
 
 import Animated, { 
-  FadeInDown, 
-  FadeInRight, 
-  Layout, 
-  FadeIn,
-  SlideInUp,
   useSharedValue,
   useAnimatedStyle,
+  useAnimatedScrollHandler,
+  interpolate,
+  FadeInDown,
+  FadeInRight,
+  FadeIn,
+  SlideInUp,
   withSpring,
   withDelay,
   withTiming,
-  interpolate
+  Layout
 } from 'react-native-reanimated';
 
 export const HomeScreen = ({ navigation }: any) => {
@@ -59,6 +60,12 @@ export const HomeScreen = ({ navigation }: any) => {
 
   // Animated values for parallax and entrance
   const scrollY = useSharedValue(0);
+
+  const scrollHandler = useAnimatedScrollHandler({
+    onScroll: (event) => {
+      scrollY.value = event.contentOffset.y;
+    },
+  });
 
   const header = (
     <Animated.View entering={SlideInUp.duration(800)} style={styles.header}>
@@ -95,15 +102,21 @@ export const HomeScreen = ({ navigation }: any) => {
   });
 
   return (
-    <ScreenWrapper header={header} contentContainerStyle={styles.scrollContent}>
+    <ScreenWrapper 
+      header={header} 
+      contentContainerStyle={styles.scrollContent}
+      scrollViewProps={{
+        onScroll: scrollHandler
+      }}
+    >
         {/* Hero Section */}
         <Animated.View 
-          entering={FadeInDown.springify().damping(15).stiffness(90).delay(200)} 
+          entering={FadeInDown.delay(200).duration(800)} 
           style={styles.heroSection}
         >
           <View style={styles.heroContent}>
             <View style={styles.heroTextContainer}>
-              <Animated.View entering={FadeInRight.delay(400).springify()}>
+              <Animated.View entering={FadeInRight.delay(400).duration(800)}>
                 <Typography variant="label" color={colors.primary} style={styles.greeting}>
                   <Sparkles size={12} color={colors.primary} /> Crafting Intelligent Systems
                 </Typography>
@@ -159,7 +172,7 @@ export const HomeScreen = ({ navigation }: any) => {
 
         {/* Premium Stats Section */}
         <View style={styles.statsContainer}>
-          <Animated.View entering={FadeInDown.delay(300).springify()} style={styles.statsHeader}>
+          <Animated.View entering={FadeInDown.delay(300).duration(800)} style={styles.statsHeader}>
             <Typography variant="label" color={colors.primary} style={{ letterSpacing: 4 }}>METRICS</Typography>
             <Typography variant="h3" color={colors.text}>Impact in Numbers</Typography>
           </Animated.View>
@@ -173,7 +186,7 @@ export const HomeScreen = ({ navigation }: any) => {
             ].map((stat, i) => (
               <Animated.View 
                 key={stat.label} 
-                entering={FadeInDown.delay(400 + (i * 100)).springify().damping(12)}
+                entering={FadeInDown.delay(400 + (i * 100)).duration(800)}
                 style={styles.statCardWrapper}
               >
                 <Card 
@@ -203,7 +216,7 @@ export const HomeScreen = ({ navigation }: any) => {
         </View>
 
         {/* AI Assistant Banner */}
-        <Animated.View entering={FadeInDown.springify().damping(15).delay(800)}>
+        <Animated.View entering={FadeInDown.duration(800).delay(800)}>
           <Card 
             variant="glass" 
             style={styles.aiBanner} 
@@ -237,7 +250,7 @@ export const HomeScreen = ({ navigation }: any) => {
         </Animated.View>
 
         {/* Core Services */}
-        <Animated.View entering={FadeInDown.delay(1000)} style={styles.sectionContainer}>
+        <Animated.View entering={FadeInDown.delay(1000).duration(800)} style={styles.sectionContainer}>
           <View style={styles.sectionHeader}>
             <View>
               <Typography variant="label" color={colors.primary} style={{ letterSpacing: 4, marginBottom: 4 }}>SERVICES</Typography>
@@ -300,7 +313,7 @@ export const HomeScreen = ({ navigation }: any) => {
         </Animated.View>
 
         {/* Engineering DNA */}
-        <Animated.View entering={FadeInDown.delay(1400)} style={styles.sectionContainer}>
+        <Animated.View entering={FadeInDown.delay(1400).duration(800)} style={styles.sectionContainer}>
           <View style={styles.sectionHeader}>
             <View>
               <Typography variant="h3" color={colors.text}>Engineering DNA</Typography>

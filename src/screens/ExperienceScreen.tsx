@@ -98,7 +98,7 @@ export const ExperienceScreen = ({ navigation }: any) => {
           <View style={[styles.timelineMainLine, { backgroundColor: colors.border + '30' }]} />
           
           {EXPERIENCE.map((exp, idx) => (
-            <Animated.View key={idx} entering={FadeInDown.delay(400 + (idx * 150)).springify().damping(12)} style={styles.timelineItem}>
+            <Animated.View key={idx} entering={FadeInDown.delay(400 + (idx * 150)).duration(800)} style={styles.timelineItem}>
               {/* Timeline Indicator */}
               <View style={styles.timelineIndicator}>
                 <LinearGradient
@@ -155,7 +155,7 @@ export const ExperienceScreen = ({ navigation }: any) => {
       ) : (
         <View style={styles.listContainer}>
           {EXPERIENCE.map((exp, idx) => (
-            <Animated.View key={idx} entering={FadeInDown.delay(300 + (idx * 100)).springify().damping(12)}>
+            <Animated.View key={idx} entering={FadeInDown.delay(300 + (idx * 100)).duration(800)}>
               <Card variant="premium" padding="none" style={styles.listCard}>
                 <View style={styles.listCardContent}>
                   <View style={styles.listCardHeader}>
@@ -208,7 +208,7 @@ export const ExperienceScreen = ({ navigation }: any) => {
             { label: 'Technologies', value: '20+', color: colors.success, icon: Zap },
             { label: 'Commitment', value: '100%', color: colors.secondary, icon: Sparkles },
           ].map((stat, i) => (
-            <Animated.View key={stat.label} entering={FadeInDown.delay(800 + (i * 100)).springify().damping(12)} style={styles.statItem}>
+            <Animated.View key={stat.label} entering={FadeInDown.delay(800 + (i * 100)).duration(800)} style={styles.statItem}>
               <Card variant="glass" padding="md" style={styles.summaryStatCard}>
                 <LinearGradient
                   colors={[stat.color + '10', 'transparent']}

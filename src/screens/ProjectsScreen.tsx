@@ -109,7 +109,7 @@ export const ProjectsScreen = ({ navigation }: any) => {
         contentContainerStyle={styles.listContent}
         showsVerticalScrollIndicator={false}
         renderItem={({ item, index }) => (
-          <Animated.View entering={FadeInDown.springify().damping(15).delay(300 + (index * 100))}>
+          <Animated.View entering={FadeInDown.duration(800).delay(300 + (index * 100))}>
             <Card 
               style={styles.projectCard} 
               padding="none"

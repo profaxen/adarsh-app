@@ -95,6 +95,5 @@ const styles = StyleSheet.create({
     flexGrow: 1,
   },
   contentInner: {
-    flex: 1,
   }
 });
