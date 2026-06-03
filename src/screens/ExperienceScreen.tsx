@@ -219,7 +219,7 @@ export const ExperienceScreen = ({ navigation }: any) => {
               >
                 <LinearGradient
                   colors={[stat.color + '15', 'transparent']}
-                  style={StyleSheet.absoluteFill}
+                  style={[StyleSheet.absoluteFill, { borderRadius: RADIUS.lg }]}
                 />
                 <View style={styles.statCardContent}>
                   <View style={[styles.statIconBox, { backgroundColor: stat.color + '10' }]}>

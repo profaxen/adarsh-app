@@ -1,10 +1,6 @@
 export const PROFILE = {
-  name: 'Adarsh',
-  role: 'Full Stack Developer | AI Engineer | React Native Developer',
-  location: 'Mumbai, Maharashtra, India',
-  email: 'codewithadarshh@gmail.com',
-  phone: '8999853267',
-  avatar: require('../assets/profile.png'),
+  name: 'ADARSH',
+  role: 'Expert Full Stack and AI Developer',
   bio: 'Expert Full Stack and AI Developer dedicated to engineering high-performance software systems. Specializing in architecting scalable web platforms, intelligent AI workflows, and cross-platform mobile applications. My approach combines technical precision with a product-driven mindset to deliver production-ready solutions that solve complex real-world challenges.',
   stats: {
     projects: '15+',

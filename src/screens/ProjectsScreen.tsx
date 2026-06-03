@@ -62,7 +62,7 @@ export const ProjectsScreen = ({ navigation }: any) => {
         </TouchableOpacity>
       </Animated.View>
 
-      <Animated.View entering={FadeInDown.delay(200)}>
+      <View>
         <ScrollView 
           horizontal 
           showsHorizontalScrollIndicator={false} 
@@ -83,7 +83,7 @@ export const ProjectsScreen = ({ navigation }: any) => {
                   colors={colors.gradients.primary}
                   start={{ x: 0, y: 0 }}
                   end={{ x: 1, y: 1 }}
-                  style={StyleSheet.absoluteFill}
+                  style={[StyleSheet.absoluteFill, { borderRadius: RADIUS.lg }]}
                 />
               )}
               <Typography 

@@ -270,9 +270,9 @@ export const SkillsScreen = ({ navigation }: any) => {
               <Animated.View key={idx} entering={FadeInDown.delay(300 + (idx * 80)).duration(800)} style={styles.profSkillCardWrapper}>
                 <Card variant="glass" style={styles.profSkillCard} padding="none">
                   <LinearGradient
-                    colors={[colors.primary + '10', 'transparent']}
-                    style={StyleSheet.absoluteFill}
-                  />
+                  colors={[colors.primary + '10', 'transparent']}
+                  style={[StyleSheet.absoluteFill, { borderRadius: RADIUS.lg }]}
+                />
                   <View style={styles.profCardContent}>
                     <View style={[styles.profIconContainer, { backgroundColor: colors.primary + '10' }]}>
                       <SkillIcon name={skill.name} color={colors.primary} />
