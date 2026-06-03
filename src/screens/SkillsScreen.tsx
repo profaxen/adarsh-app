@@ -89,14 +89,13 @@ const AnimatedProgress = ({ level, color, delay }: { level: number, color: strin
           colors={[color, color + '60']}
           start={{ x: 0, y: 0 }}
           end={{ x: 1, y: 0 }}
-          style={[StyleSheet.absoluteFill, animatedProgressStyle, animatedOpacityStyle, { borderRadius: RADIUS.full }]}
+          style={[StyleSheet.absoluteFill, animatedProgressStyle, { borderRadius: RADIUS.full }]}
         />
         <Animated.View 
           style={[
             styles.progressGlow, 
             { backgroundColor: color }, 
             animatedProgressStyle,
-            animatedOpacityStyle,
             { left: undefined, right: 0, width: 4 }
           ]} 
         />
@@ -216,7 +215,7 @@ export const SkillsScreen = ({ navigation }: any) => {
                 <Typography variant="bodyBold" style={styles.profSkillName} color={colors.text} align="center">
                   {skill.name}
                 </Typography>
-                <AnimatedProgress level={skill.level} color={colors.accent} delay={500 + (idx * 80)} />
+                <AnimatedProgress level={skill.level} color={colors.accent} delay={500 + (idx * 150)} />
               </Card>
             </Animated.View>
           ))}

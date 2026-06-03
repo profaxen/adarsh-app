@@ -197,6 +197,11 @@ export const AIChatScreen = ({ navigation }: any) => {
 
   return (
     <ScreenWrapper header={header} scrollable={false} keyboardAvoiding={false}>
+      <KeyboardAvoidingView 
+        style={{ flex: 1 }} 
+        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+        keyboardVerticalOffset={Platform.OS === 'ios' ? 0 : 0}
+      >
         <FlatList
           ref={flatListRef}
           data={messages}
@@ -205,6 +210,7 @@ export const AIChatScreen = ({ navigation }: any) => {
           contentContainerStyle={styles.chatContent}
           onContentSizeChange={() => flatListRef.current?.scrollToEnd({ animated: true })}
           onLayout={() => flatListRef.current?.scrollToEnd({ animated: true })}
+          keyboardShouldPersistTaps="always"
           ListFooterComponent={isTyping ? (
             <Animated.View entering={FadeIn} style={styles.typingContainer}>
               <View style={[styles.typingDot, { backgroundColor: colors.primary }]} />
@@ -250,6 +256,7 @@ export const AIChatScreen = ({ navigation }: any) => {
               onChangeText={setInputText}
               multiline
               selectionColor={colors.primary}
+              blurOnSubmit={false}
             />
             <TouchableOpacity 
               style={[styles.sendButton, { backgroundColor: colors.primary, opacity: (isTyping || inputText.trim() === '') ? 0.6 : 1 }]} 
@@ -269,6 +276,7 @@ export const AIChatScreen = ({ navigation }: any) => {
               </Typography>
           </View>
         </View>
+      </KeyboardAvoidingView>
     </ScreenWrapper>
   );
 };

@@ -199,6 +199,7 @@ export const ExperienceScreen = ({ navigation }: any) => {
       {/* Stats Summary */}
       <View style={styles.bottomStats}>
         <View style={styles.sectionHeader}>
+          <Typography variant="label" color={colors.primary} style={{ letterSpacing: 4 }}>METRICS</Typography>
           <Typography variant="h3" color={colors.text}>Impact Summary</Typography>
           <Typography variant="caption" color={colors.textMuted}>Key metrics from my journey</Typography>
         </View>
@@ -210,16 +211,26 @@ export const ExperienceScreen = ({ navigation }: any) => {
             { label: 'Commitment', value: '100%', color: colors.secondary, icon: Sparkles },
           ].map((stat, i) => (
             <Animated.View key={stat.label} entering={FadeInDown.delay(800 + (i * 100)).duration(800)} style={styles.statItem}>
-              <Card variant="glass" padding="md" style={styles.summaryStatCard}>
+              <Card 
+                variant="premium"
+                animate={false}
+                style={styles.statCard} 
+                padding="none"
+              >
                 <LinearGradient
-                  colors={[stat.color + '10', 'transparent']}
+                  colors={[stat.color + '15', 'transparent']}
                   style={StyleSheet.absoluteFill}
                 />
-                <View style={[styles.summaryStatIcon, { backgroundColor: stat.color + '10' }]}>
-                  <stat.icon size={18} color={stat.color} />
+                <View style={styles.statCardContent}>
+                  <View style={[styles.statIconBox, { backgroundColor: stat.color + '10' }]}>
+                    <stat.icon size={20} color={stat.color} />
+                  </View>
+                  <View style={{ flex: 1 }}>
+                    <Typography variant="h2" color={colors.text} style={styles.statValue}>{stat.value}</Typography>
+                    <Typography variant="caption" color={colors.textMuted} style={{ fontSize: 10, textTransform: 'uppercase', letterSpacing: 1 }}>{stat.label}</Typography>
+                  </View>
                 </View>
-                <Typography variant="h2" color={colors.text} style={{ fontSize: 24, marginBottom: 2 }}>{stat.value}</Typography>
-                <Typography variant="small" color={colors.textMuted} style={{ textTransform: 'uppercase', letterSpacing: 1, fontSize: 9 }}>{stat.label}</Typography>
+                <View style={[styles.statIndicator, { backgroundColor: stat.color }]} />
               </Card>
             </Animated.View>
           ))}
@@ -423,6 +434,7 @@ const styles = StyleSheet.create({
   },
   sectionHeader: {
     marginBottom: SPACING.lg,
+    alignItems: 'center',
   },
   statsGrid: {
     flexDirection: 'row',
@@ -432,18 +444,36 @@ const styles = StyleSheet.create({
   statItem: {
     width: (SCREEN_WIDTH - SPACING.lg * 2 - SPACING.md) / 2,
   },
-  summaryStatCard: {
+  statCard: {
     width: '100%',
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingVertical: SPACING.lg,
+    height: 100,
   },
-  summaryStatIcon: {
-    width: 36,
-    height: 36,
-    borderRadius: RADIUS.sm,
+  statCardContent: {
+    flex: 1,
+    padding: SPACING.md,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: SPACING.md,
+  },
+  statIconBox: {
+    width: 42,
+    height: 42,
+    borderRadius: RADIUS.md,
     alignItems: 'center',
     justifyContent: 'center',
-    marginBottom: SPACING.md,
+  },
+  statValue: {
+    fontSize: 24,
+    fontWeight: '800',
+    lineHeight: 28,
+  },
+  statIndicator: {
+    position: 'absolute',
+    right: 0,
+    top: '20%',
+    bottom: '20%',
+    width: 3,
+    borderTopLeftRadius: 3,
+    borderBottomLeftRadius: 3,
   },
 });
