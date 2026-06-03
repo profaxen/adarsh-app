@@ -141,8 +141,27 @@ export const HomeScreen = ({ navigation }: any) => {
               <Typography variant="h1" style={styles.name} color={colors.text}>
                 {PROFILE.name}
               </Typography>
-              <Typography variant="subtitle" color={colors.textSecondary} style={styles.heroBio}>
-                {PROFILE.bio}
+              
+              {/* Creative Focus Badges */}
+              <View style={styles.focusContainer}>
+                {[
+                  { label: 'AI', icon: Brain, color: colors.primary },
+                  { label: 'Full Stack', icon: Layers, color: colors.accent },
+                  { label: 'Mobile', icon: Smartphone, color: colors.success },
+                ].map((item, i) => (
+                  <Animated.View 
+                    key={i} 
+                    entering={FadeInRight.delay(600 + (i * 100)).duration(600)}
+                    style={[styles.focusBadge, { backgroundColor: item.color + '15', borderColor: item.color + '30' }]}
+                  >
+                    <item.icon size={12} color={item.color} />
+                    <Typography variant="label" color={item.color} style={styles.focusLabel}>{item.label}</Typography>
+                  </Animated.View>
+                ))}
+              </View>
+
+              <Typography variant="body" color={colors.textSecondary} style={styles.heroSummary}>
+                Engineering high-performance systems with a technical precision and product-driven mindset.
               </Typography>
             </View>
             
@@ -538,6 +557,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
     paddingVertical: SPACING.md,
+    paddingHorizontal: SPACING.lg,
   },
   iconButton: {
     width: 44,
@@ -572,9 +592,29 @@ const styles = StyleSheet.create({
   name: {
     marginBottom: SPACING.xs,
   },
-  heroBio: {
-    lineHeight: 24,
-    opacity: 0.8,
+  focusContainer: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 8,
+    marginVertical: SPACING.md,
+  },
+  focusBadge: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingHorizontal: 10,
+    paddingVertical: 6,
+    borderRadius: RADIUS.full,
+    borderWidth: 1,
+  },
+  focusLabel: {
+    marginLeft: 4,
+    fontSize: 10,
+    fontWeight: '700',
+    letterSpacing: 0.5,
+  },
+  heroSummary: {
+    lineHeight: 22,
+    opacity: 0.9,
   },
   heroAvatarContainer: {
     position: 'relative',
