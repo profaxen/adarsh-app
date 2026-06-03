@@ -96,7 +96,7 @@ export const ProjectsScreen = ({ navigation }: any) => {
             </TouchableOpacity>
           ))}
         </ScrollView>
-      </Animated.View>
+      </View>
     </View>
   );
 
