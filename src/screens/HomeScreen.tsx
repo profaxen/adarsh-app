@@ -53,6 +53,8 @@ import Animated, {
   withSpring,
   withDelay,
   withTiming,
+  withRepeat,
+  withSequence,
   Layout
 } from 'react-native-reanimated';
 
@@ -61,6 +63,21 @@ export const HomeScreen = ({ navigation }: any) => {
 
   // Animated values for parallax and entrance
   const scrollY = useSharedValue(0);
+  const fabY = useSharedValue(0);
+
+  React.useEffect(() => {
+    fabY.value = withRepeat(
+      withSequence(
+        withTiming(-10, { duration: 1500 }),
+        withTiming(0, { duration: 1500 })
+      ),
+      -1
+    );
+  }, []);
+
+  const fabStyle = useAnimatedStyle(() => ({
+    transform: [{ translateY: fabY.value }],
+  }));
 
   const scrollHandler = useAnimatedScrollHandler((event) => {
     scrollY.value = event.contentOffset.y;
@@ -301,7 +318,10 @@ export const HomeScreen = ({ navigation }: any) => {
                   
                   <View style={styles.serviceFooter}>
                     <View style={[styles.serviceLine, { backgroundColor: colors.border }]} />
-                    <TouchableOpacity style={styles.serviceAction}>
+                    <TouchableOpacity 
+                      style={styles.serviceAction}
+                      onPress={() => navigation.navigate('Skills')}
+                    >
                       <Typography variant="small" color={colors.primary} style={{ fontWeight: '700' }}>DISCOVER</Typography>
                       <ChevronRight size={14} color={colors.primary} />
                     </TouchableOpacity>
@@ -480,7 +500,7 @@ export const HomeScreen = ({ navigation }: any) => {
       {/* Floating AI Assistant FAB */}
       <Animated.View 
         entering={ZoomIn.delay(2500).duration(600)}
-        style={styles.fabContainer}
+        style={[styles.fabContainer, fabStyle]}
       >
         <TouchableOpacity 
           activeOpacity={0.9}
@@ -823,7 +843,7 @@ const styles = StyleSheet.create({
   },
   fabContainer: {
     position: 'absolute',
-    bottom: 30,
+    bottom: 100,
     right: 20,
     zIndex: 100,
   },

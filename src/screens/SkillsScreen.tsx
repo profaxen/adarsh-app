@@ -206,16 +206,16 @@ export const SkillsScreen = ({ navigation }: any) => {
             <Animated.View key={idx} entering={FadeInDown.delay(300 + (idx * 80)).duration(800)} style={styles.profSkillCardWrapper}>
               <Card variant="glass" style={styles.profSkillCard} padding="lg">
                 <LinearGradient
-                  colors={[colors.accent + '10', 'transparent']}
+                  colors={[colors.primary + '10', 'transparent']}
                   style={StyleSheet.absoluteFill}
                 />
-                <View style={[styles.profIconContainer, { backgroundColor: colors.accent + '10' }]}>
-                  <SkillIcon name={skill.name} color={colors.accent} />
+                <View style={[styles.profIconContainer, { backgroundColor: colors.primary + '10' }]}>
+                  <SkillIcon name={skill.name} color={colors.primary} />
                 </View>
                 <Typography variant="bodyBold" style={styles.profSkillName} color={colors.text} align="center">
                   {skill.name}
                 </Typography>
-                <AnimatedProgress level={skill.level} color={colors.accent} delay={500 + (idx * 150)} />
+                <AnimatedProgress level={skill.level} color={colors.primary} delay={500 + (idx * 150)} />
               </Card>
             </Animated.View>
           ))}
