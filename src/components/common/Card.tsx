@@ -95,17 +95,19 @@ export const Card: React.FC<CardProps> = ({
     </View>
   );
 
+  const Container = animate ? AnimatedPressable : Pressable;
+
   return (
-    <AnimatedPressable
+    <Container
       onPress={onPress}
       onPressIn={onPress ? onPressIn : undefined}
       onPressOut={onPress ? onPressOut : undefined}
       style={[
         styles.base,
         getVariantStyle(),
-        animatedStyle,
+        animate ? animatedStyle : undefined,
         style,
-      ]}
+      ] as any}
     >
       {variant === 'glass' && (
         <BlurView 
@@ -123,7 +125,7 @@ export const Card: React.FC<CardProps> = ({
         />
       )}
       {renderContent()}
-    </AnimatedPressable>
+    </Container>
   );
 };
 
