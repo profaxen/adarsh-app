@@ -320,7 +320,7 @@ export const HomeScreen = ({ navigation }: any) => {
                     <View style={[styles.serviceLine, { backgroundColor: colors.border }]} />
                     <TouchableOpacity 
                       style={styles.serviceAction}
-                      onPress={() => navigation.navigate('Skills')}
+                      onPress={() => navigation.navigate('ServiceDetail', { serviceId: service.id })}
                     >
                       <Typography variant="small" color={colors.primary} style={{ fontWeight: '700' }}>DISCOVER</Typography>
                       <ChevronRight size={14} color={colors.primary} />
@@ -509,9 +509,17 @@ export const HomeScreen = ({ navigation }: any) => {
         >
           <LinearGradient
             colors={colors.gradients.primary}
+            start={{ x: 0, y: 0 }}
+            end={{ x: 1, y: 1 }}
             style={StyleSheet.absoluteFill}
           />
-          <Bot size={32} color="#FFFFFF" />
+          <View style={styles.fabIconContainer}>
+            <Bot size={34} color="#FFFFFF" />
+            <Animated.View 
+              entering={ZoomIn.delay(3000)}
+              style={styles.fabPulse} 
+            />
+          </View>
           <View style={[styles.fabDot, { backgroundColor: colors.success }]} />
         </TouchableOpacity>
       </Animated.View>
@@ -864,5 +872,17 @@ const styles = StyleSheet.create({
     borderRadius: 6,
     borderWidth: 2,
     borderColor: '#FFFFFF',
+  },
+  fabIconContainer: {
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  fabPulse: {
+    position: 'absolute',
+    width: 50,
+    height: 50,
+    borderRadius: 25,
+    backgroundColor: 'rgba(255, 255, 255, 0.2)',
+    zIndex: -1,
   },
 });

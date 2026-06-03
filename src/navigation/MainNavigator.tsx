@@ -6,6 +6,7 @@ import { View, Image, StyleSheet } from 'react-native';
 import { TabNavigator } from './TabNavigator';
 import { SplashScreen } from '../screens/SplashScreen';
 import { ProjectDetailsScreen } from '../screens/ProjectDetailsScreen';
+import { ServiceDetailScreen } from '../screens/ServiceDetailScreen';
 import { AchievementsScreen } from '../screens/AchievementsScreen';
 import { SettingsScreen } from '../screens/SettingsScreen';
 import { AIChatScreen } from '../screens/AIChatScreen';
@@ -130,6 +131,7 @@ export const MainNavigator = () => {
         <Stack.Screen name="Splash" component={SplashScreen} />
         <Stack.Screen name="MainTabs" component={DrawerNavigator} />
         <Stack.Screen name="ProjectDetails" component={ProjectDetailsScreen} />
+        <Stack.Screen name="ServiceDetail" component={ServiceDetailScreen} />
       </Stack.Navigator>
     </NavigationContainer>
   );

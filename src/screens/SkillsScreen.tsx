@@ -35,6 +35,7 @@ import Animated, {
   FadeIn,
   useSharedValue,
   useAnimatedStyle,
+  useAnimatedProps,
   withDelay,
   withTiming,
   Layout
@@ -43,8 +44,65 @@ import Animated, {
 const { width: SCREEN_WIDTH } = Dimensions.get('window');
 
 import { LinearGradient } from 'expo-linear-gradient';
+import { Svg, Circle, Defs, LinearGradient as SvgGradient, Stop } from 'react-native-svg';
 
 const AnimatedLinearGradient = Animated.createAnimatedComponent(LinearGradient);
+const AnimatedCircle = Animated.createAnimatedComponent(Circle);
+
+const CircularProgress = ({ level, color, delay }: { level: number, color: string, delay: number }) => {
+  const size = 80;
+  const strokeWidth = 6;
+  const radius = (size - strokeWidth) / 2;
+  const circumference = radius * 2 * Math.PI;
+  
+  const progress = useSharedValue(0);
+  
+  React.useEffect(() => {
+    progress.value = withDelay(delay, withTiming(level / 100, { duration: 1500 }));
+  }, [level]);
+
+  const animatedProps = useAnimatedProps(() => ({
+    strokeDashoffset: circumference * (1 - progress.value),
+  }));
+
+  return (
+    <View style={styles.circularContainer}>
+      <Svg width={size} height={size}>
+        <Defs>
+          <SvgGradient id="grad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <Stop offset="0%" stopColor={color} />
+            <Stop offset="100%" stopColor={color + '80'} />
+          </SvgGradient>
+        </Defs>
+        <Circle
+          cx={size / 2}
+          cy={size / 2}
+          r={radius}
+          stroke={color + '15'}
+          strokeWidth={strokeWidth}
+          fill="none"
+        />
+        <AnimatedCircle
+          cx={size / 2}
+          cy={size / 2}
+          r={radius}
+          stroke="url(#grad)"
+          strokeWidth={strokeWidth}
+          strokeDasharray={`${circumference} ${circumference}`}
+          animatedProps={animatedProps}
+          strokeLinecap="round"
+          fill="none"
+          transform={`rotate(-90 ${size / 2} ${size / 2})`}
+        />
+      </Svg>
+      <View style={StyleSheet.absoluteFill}>
+        <View style={styles.circularLabel}>
+          <Typography variant="bodyBold" color={color}>{level}%</Typography>
+        </View>
+      </View>
+    </View>
+  );
+};
 
 const SkillIcon = ({ name, color }: { name: string, color: string }) => {
   switch (name) {
@@ -201,24 +259,33 @@ export const SkillsScreen = ({ navigation }: any) => {
           </Animated.View>
         ))
       ) : (
-        <View style={styles.professionalSkillsGrid}>
-          {SKILLS.professional.map((skill, idx) => (
-            <Animated.View key={idx} entering={FadeInDown.delay(300 + (idx * 80)).duration(800)} style={styles.profSkillCardWrapper}>
-              <Card variant="glass" style={styles.profSkillCard} padding="lg">
-                <LinearGradient
-                  colors={[colors.primary + '10', 'transparent']}
-                  style={StyleSheet.absoluteFill}
-                />
-                <View style={[styles.profIconContainer, { backgroundColor: colors.primary + '10' }]}>
-                  <SkillIcon name={skill.name} color={colors.primary} />
-                </View>
-                <Typography variant="bodyBold" style={styles.profSkillName} color={colors.text} align="center">
-                  {skill.name}
-                </Typography>
-                <AnimatedProgress level={skill.level} color={colors.primary} delay={500 + (idx * 150)} />
-              </Card>
-            </Animated.View>
-          ))}
+        <View style={styles.professionalSection}>
+          <Animated.View entering={FadeInDown.duration(800)} style={styles.professionalHeader}>
+            <Typography variant="h3" color={colors.text}>Soft Skills & Leadership</Typography>
+            <Typography variant="body" color={colors.textSecondary}>The human side of engineering excellence.</Typography>
+          </Animated.View>
+          
+          <View style={styles.professionalSkillsGrid}>
+            {SKILLS.professional.map((skill, idx) => (
+              <Animated.View key={idx} entering={FadeInDown.delay(300 + (idx * 80)).duration(800)} style={styles.profSkillCardWrapper}>
+                <Card variant="glass" style={styles.profSkillCard} padding="none">
+                  <LinearGradient
+                    colors={[colors.primary + '10', 'transparent']}
+                    style={StyleSheet.absoluteFill}
+                  />
+                  <View style={styles.profCardContent}>
+                    <View style={[styles.profIconContainer, { backgroundColor: colors.primary + '10' }]}>
+                      <SkillIcon name={skill.name} color={colors.primary} />
+                    </View>
+                    <Typography variant="bodyBold" style={styles.profSkillName} color={colors.text} align="center">
+                      {skill.name}
+                    </Typography>
+                    <CircularProgress level={skill.level} color={colors.primary} delay={500 + (idx * 150)} />
+                  </View>
+                </Card>
+              </Animated.View>
+            ))}
+          </View>
         </View>
       )}
       <View style={{ height: 100 }} />
@@ -353,21 +420,46 @@ const styles = StyleSheet.create({
   },
   profSkillCard: {
     width: '100%',
+    borderWidth: 1,
+    overflow: 'hidden',
+  },
+  profCardContent: {
     alignItems: 'center',
     paddingVertical: SPACING.xl,
+    paddingHorizontal: SPACING.md,
+  },
+  professionalSection: {
+    paddingTop: SPACING.lg,
+  },
+  professionalHeader: {
+    marginBottom: SPACING.xl,
+    alignItems: 'center',
   },
   profIconContainer: {
-    width: 54,
-    height: 54,
-    borderRadius: 27,
+    width: 60,
+    height: 60,
+    borderRadius: 30,
     alignItems: 'center',
     justifyContent: 'center',
-    marginBottom: SPACING.lg,
+    marginBottom: SPACING.md,
+    ...SHADOWS.soft,
   },
   profSkillName: {
-    fontSize: 14,
-    marginBottom: SPACING.xl,
-    height: 40,
-    paddingHorizontal: SPACING.sm,
+    fontSize: 15,
+    fontWeight: '700',
+    marginBottom: SPACING.lg,
+    height: 44,
+    paddingHorizontal: SPACING.md,
+    lineHeight: 20,
+  },
+  circularContainer: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    position: 'relative',
+  },
+  circularLabel: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
 });
