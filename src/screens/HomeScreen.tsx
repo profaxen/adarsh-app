@@ -10,29 +10,22 @@ import {
 } from 'react-native';
 import { 
   Menu, 
-  Download, 
-  Send, 
   ChevronRight,
-  Star,
   Bot,
   Cpu,
-  Globe,
   Smartphone,
-  Shield,
   Layers,
   Zap,
   CheckCircle2,
   Moon,
   Sun,
   Sparkles,
-  Brain,
-  MessageCircle
+  Brain
 } from 'lucide-react-native';
 import { SPACING, RADIUS, SHADOWS } from '../constants/theme';
 import { Typography } from '../components/common/Typography';
 import { Card } from '../components/common/Card';
 import { Button } from '../components/common/Button';
-import { Chip } from '../components/common/Chip';
 import { PROFILE, TECH_STACK, PROJECTS, SERVICES, PHILOSOPHY, TESTIMONIALS } from '../data/data';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useTheme } from '../context/ThemeContext';
