@@ -500,28 +500,30 @@ export const HomeScreen = ({ navigation }: any) => {
       {/* Floating AI Assistant FAB */}
       <Animated.View 
         entering={ZoomIn.delay(2500).duration(600)}
-        style={[styles.fabContainer, fabStyle]}
+        style={styles.fabContainer}
       >
-        <TouchableOpacity 
-          activeOpacity={0.9}
-          onPress={() => navigation.navigate('AI Assistant')}
-          style={[styles.fab, SHADOWS.premium]}
-        >
-          <LinearGradient
-            colors={colors.gradients.primary}
-            start={{ x: 0, y: 0 }}
-            end={{ x: 1, y: 1 }}
-            style={StyleSheet.absoluteFill}
-          />
-          <View style={styles.fabIconContainer}>
-            <Bot size={34} color="#FFFFFF" />
-            <Animated.View 
-              entering={ZoomIn.delay(3000)}
-              style={styles.fabPulse} 
+        <Animated.View style={fabStyle}>
+          <TouchableOpacity 
+            activeOpacity={0.9}
+            onPress={() => navigation.navigate('AI Assistant')}
+            style={[styles.fab, SHADOWS.premium]}
+          >
+            <LinearGradient
+              colors={colors.gradients.primary}
+              start={{ x: 0, y: 0 }}
+              end={{ x: 1, y: 1 }}
+              style={StyleSheet.absoluteFill}
             />
-          </View>
-          <View style={[styles.fabDot, { backgroundColor: colors.success }]} />
-        </TouchableOpacity>
+            <View style={styles.fabIconContainer}>
+              <Bot size={34} color="#FFFFFF" />
+              <Animated.View 
+                entering={ZoomIn.delay(3000)}
+                style={styles.fabPulse} 
+              />
+            </View>
+            <View style={[styles.fabDot, { backgroundColor: colors.success }]} />
+          </TouchableOpacity>
+        </Animated.View>
       </Animated.View>
     </View>
   );

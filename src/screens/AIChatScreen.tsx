@@ -104,67 +104,68 @@ export const AIChatScreen = ({ navigation }: any) => {
     const isAI = item.sender === 'ai';
     return (
       <Animated.View 
-        entering={isAI ? SlideInLeft.springify().damping(15).stiffness(100) : SlideInRight.springify().damping(15).stiffness(100)}
         layout={Layout.springify().damping(15)}
-        style={[
-          styles.messageWrapper,
-          isAI ? styles.aiWrapper : styles.userWrapper
-        ]}
+        style={isAI ? styles.aiWrapper : styles.userWrapper}
       >
-        {isAI && (
-          <View style={[styles.avatar, { backgroundColor: colors.primary + '10', borderWidth: 1, borderColor: colors.primary + '20' }]}>
-            <LinearGradient
-              colors={colors.gradients.primary}
-              style={StyleSheet.absoluteFill}
-            />
-            <Cpu size={14} color="#FFF" />
-          </View>
-        )}
-        <View style={[
-          styles.messageBubble,
-          { 
-            backgroundColor: isAI ? colors.surface : colors.primary,
-            borderBottomLeftRadius: isAI ? 4 : RADIUS.md,
-            borderBottomRightRadius: isAI ? RADIUS.md : 4,
-            ...SHADOWS.soft
-          },
-          !isAI && styles.userBubble
-        ]}>
-          {!isAI ? (
-            <LinearGradient
-              colors={colors.gradients.primary}
-              start={{ x: 0, y: 0 }}
-              end={{ x: 1, y: 1 }}
-              style={StyleSheet.absoluteFill}
-            />
-          ) : null}
-          <Typography 
-            variant="body" 
-            color={isAI ? colors.text : '#FFFFFF'}
-            style={{ zIndex: 1, lineHeight: 22 }}
-          >
-            {item.text}
-          </Typography>
-          <View style={[styles.messageFooter, { zIndex: 1 }]}>
+        <Animated.View 
+          entering={isAI ? SlideInLeft.springify().damping(15).stiffness(100) : SlideInRight.springify().damping(15).stiffness(100)}
+          style={styles.messageWrapper}
+        >
+          {isAI && (
+            <View style={[styles.avatar, { backgroundColor: colors.primary + '10', borderWidth: 1, borderColor: colors.primary + '20' }]}>
+              <LinearGradient
+                colors={colors.gradients.primary}
+                style={StyleSheet.absoluteFill}
+              />
+              <Cpu size={14} color="#FFF" />
+            </View>
+          )}
+          <View style={[
+            styles.messageBubble,
+            { 
+              backgroundColor: isAI ? colors.surface : colors.primary,
+              borderBottomLeftRadius: isAI ? 4 : RADIUS.md,
+              borderBottomRightRadius: isAI ? RADIUS.md : 4,
+              ...SHADOWS.soft
+            },
+            !isAI && styles.userBubble
+          ]}>
+            {!isAI ? (
+              <LinearGradient
+                colors={colors.gradients.primary}
+                start={{ x: 0, y: 0 }}
+                end={{ x: 1, y: 1 }}
+                style={StyleSheet.absoluteFill}
+              />
+            ) : null}
             <Typography 
-              variant="small" 
-              color={isAI ? colors.textMuted : 'rgba(255,255,255,0.7)'}
-              style={styles.timestamp}
+              variant="body" 
+              color={isAI ? colors.text : '#FFFFFF'}
+              style={{ zIndex: 1, lineHeight: 22 }}
             >
-              {item.timestamp.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+              {item.text}
             </Typography>
-            {!isAI && <Sparkles size={10} color="rgba(255,255,255,0.7)" style={{ marginLeft: 4 }} />}
+            <View style={[styles.messageFooter, { zIndex: 1 }]}>
+              <Typography 
+                variant="small" 
+                color={isAI ? colors.textMuted : 'rgba(255,255,255,0.7)'}
+                style={styles.timestamp}
+              >
+                {item.timestamp.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+              </Typography>
+              {!isAI && <Sparkles size={10} color="rgba(255,255,255,0.7)" style={{ marginLeft: 4 }} />}
+            </View>
           </View>
-        </View>
-        {!isAI && (
-          <View style={[styles.avatar, { backgroundColor: colors.accent + '10', borderWidth: 1, borderColor: colors.accent + '20' }]}>
-            <LinearGradient
-              colors={colors.gradients.sunset}
-              style={StyleSheet.absoluteFill}
-            />
-            <UserIcon size={14} color="#FFF" />
-          </View>
-        )}
+          {!isAI && (
+            <View style={[styles.avatar, { backgroundColor: colors.accent + '10', borderWidth: 1, borderColor: colors.accent + '20' }]}>
+              <LinearGradient
+                colors={colors.gradients.sunset}
+                style={StyleSheet.absoluteFill}
+              />
+              <UserIcon size={14} color="#FFF" />
+            </View>
+          )}
+        </Animated.View>
       </Animated.View>
     );
   };
