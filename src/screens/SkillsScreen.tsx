@@ -124,6 +124,7 @@ const SkillIcon = ({ name, color }: { name: string, color: string }) => {
 };
 
 const AnimatedProgress = ({ level, color, delay }: { level: number, color: string, delay: number }) => {
+  const { isDark } = useTheme();
   const width = useSharedValue(0);
   const opacity = useSharedValue(0);
   

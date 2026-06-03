@@ -2,6 +2,9 @@ export const PROFILE = {
   name: 'ADARSH',
   role: 'Expert Full Stack and AI Developer',
   avatar: require('../assets/profilephoto.png'),
+  email: 'adarsh@example.com',
+  phone: '+91 9876543210',
+  location: 'India',
   bio: 'Expert Full Stack and AI Developer dedicated to engineering high-performance software systems. Specializing in architecting scalable web platforms, intelligent AI workflows, and cross-platform mobile applications. My approach combines technical precision with a product-driven mindset to deliver production-ready solutions that solve complex real-world challenges.',
   stats: {
     projects: '15+',

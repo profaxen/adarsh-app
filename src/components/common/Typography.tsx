@@ -11,6 +11,7 @@ interface TypographyProps {
   style?: StyleProp<TextStyle>;
   numberOfLines?: number;
   align?: 'auto' | 'left' | 'center' | 'right' | 'justify';
+  italic?: boolean;
 }
 
 export const Typography: React.FC<TypographyProps> = ({
@@ -20,6 +21,7 @@ export const Typography: React.FC<TypographyProps> = ({
   style,
   numberOfLines,
   align = 'auto',
+  italic = false,
 }) => {
   const { colors } = useTheme();
   const textColor = color || colors.text;
@@ -54,7 +56,7 @@ export const Typography: React.FC<TypographyProps> = ({
       numberOfLines={numberOfLines}
       style={[
         getVariantStyle(),
-        { color: textColor, textAlign: align },
+        { color: textColor, textAlign: align, fontStyle: italic ? 'italic' : 'normal' },
         style,
       ]}
     >

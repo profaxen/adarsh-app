@@ -5,7 +5,8 @@ import {
   ViewStyle, 
   TextStyle, 
   ActivityIndicator,
-  View
+  View,
+  StyleProp
 } from 'react-native';
 import { RADIUS, SPACING, SHADOWS } from '../../constants/theme';
 import { Typography } from './Typography';
@@ -16,8 +17,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import Animated, { 
   useSharedValue, 
   useAnimatedStyle, 
-  withSpring,
-  PressableProps
+  withSpring
 } from 'react-native-reanimated';
 
 const AnimatedPressable = Animated.createAnimatedComponent(TouchableOpacity);
@@ -31,7 +31,7 @@ interface ButtonProps {
   iconPosition?: 'left' | 'right';
   loading?: boolean;
   disabled?: boolean;
-  style?: ViewStyle;
+  style?: StyleProp<ViewStyle>;
 }
 
 export const Button: React.FC<ButtonProps> = ({

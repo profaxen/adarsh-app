@@ -190,7 +190,7 @@ export const AIChatScreen = ({ navigation }: any) => {
           style={[styles.iconButton, { backgroundColor: colors.surface, borderColor: colors.border }]}
           onPress={() => setMessages([messages[0]])}
         >
-          <Trash2 size="18" color={colors.error} />
+          <Trash2 size={18} color={colors.error} />
         </TouchableOpacity>
       </Animated.View>
     </View>
@@ -218,7 +218,7 @@ export const AIChatScreen = ({ navigation }: any) => {
             style={[styles.iconButton, { backgroundColor: colors.surface, borderColor: colors.border }]}
             onPress={() => setMessages([messages[0]])}
           >
-            <Trash2 size="18" color={colors.error} />
+            <Trash2 size={18} color={colors.error} />
           </TouchableOpacity>
         </Animated.View>
       </View>
