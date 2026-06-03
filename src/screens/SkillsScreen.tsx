@@ -323,7 +323,7 @@ const styles = StyleSheet.create({
   },
   progressBar: {
     flex: 1,
-    height: 6,
+    height: 8,
     borderRadius: RADIUS.full,
     backgroundColor: 'rgba(0,0,0,0.05)',
     overflow: 'hidden',
@@ -354,18 +354,20 @@ const styles = StyleSheet.create({
   profSkillCard: {
     width: '100%',
     alignItems: 'center',
+    paddingVertical: SPACING.xl,
   },
   profIconContainer: {
-    width: 48,
-    height: 48,
-    borderRadius: 24,
+    width: 54,
+    height: 54,
+    borderRadius: 27,
     alignItems: 'center',
     justifyContent: 'center',
-    marginBottom: SPACING.md,
+    marginBottom: SPACING.lg,
   },
   profSkillName: {
     fontSize: 14,
-    marginBottom: SPACING.lg,
+    marginBottom: SPACING.xl,
     height: 40,
+    paddingHorizontal: SPACING.sm,
   },
 });

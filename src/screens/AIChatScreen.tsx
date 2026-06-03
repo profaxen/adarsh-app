@@ -196,11 +196,36 @@ export const AIChatScreen = ({ navigation }: any) => {
   );
 
   return (
-    <ScreenWrapper header={header} scrollable={false} keyboardAvoiding={false}>
+    <View style={[styles.container, { backgroundColor: colors.background }]}>
+      {/* Custom Header */}
+      <View style={[styles.headerWrapper, { paddingTop: Platform.OS === 'ios' ? 60 : 40 }]}>
+        <Animated.View entering={SlideInUp.duration(600)} style={styles.header}>
+          <TouchableOpacity 
+            style={[styles.iconButton, { backgroundColor: colors.surface, borderColor: colors.border }]}
+            onPress={() => navigation.canGoBack() ? navigation.goBack() : navigation.navigate('Home')}
+          >
+            <ChevronLeft size={22} color={colors.text} />
+          </TouchableOpacity>
+          <View style={styles.headerTitle}>
+            <Typography variant="h3" color={colors.text}>AI Assistant</Typography>
+            <View style={styles.onlineRow}>
+              <View style={[styles.onlineDot, { backgroundColor: colors.success }]} />
+              <Typography variant="small" color={colors.textMuted} style={{ fontSize: 10 }}>Active | Production Ready</Typography>
+            </View>
+          </View>
+          <TouchableOpacity 
+            style={[styles.iconButton, { backgroundColor: colors.surface, borderColor: colors.border }]}
+            onPress={() => setMessages([messages[0]])}
+          >
+            <Trash2 size="18" color={colors.error} />
+          </TouchableOpacity>
+        </Animated.View>
+      </View>
+
       <KeyboardAvoidingView 
         style={{ flex: 1 }} 
-        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
-        keyboardVerticalOffset={Platform.OS === 'ios' ? 0 : 0}
+        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+        keyboardVerticalOffset={Platform.OS === 'ios' ? 90 : 0}
       >
         <FlatList
           ref={flatListRef}
@@ -277,11 +302,17 @@ export const AIChatScreen = ({ navigation }: any) => {
           </View>
         </View>
       </KeyboardAvoidingView>
-    </ScreenWrapper>
+    </View>
   );
 };
 
 const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+  },
+  headerWrapper: {
+    backgroundColor: 'transparent',
+  },
   headerContainer: {
     paddingBottom: SPACING.xs,
   },

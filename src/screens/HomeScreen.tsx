@@ -49,6 +49,7 @@ import Animated, {
   FadeInRight,
   FadeIn,
   SlideInUp,
+  ZoomIn,
   withSpring,
   withDelay,
   withTiming,
@@ -100,13 +101,14 @@ export const HomeScreen = ({ navigation }: any) => {
   });
 
   return (
-    <ScreenWrapper 
-      header={header} 
-      contentContainerStyle={styles.scrollContent}
-      scrollViewProps={{
-        onScroll: scrollHandler
-      }}
-    >
+    <View style={{ flex: 1 }}>
+      <ScreenWrapper 
+        header={header} 
+        contentContainerStyle={styles.scrollContent}
+        scrollViewProps={{
+          onScroll: scrollHandler
+        }}
+      >
         {/* Hero Section */}
         <Animated.View 
           entering={FadeInDown.delay(200).duration(800)} 
@@ -473,7 +475,27 @@ export const HomeScreen = ({ navigation }: any) => {
             ))}
           </ScrollView>
         </Animated.View>
-    </ScreenWrapper>
+      </ScreenWrapper>
+
+      {/* Floating AI Assistant FAB */}
+      <Animated.View 
+        entering={ZoomIn.delay(2500).duration(600)}
+        style={styles.fabContainer}
+      >
+        <TouchableOpacity 
+          activeOpacity={0.9}
+          onPress={() => navigation.navigate('AI Assistant')}
+          style={[styles.fab, SHADOWS.premium]}
+        >
+          <LinearGradient
+            colors={colors.gradients.primary}
+            style={StyleSheet.absoluteFill}
+          />
+          <Bot size={32} color="#FFFFFF" />
+          <View style={[styles.fabDot, { backgroundColor: colors.success }]} />
+        </TouchableOpacity>
+      </Animated.View>
+    </View>
   );
 };
 
@@ -798,5 +820,29 @@ const styles = StyleSheet.create({
     borderRadius: 22,
     alignItems: 'center',
     justifyContent: 'center',
+  },
+  fabContainer: {
+    position: 'absolute',
+    bottom: 30,
+    right: 20,
+    zIndex: 100,
+  },
+  fab: {
+    width: 64,
+    height: 64,
+    borderRadius: 32,
+    alignItems: 'center',
+    justifyContent: 'center',
+    overflow: 'hidden',
+  },
+  fabDot: {
+    position: 'absolute',
+    top: 15,
+    right: 15,
+    width: 12,
+    height: 12,
+    borderRadius: 6,
+    borderWidth: 2,
+    borderColor: '#FFFFFF',
   },
 });
