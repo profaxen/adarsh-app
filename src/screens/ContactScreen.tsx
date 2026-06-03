@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { 
   View, 
   ScrollView, 
@@ -7,7 +7,8 @@ import {
   TextInput,
   Linking,
   Alert,
-  Platform
+  Platform,
+  ActivityIndicator
 } from 'react-native';
 import { 
   Mail, 
@@ -36,6 +37,72 @@ import Animated, {
 
 export const ContactScreen = ({ navigation }: any) => {
   const { colors, isDark } = useTheme();
+  const [formData, setFormData] = useState({
+    name: '',
+    email: '',
+    message: ''
+  });
+  const [loading, setLoading] = useState(false);
+
+  const handleInputChange = (field: string, value: string) => {
+    setFormData(prev => ({ ...prev, [field]: value }));
+  };
+
+  const validateEmail = (email: string) => {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  };
+
+  const handleSend = async () => {
+    const { name, email, message } = formData;
+
+    if (!name || !email || !message) {
+      Alert.alert('Error', 'Please fill in all fields.');
+      return;
+    }
+
+    if (!validateEmail(email)) {
+      Alert.alert('Error', 'Please enter a valid email address.');
+      return;
+    }
+
+    setLoading(true);
+
+    try {
+      // Using Formspree - You can get your own form ID at formspree.io for free
+      // Replacing this with your email directly might work with some services, 
+      // but Formspree is the most reliable free way.
+      const response = await fetch('https://formspree.io/f/maqzwkrk', { 
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: JSON.stringify({
+          name: name,
+          email: email,
+          message: message,
+          _subject: `New Portfolio Message from ${name}`
+        })
+      });
+
+      if (response.ok) {
+        Alert.alert(
+          'Message Sent!',
+          'Thank you for reaching out. I will get back to you soon.',
+          [{ text: 'OK', onPress: () => setFormData({ name: '', email: '', message: '' }) }]
+        );
+      } else {
+        throw new Error('Failed to send message');
+      }
+    } catch (error) {
+      Alert.alert(
+        'Submission Failed',
+        'Sorry, something went wrong. Please try again later or contact me via WhatsApp.'
+      );
+    } finally {
+      setLoading(false);
+    }
+  };
 
   const handleWhatsApp = () => {
     const message = "Hi Adarsh, I saw your portfolio app and would like to connect!";
@@ -140,11 +207,11 @@ export const ContactScreen = ({ navigation }: any) => {
           <Typography variant="h3" style={styles.formTitle} color={colors.text}>Direct Inquiry</Typography>
           
           {[
-            { label: 'FULL NAME', placeholder: 'Enter your name' },
-            { label: 'EMAIL ADDRESS', placeholder: 'your@email.com', keyboardType: 'email-address' },
-            { label: 'MESSAGE', placeholder: 'How can we collaborate?', multiline: true },
+            { id: 'name', label: 'FULL NAME', placeholder: 'Enter your name', value: formData.name },
+            { id: 'email', label: 'EMAIL ADDRESS', placeholder: 'your@email.com', value: formData.email, keyboardType: 'email-address' },
+            { id: 'message', label: 'MESSAGE', placeholder: 'How can we collaborate?', value: formData.message, multiline: true },
           ].map((field, i) => (
-            <Animated.View key={i} entering={FadeInLeft.delay(900 + (i * 100))} style={styles.inputGroup}>
+            <Animated.View key={field.id} entering={FadeInLeft.delay(900 + (i * 100))} style={styles.inputGroup}>
               <Typography variant="label" style={styles.inputLabel} color={colors.primary}>{field.label}</Typography>
               <View style={[styles.inputWrapper, { backgroundColor: colors.surface, borderColor: colors.border }]}>
                 <TextInput 
@@ -159,6 +226,9 @@ export const ContactScreen = ({ navigation }: any) => {
                   numberOfLines={field.multiline ? 4 : 1}
                   keyboardType={field.keyboardType as any}
                   selectionColor={colors.primary}
+                  value={field.value}
+                  onChangeText={(text) => handleInputChange(field.id, text)}
+                  editable={!loading}
                 />
               </View>
             </Animated.View>
@@ -166,11 +236,13 @@ export const ContactScreen = ({ navigation }: any) => {
 
           <Animated.View entering={FadeInDown.delay(1300)}>
             <Button 
-              title="Send Message" 
-              onPress={() => Alert.alert('Inquiry Sent', 'Adarsh will review your message and respond shortly.')} 
+              title={loading ? "Sending..." : "Send Message"} 
+              onPress={handleSend} 
               variant="premium"
-              icon={Send} 
+              icon={loading ? undefined : Send} 
               style={styles.submitButton}
+              disabled={loading}
+              loading={loading}
             />
           </Animated.View>
         </Card>

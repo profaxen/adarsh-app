@@ -57,6 +57,7 @@ export const HomeScreen = ({ navigation }: any) => {
   // Animated values for parallax and entrance
   const scrollY = useSharedValue(0);
   const fabY = useSharedValue(0);
+  const statsFloatY = useSharedValue(0);
 
   React.useEffect(() => {
     fabY.value = withRepeat(
@@ -66,11 +67,33 @@ export const HomeScreen = ({ navigation }: any) => {
       ),
       -1
     );
+
+    statsFloatY.value = withRepeat(
+      withSequence(
+        withTiming(1, { duration: 2000 }),
+        withTiming(0, { duration: 2000 })
+      ),
+      -1,
+      true
+    );
   }, []);
 
   const fabStyle = useAnimatedStyle(() => ({
     transform: [{ translateY: fabY.value }],
   }));
+
+  const getStatCardStyle = (index: number) => {
+    return useAnimatedStyle(() => {
+      const translateY = interpolate(
+        statsFloatY.value,
+        [0, 1],
+        [0, index % 2 === 0 ? -6 : 6]
+      );
+      return {
+        transform: [{ translateY }],
+      };
+    });
+  };
 
   const scrollHandler = useAnimatedScrollHandler((event) => {
     scrollY.value = event.contentOffset.y;
@@ -218,33 +241,35 @@ export const HomeScreen = ({ navigation }: any) => {
                 entering={FadeInDown.delay(400 + (i * 100)).duration(800)}
                 style={styles.statCardWrapper}
               >
-                <Card 
-                  variant="premium"
-                  animate={false}
-                  style={styles.statCard} 
-                  padding="none"
-                >
-                  <LinearGradient
-                    colors={[stat.color + '15', 'transparent']}
-                    style={[StyleSheet.absoluteFill, { borderRadius: RADIUS.lg }]}
-                  />
-                  
-                  {/* Background Pattern for "Fullness" */}
-                  <View style={[styles.statBgIcon, { opacity: 0.03 }]}>
-                    <stat.icon size={80} color={stat.color} />
-                  </View>
+                <Animated.View style={getStatCardStyle(i)}>
+                  <Card 
+                    variant="premium"
+                    animate={false}
+                    style={styles.statCard} 
+                    padding="none"
+                  >
+                    <LinearGradient
+                      colors={[stat.color + '15', 'transparent']}
+                      style={[StyleSheet.absoluteFill, { borderRadius: RADIUS.lg }]}
+                    />
+                    
+                    {/* Background Pattern for "Fullness" */}
+                    <View style={[styles.statBgIcon, { opacity: 0.03 }]}>
+                      <stat.icon size={80} color={stat.color} />
+                    </View>
 
-                  <View style={styles.statCardContent}>
-                    <View style={[styles.statIconBox, { backgroundColor: stat.color + '10' }]}>
-                      <stat.icon size={20} color={stat.color} />
+                    <View style={styles.statCardContent}>
+                      <View style={[styles.statIconBox, { backgroundColor: stat.color + '10' }]}>
+                        <stat.icon size={20} color={stat.color} />
+                      </View>
+                      <View style={{ flex: 1 }}>
+                        <Typography variant="h2" color={colors.text} style={styles.statValue}>{stat.value}</Typography>
+                        <Typography variant="caption" color={colors.textMuted} style={{ fontSize: 10, textTransform: 'uppercase', letterSpacing: 1 }}>{stat.label}</Typography>
+                      </View>
                     </View>
-                    <View style={{ flex: 1 }}>
-                      <Typography variant="h2" color={colors.text} style={styles.statValue}>{stat.value}</Typography>
-                      <Typography variant="caption" color={colors.textMuted} style={{ fontSize: 10, textTransform: 'uppercase', letterSpacing: 1 }}>{stat.label}</Typography>
-                    </View>
-                  </View>
-                  <View style={[styles.statIndicator, { backgroundColor: stat.color }]} />
-                </Card>
+                    <View style={[styles.statIndicator, { backgroundColor: stat.color }]} />
+                  </Card>
+                </Animated.View>
               </Animated.View>
             ))}
           </View>
@@ -300,52 +325,55 @@ export const HomeScreen = ({ navigation }: any) => {
             decelerationRate="fast"
           >
             {SERVICES.map((service, i) => (
-              <Card 
-                key={service.id} 
-                variant="glass"
-                delay={1100 + (i * 100)}
-                style={styles.serviceCard} 
-                padding="none"
+              <Animated.View
+                key={service.id}
+                entering={ZoomIn.delay(1100 + (i * 100)).duration(600).springify()}
               >
-                <LinearGradient
-                  colors={[
-                    i === 0 ? colors.gradients.royal[0] : i === 1 ? colors.gradients.sky[0] : i === 2 ? colors.gradients.sunset[0] : colors.gradients.success[0],
-                    'transparent'
-                  ]}
-                  start={{ x: 0, y: 0 }}
-                  end={{ x: 1, y: 1 }}
-                  style={[StyleSheet.absoluteFill, { opacity: 0.05 }]}
-                />
-                <View style={styles.serviceCardContent}>
+                <Card 
+                  variant="glass"
+                  style={[styles.serviceCard, SHADOWS.medium]} 
+                  padding="none"
+                >
                   <LinearGradient
-                    colors={
-                      i === 0 ? colors.gradients.royal : i === 1 ? colors.gradients.sky : i === 2 ? colors.gradients.sunset : colors.gradients.success
-                    }
-                    style={styles.serviceIconContainer}
-                  >
-                    {service.id === 's1' ? <Brain size={22} color="#FFF" /> :
-                     service.id === 's2' ? <Layers size={22} color="#FFF" /> :
-                     service.id === 's3' ? <Smartphone size={22} color="#FFF" /> :
-                     <Zap size={22} color="#FFF" />}
-                  </LinearGradient>
-                  
-                  <Typography variant="h4" color={colors.text} style={styles.serviceTitle}>{service.title}</Typography>
-                  <Typography variant="caption" color={colors.textSecondary} style={{ lineHeight: 20 }}>
-                    {service.description}
-                  </Typography>
-                  
-                  <View style={styles.serviceFooter}>
-                    <View style={[styles.serviceLine, { backgroundColor: colors.border }]} />
-                    <TouchableOpacity 
-                      style={styles.serviceAction}
-                      onPress={() => navigation.navigate('ServiceDetail', { serviceId: service.id })}
+                    colors={[
+                      i === 0 ? colors.gradients.royal[0] : i === 1 ? colors.gradients.sky[0] : i === 2 ? colors.gradients.sunset[0] : colors.gradients.success[0],
+                      'transparent'
+                    ]}
+                    start={{ x: 0, y: 0 }}
+                    end={{ x: 1, y: 1 }}
+                    style={[StyleSheet.absoluteFill, { opacity: 0.05 }]}
+                  />
+                  <View style={styles.serviceCardContent}>
+                    <LinearGradient
+                      colors={
+                        i === 0 ? colors.gradients.royal : i === 1 ? colors.gradients.sky : i === 2 ? colors.gradients.sunset : colors.gradients.success
+                      }
+                      style={styles.serviceIconContainer}
                     >
-                      <Typography variant="small" color={colors.primary} style={{ fontWeight: '700' }}>DISCOVER</Typography>
-                      <ChevronRight size={14} color={colors.primary} />
-                    </TouchableOpacity>
+                      {service.id === 's1' ? <Brain size={22} color="#FFF" /> :
+                       service.id === 's2' ? <Layers size={22} color="#FFF" /> :
+                       service.id === 's3' ? <Smartphone size={22} color="#FFF" /> :
+                       <Zap size={22} color="#FFF" />}
+                    </LinearGradient>
+                    
+                    <Typography variant="h4" color={colors.text} style={styles.serviceTitle}>{service.title}</Typography>
+                    <Typography variant="caption" color={colors.textSecondary} style={{ lineHeight: 20 }}>
+                      {service.description}
+                    </Typography>
+                    
+                    <View style={styles.serviceFooter}>
+                      <View style={[styles.serviceLine, { backgroundColor: colors.border }]} />
+                      <TouchableOpacity 
+                        style={styles.serviceAction}
+                        onPress={() => navigation.navigate('ServiceDetail', { serviceId: service.id })}
+                      >
+                        <Typography variant="small" color={colors.primary} style={{ fontWeight: '700' }}>DISCOVER</Typography>
+                        <ChevronRight size={14} color={colors.primary} />
+                      </TouchableOpacity>
+                    </View>
                   </View>
-                </View>
-              </Card>
+                </Card>
+              </Animated.View>
             ))}
           </ScrollView>
         </Animated.View>
@@ -360,23 +388,27 @@ export const HomeScreen = ({ navigation }: any) => {
           </View>
           <View style={styles.philosophyGrid}>
             {PHILOSOPHY.map((item, i) => (
-              <Card 
-                key={i} 
-                variant="glass"
-                delay={1500 + (i * 150)}
-                style={styles.philosophyCard} 
-                padding="lg"
+              <Animated.View
+                key={i}
+                entering={FadeInDown.delay(1500 + (i * 150)).duration(600).springify()}
+                style={{ flex: 1 }}
               >
-                <View style={styles.philosophyHeader}>
-                  <View style={[styles.philosophyIcon, { backgroundColor: colors.primary + '15' }]}>
-                    <CheckCircle2 size={18} color={colors.primary} />
+                <Card 
+                  variant="glass"
+                  style={[styles.philosophyCard, SHADOWS.soft]} 
+                  padding="lg"
+                >
+                  <View style={styles.philosophyHeader}>
+                    <View style={[styles.philosophyIcon, { backgroundColor: colors.primary + '15' }]}>
+                      <CheckCircle2 size={18} color={colors.primary} />
+                    </View>
+                    <Typography variant="bodyBold" color={colors.text}>{item.title}</Typography>
                   </View>
-                  <Typography variant="bodyBold" color={colors.text}>{item.title}</Typography>
-                </View>
-                <Typography variant="caption" color={colors.textSecondary} style={{ marginTop: SPACING.sm }}>
-                  {item.description}
-                </Typography>
-              </Card>
+                  <Typography variant="caption" color={colors.textSecondary} style={{ marginTop: SPACING.sm }}>
+                    {item.description}
+                  </Typography>
+                </Card>
+              </Animated.View>
             ))}
           </View>
         </Animated.View>
