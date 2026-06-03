@@ -201,7 +201,7 @@ export const HomeScreen = ({ navigation }: any) => {
                     <View style={[styles.statIconBox, { backgroundColor: stat.color + '10' }]}>
                       <stat.icon size={20} color={stat.color} />
                     </View>
-                    <View>
+                    <View style={{ flex: 1 }}>
                       <Typography variant="h2" color={colors.text} style={styles.statValue}>{stat.value}</Typography>
                       <Typography variant="caption" color={colors.textMuted} style={{ fontSize: 10, textTransform: 'uppercase', letterSpacing: 1 }}>{stat.label}</Typography>
                     </View>
@@ -655,11 +655,12 @@ const styles = StyleSheet.create({
   serviceCard: {
     width: 280,
     marginRight: SPACING.md,
-    height: 260,
+    height: 240,
   },
   serviceCardContent: {
-    padding: SPACING.lg,
+    padding: SPACING.xl,
     flex: 1,
+    justifyContent: 'space-between',
   },
   serviceIconContainer: {
     width: 44,

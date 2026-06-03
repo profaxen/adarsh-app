@@ -116,6 +116,7 @@ export const SkillsScreen = ({ navigation }: any) => {
     <View style={styles.headerContainer}>
       <Animated.View entering={FadeIn.duration(600)} style={styles.header}>
         <TouchableOpacity 
+          activeOpacity={0.7}
           style={[styles.iconButton, { backgroundColor: colors.surface, borderColor: colors.border }]}
           onPress={() => navigation.canGoBack() ? navigation.goBack() : navigation.navigate('Home')}
         >

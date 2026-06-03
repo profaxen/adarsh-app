@@ -90,7 +90,7 @@ export const Card: React.FC<CardProps> = ({
   };
 
   const renderContent = () => (
-    <View style={{ padding: getPadding() }}>
+    <View style={[{ padding: getPadding() }, styles.contentContainer]}>
       {children}
     </View>
   );
@@ -145,4 +145,7 @@ const styles = StyleSheet.create({
   },
   premium: {},
   gradient: {},
+  contentContainer: {
+    flex: 1,
+  },
 });

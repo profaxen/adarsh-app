@@ -61,6 +61,7 @@ export const ExperienceScreen = ({ navigation }: any) => {
     <View style={styles.headerContainer}>
       <Animated.View entering={FadeIn.duration(600)} style={styles.header}>
         <TouchableOpacity 
+          activeOpacity={0.7}
           style={[styles.iconButton, { backgroundColor: colors.surface, borderColor: colors.border }]}
           onPress={() => navigation.canGoBack() ? navigation.goBack() : navigation.navigate('Home')}
         >
@@ -433,7 +434,9 @@ const styles = StyleSheet.create({
   },
   summaryStatCard: {
     width: '100%',
-    alignItems: 'flex-start',
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingVertical: SPACING.lg,
   },
   summaryStatIcon: {
     width: 36,

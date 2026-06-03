@@ -223,6 +223,7 @@ export const AIChatScreen = ({ navigation }: any) => {
               showsHorizontalScrollIndicator={false} 
               style={styles.quickReplyContainer}
               contentContainerStyle={styles.quickReplyContent}
+              keyboardShouldPersistTaps="always"
             >
               {quickReplies.map((reply, index) => (
                 <TouchableOpacity 

@@ -49,7 +49,7 @@ export const ProjectsScreen = ({ navigation }: any) => {
       <Animated.View entering={SlideInUp.duration(800)} style={styles.header}>
         <TouchableOpacity 
           style={[styles.iconButton, { backgroundColor: colors.surface, borderColor: colors.border }]}
-          onPress={() => navigation.canGoBack() ? navigation.canGoBack() : navigation.navigate('Home')}
+          onPress={() => navigation.canGoBack() ? navigation.goBack() : navigation.navigate('Home')}
         >
           <ChevronLeft size={22} color={colors.text} />
         </TouchableOpacity>
