@@ -61,10 +61,8 @@ export const HomeScreen = ({ navigation }: any) => {
   // Animated values for parallax and entrance
   const scrollY = useSharedValue(0);
 
-  const scrollHandler = useAnimatedScrollHandler({
-    onScroll: (event) => {
-      scrollY.value = event.contentOffset.y;
-    },
+  const scrollHandler = useAnimatedScrollHandler((event) => {
+    scrollY.value = event.contentOffset.y;
   });
 
   const header = (

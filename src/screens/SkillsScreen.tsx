@@ -36,12 +36,15 @@ import Animated, {
   useSharedValue,
   useAnimatedStyle,
   withDelay,
-  withTiming
+  withTiming,
+  Layout
 } from 'react-native-reanimated';
 
 const { width: SCREEN_WIDTH } = Dimensions.get('window');
 
 import { LinearGradient } from 'expo-linear-gradient';
+
+const AnimatedLinearGradient = Animated.createAnimatedComponent(LinearGradient);
 
 const SkillIcon = ({ name, color }: { name: string, color: string }) => {
   switch (name) {
@@ -71,25 +74,29 @@ const AnimatedProgress = ({ level, color, delay }: { level: number, color: strin
     opacity.value = withDelay(delay, withTiming(1, { duration: 1000 }));
   }, [level]);
 
-  const animatedStyle = useAnimatedStyle(() => ({
+  const animatedProgressStyle = useAnimatedStyle(() => ({
     width: `${width.value}%`,
+  }));
+
+  const animatedOpacityStyle = useAnimatedStyle(() => ({
     opacity: opacity.value,
   }));
 
   return (
     <View style={styles.progressContainer}>
       <View style={[styles.progressBar, { backgroundColor: color + '10' }]}>
-        <LinearGradient
+        <AnimatedLinearGradient
           colors={[color, color + '60']}
           start={{ x: 0, y: 0 }}
           end={{ x: 1, y: 0 }}
-          style={[StyleSheet.absoluteFill, animatedStyle, { borderRadius: RADIUS.full }]}
+          style={[StyleSheet.absoluteFill, animatedProgressStyle, animatedOpacityStyle, { borderRadius: RADIUS.full }]}
         />
         <Animated.View 
           style={[
             styles.progressGlow, 
             { backgroundColor: color }, 
-            animatedStyle,
+            animatedProgressStyle,
+            animatedOpacityStyle,
             { left: undefined, right: 0, width: 4 }
           ]} 
         />
