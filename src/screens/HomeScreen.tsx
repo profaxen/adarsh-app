@@ -579,9 +579,9 @@ const styles = StyleSheet.create({
     zIndex: 1,
   },
   heroAvatarBorder: {
-    width: 110,
-    height: 110,
-    borderRadius: 55,
+    width: 130,
+    height: 130,
+    borderRadius: 65,
     padding: 3,
     justifyContent: 'center',
     alignItems: 'center',
@@ -589,13 +589,13 @@ const styles = StyleSheet.create({
   heroAvatarInner: {
     width: '100%',
     height: '100%',
-    borderRadius: 52,
+    borderRadius: 62,
     padding: 2,
   },
   heroAvatar: {
     width: '100%',
     height: '100%',
-    borderRadius: 50,
+    borderRadius: 60,
   },
   decoCircle: {
     position: 'absolute',

@@ -1,5 +1,5 @@
 export const PROFILE = {
-  name: 'ADARSH',
+  name: 'Adarsh',
   role: 'Full Stack Developer | AI Engineer | React Native Developer',
   location: 'Mumbai, Maharashtra, India',
   email: 'codewithadarshh@gmail.com',
