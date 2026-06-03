@@ -23,6 +23,8 @@ interface ScreenWrapperProps {
   scrollViewProps?: ScrollViewProps;
 }
 
+import Animated from 'react-native-reanimated';
+
 export const ScreenWrapper: React.FC<ScreenWrapperProps> = ({
   children,
   scrollable = true,
@@ -50,7 +52,7 @@ export const ScreenWrapper: React.FC<ScreenWrapperProps> = ({
   );
 
   const MainView = scrollable ? (
-    <ScrollView
+    <Animated.ScrollView
       showsVerticalScrollIndicator={false}
       contentContainerStyle={[styles.scrollContent, contentContainerStyle]}
       scrollEventThrottle={16}
@@ -58,7 +60,7 @@ export const ScreenWrapper: React.FC<ScreenWrapperProps> = ({
       {...scrollViewProps}
     >
       {content}
-    </ScrollView>
+    </Animated.ScrollView>
   ) : (
     <View style={[styles.flex, contentContainerStyle]}>
       {content}
