@@ -1,6 +1,6 @@
 import { PROFILE, PROJECTS, SKILLS, EXPERIENCE, ACHIEVEMENTS } from '../data/data';
 
-const GROQ_API_KEY = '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';
+const GROQ_API_KEY = process.env.GROQ_API_KEY || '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';
 const GROQ_API_URL = 'https://api.groq.com/openai/v1/chat/completions';
 
 const SYSTEM_PROMPT = `
